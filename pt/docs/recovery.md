@@ -17,7 +17,7 @@ inicialização fica em **Sistema**, **Registros**.
 
 Apaga as configurações e mantém o firmware: a senha web e a chave de dois fatores, as redes Wi-Fi e as
 configurações de rede, o nome do aparelho e o fuso horário, o PIN da tela frontal, a identidade de USB e
-de tela, a privacidade da saída HDMI, o console serial, e as configurações de atualização e o token do
+de tela, a privacidade da saída HDMI, o SSH e as suas chaves, o console serial, e as configurações de atualização e o token do
 GitHub. O certificado HTTPS, os registros e as duas cópias do sistema ficam.
 
 - **Pela web**: **Sistema**, **Restaurar padrão**.
@@ -36,6 +36,7 @@ sempre para gravar o firmware oficial de volta: [How to unbrick KVM via U-Boot](
 
 ## Um aparelho que não liga de jeito nenhum
 
-O mesmo modo de recuperação aceita o arquivo de instalação do Rackside OS: siga a [Instalação](https://rackside-kvm.github.io/pt/docs/install.md).
-Ele reescreve o sistema e mantém as suas configurações do Rackside OS e as duas cópias na partição de dados; a versão
-instalada passa a ser a que inicia.
+Uma versão nova que não sobe se desfaz sozinha: o aparelho volta para a cópia anterior. Se nenhuma das
+duas cópias inicia, grave o firmware da GL.iNet de volta pelo modo de recuperação dela (acima) e instale o
+Rackside OS de novo ([Instalação](https://rackside-kvm.github.io/pt/docs/install.md)). O arquivo de firmware da GL.iNet pode apagar a partição
+de dados, e com ela as configurações do Rackside OS.

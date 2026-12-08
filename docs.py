@@ -10,7 +10,8 @@ there, versioned with the firmware; this script only turns them into pages, in t
 - <slug>.html, the page for people;
 - <slug>.md, the same guide in Markdown with absolute links, for AI assistants;
 
-and, for the whole site, llms.txt (the list of guides, https://llmstxt.org) and llms-full.txt (every
+install.sh, the installer for GL.iNet's firmware (scripts/installer in the OS repository), and, for
+the whole site, llms.txt (the list of guides, https://llmstxt.org) and llms-full.txt (every
 English guide in one file), and docs/search-<lang>.json for the search box.
 
 Plain Python: the Markdown it reads is the small part the guides use (front matter, headings,
@@ -421,6 +422,8 @@ def main():
     if not (src / "README.md").is_file():
         sys.exit(f"{src}: not the docs/user folder of the OS repository")
     ver = version(src)
+    # The installer for GL.iNet's firmware, filled from the OS repository's config (scripts/installer).
+    subprocess.run([str(src.parent.parent / "scripts" / "installer" / "make.sh"), str(root / "install.sh")], check=True)
     llms, full = [], []
     for lang, folder in (("en", src), ("pt", src / "pt")):
         if not (folder / "README.md").is_file():

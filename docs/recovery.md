@@ -16,7 +16,7 @@ in the KVM top bar and the System page say it happened, and the boot log is in *
 
 Erases the settings and keeps the firmware: the web password and two-factor key, Wi-Fi networks and
 network settings, device name and time zone, the front screen PIN, USB and screen identity, HDMI output
-privacy, the serial console, and the update settings and GitHub token. The HTTPS certificate, the logs
+privacy, SSH and its keys, the serial console, and the update settings and GitHub token. The HTTPS certificate, the logs
 and both system copies stay.
 
 - **From the web**: System, **Factory reset**.
@@ -35,6 +35,7 @@ be flashed back: [How to unbrick KVM via U-Boot](https://docs.gl-inet.com/kvm/en
 
 ## A device that does not start at all
 
-The same recovery mode takes the Rackside OS install file: follow [Install](https://rackside-kvm.github.io/docs/install.md). It rewrites the
-system and keeps your Rackside OS settings and both copies on the data partition; the installed version becomes the
-one that starts.
+A new version that does not come up is undone by itself: the device goes back to the previous copy. If
+neither copy starts, put GL.iNet's firmware back with its recovery mode (above), then install Rackside OS
+again ([Install](https://rackside-kvm.github.io/docs/install.md)). GL.iNet's firmware file may erase the data partition, and with it the
+Rackside OS settings.

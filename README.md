@@ -8,7 +8,8 @@ Plain files, no build on the server: `build.py` writes `index.html` (English) an
 The guides under `docs/` and `pt/docs/` come from `docs/user` in the OS repository, where they are written
 and versioned with the firmware. `python3 docs.py [<that folder>]` (default: a checkout of the OS
 repository beside this one) writes each guide as a page and as Markdown, `llms.txt` and `llms-full.txt`
-for AI assistants, and the search index. Do not edit the generated files; change the guide and run it
+for AI assistants, the search index, and `install.sh`, the installer for GL.iNet's firmware (from
+`scripts/installer` there). Do not edit the generated files; change the guide and run it
 again. The design is the "Website: docs page" board.
 
 - The design is the "Website: landing page" board of the project's design canvas, in the same design

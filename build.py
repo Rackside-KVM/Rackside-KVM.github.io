@@ -63,7 +63,7 @@ T = {
             ("FRONT SCREEN", "A front screen that helps", "Clock, network status, Wi-Fi setup on the screen or from your phone, and the HDMI input with a live preview. In English and Portuguese."),
             ("UPDATES", "Updates that cannot strand you", "The device keeps two copies of the system. A new version starts once as a trial and stays only if it works; if not, the device goes back by itself."),
             ("TRUST", "Signed, never locked", "Every release is signed. The device tells you whether a file is signed by the project, and still lets you install your own after a warning."),
-            ("YOUR DEVICE", "Always reversible", "U-Boot and its factory recovery mode never change, so the original GL.iNet firmware goes back the same way it came off."),
+            ("YOUR DEVICE", "Always reversible", "U-Boot and its factory recovery mode never change, so GL.iNet’s own recovery always puts the original firmware back."),
         ],
         "upd_lbl": "Updates", "upd_h": "Watch an update go wrong, safely",
         "upd_p": "The device has two places for the system, A and B. A new version goes into the one not in use and starts once as a trial. Pick how the trial ends.",
@@ -123,20 +123,19 @@ T = {
         ],
         "closed_note": "The source repository holds none of these files: a build takes them from the vendor image you download. Release images include them, credited.",
         "inst_lbl": "Install", "inst_h": "Install in about five minutes",
-        "inst_p": "You need the device, a computer with a network port (or a USB network adapter), a cable and a pin for the reset hole. These are GL.iNet’s own recovery steps, with our file instead of theirs.",
-        "inst_dl": "Download the install file", "inst_guide": "Full guide",
-        "inst_back": "Changed your mind? The same steps with GL.iNet’s firmware file put the original back.",
+        "inst_p": "You need the device on GL.iNet’s firmware, online, and a computer on the same network. One command installs it over SSH. It writes the system and the boot partition only: U-Boot and its recovery mode stay as they are.",
+        "inst_dl": "Full guide", "inst_guide": "Read the installer",
+        "inst_back": "Changed your mind? GL.iNet’s own recovery mode and firmware file put the original back.",
         "steps": [
-            ("Download the install file from the latest release.", None),
-            ("Turn the device off and connect your computer to it with a network cable.", None),
-            ("Hold the reset pinhole and power the device on. Let go when its screen tells you to.", None),
-            ("Set your computer’s address to 192.168.1.2, open this address and upload the file:", "192.168.1.1"),
-            (f"Wait about three minutes. It restarts into {N} and shows a code to create your password.", None),
+            ("Find the device’s address on its front screen.", None),
+            ("On a computer on the same network, run this, with that address. The password is the one of GL.iNet’s web page:", "ssh -t root@<address> 'curl -fsSLo /tmp/install.sh https://rackside-kvm.github.io/install.sh && sh /tmp/install.sh'"),
+            ("The installer checks the signature of the newest release and asks you to type yes.", None),
+            (f"It installs and restarts into {N}, then shows a code to create your password.", None),
         ],
         "shot_setup": "Setup code 481 902, to type on the web page and create the admin password.",
         "faq_lbl": "Questions", "faq_h": "Before you flash",
         "faq": [
-            ("Can I go back to the original firmware?", f"Yes. {N} never changes U-Boot or its recovery mode, so GL.iNet’s firmware installs back through the same recovery page."),
+            ("Can I go back to the original firmware?", f"Yes. {N} never changes U-Boot or its recovery mode, so GL.iNet’s firmware installs back through GL.iNet’s own recovery page."),
             ("Does it need the internet?", "No. It works on your local network. With internet it goes online for the time, the update check (you can turn it off) and the STUN server PiKVM uses for video."),
             ("Will my settings carry over?", f"No. {N} starts fresh, like after a factory reset: you set the password and network again."),
             ("Is it free?", "Free to use. The source is open to read and build under the PolyForm Shield licence, which only forbids selling it or making a competing product from it."),
@@ -189,7 +188,7 @@ T = {
             ("TELA FRONTAL", "Uma tela frontal que ajuda", "Relógio, estado da rede, Wi-Fi configurado na tela ou pelo celular, e a entrada HDMI com prévia ao vivo. Em português e inglês."),
             ("ATUALIZAÇÕES", "Atualizações que não te deixam na mão", "O aparelho guarda duas cópias do sistema. Uma versão nova sobe uma vez como teste e só fica se funcionar; se não, o aparelho volta sozinho."),
             ("CONFIANÇA", "Assinado, nunca travado", "Toda versão é assinada. O aparelho diz se um arquivo é assinado pelo projeto e ainda deixa você instalar o seu, depois de um aviso."),
-            ("SEU APARELHO", "Sempre dá para voltar", "O U-Boot e o modo de recuperação de fábrica nunca mudam, então o firmware original da GL.iNet volta pelo mesmo caminho."),
+            ("SEU APARELHO", "Sempre dá para voltar", "O U-Boot e o modo de recuperação de fábrica nunca mudam, então a recuperação da própria GL.iNet sempre traz o firmware original de volta."),
         ],
         "upd_lbl": "Atualizações", "upd_h": "Veja uma atualização dar errado, sem perigo",
         "upd_p": "O aparelho tem dois lugares para o sistema, A e B. A versão nova vai para o que não está em uso e sobe uma vez como teste. Escolha como o teste termina.",
@@ -249,20 +248,19 @@ T = {
         ],
         "closed_note": "O repositório do código não guarda nenhum desses arquivos: a compilação tira eles da imagem do fabricante que você baixa. As imagens das versões trazem eles, com crédito.",
         "inst_lbl": "Instalar", "inst_h": "Instale em uns cinco minutos",
-        "inst_p": "Você precisa do aparelho, um computador com porta de rede (ou adaptador USB de rede), um cabo e um alfinete para o furo do reset. São os passos de recuperação da própria GL.iNet, com o nosso arquivo no lugar do deles.",
-        "inst_dl": "Baixar o arquivo de instalação", "inst_guide": "Guia completo (em inglês)",
-        "inst_back": "Mudou de ideia? Os mesmos passos com o arquivo de firmware da GL.iNet trazem o original de volta.",
+        "inst_p": "Você precisa do aparelho com o firmware da GL.iNet, ligado à internet, e de um computador na mesma rede. Um comando instala pelo SSH. Ele grava só o sistema e a partição de boot: o U-Boot e o modo de recuperação ficam como estão.",
+        "inst_dl": "Guia completo", "inst_guide": "Ler o instalador",
+        "inst_back": "Mudou de ideia? O modo de recuperação e o arquivo de firmware da própria GL.iNet trazem o original de volta.",
         "steps": [
-            ("Baixe o arquivo de instalação da versão mais recente.", None),
-            ("Desligue o aparelho e ligue o computador nele com um cabo de rede.", None),
-            ("Segure o reset com o alfinete e ligue o aparelho. Solte quando a tela pedir.", None),
-            ("Ponha o endereço do computador em 192.168.1.2, abra este endereço e envie o arquivo:", "192.168.1.1"),
-            (f"Espere uns três minutos. Ele reinicia no {N} e mostra um código para criar sua senha.", None),
+            ("Veja o endereço do aparelho na tela frontal.", None),
+            ("Num computador na mesma rede, rode isto, com esse endereço. A senha é a da página web da GL.iNet:", "ssh -t root@<endereço> 'curl -fsSLo /tmp/install.sh https://rackside-kvm.github.io/install.sh && sh /tmp/install.sh'"),
+            ("O instalador confere a assinatura da versão mais nova e pede para você digitar yes.", None),
+            (f"Ele instala e reinicia no {N}, e mostra um código para criar sua senha.", None),
         ],
         "shot_setup": "Código de configuração 481 902, para digitar na página e criar a senha de administrador.",
         "faq_lbl": "Perguntas", "faq_h": "Antes de gravar",
         "faq": [
-            ("Dá para voltar ao firmware original?", f"Sim. O {N} nunca muda o U-Boot nem o modo de recuperação, então o firmware da GL.iNet volta pela mesma página de recuperação."),
+            ("Dá para voltar ao firmware original?", f"Sim. O {N} nunca muda o U-Boot nem o modo de recuperação, então o firmware da GL.iNet volta pela página de recuperação da própria GL.iNet."),
             ("Precisa de internet?", "Não. Funciona na sua rede local. Com internet, vai lá para acertar a hora, procurar atualizações (dá para desligar) e consultar o servidor STUN que o PiKVM usa para o vídeo."),
             ("Minhas configurações vêm junto?", f"Não. O {N} começa do zero, como depois de um reset de fábrica: você cria a senha e configura a rede de novo."),
             ("É grátis?", "De graça para usar. O código é aberto para ler e compilar sob a licença PolyForm Shield, que só proíbe vender ou fazer um produto concorrente com ele."),
@@ -385,11 +383,11 @@ def page(lang: str) -> str:
     closed = "".join(f'<li><div><b>{e(n)}</b><span class="who">{e(w)}</span></div><p>{e(p)}</p></li>' for n, w, p in t["closed"])
 
     steps = "".join(
-        f'<li><span class="num" aria-hidden="true">{k}</span><div><p>{e(p)}'
-        + (f' <a class="ip" href="http://{ip}/">{ip}</a>' if ip else "") + "</p>"
-        + (plate(f'<img class="shot" src="{shot("setupcode")}" width="456" height="180" alt="{e(t["shot_setup"])}" loading="lazy">', "small") if k == 5 else "")
+        f'<li><span class="num" aria-hidden="true">{k}</span><div><p>{e(p)}</p>'
+        + (f'<pre class="cmd"><code>{e(cmd)}</code></pre>' if cmd else "")
+        + (plate(f'<img class="shot" src="{shot("setupcode")}" width="456" height="180" alt="{e(t["shot_setup"])}" loading="lazy">', "small") if k == len(t["steps"]) else "")
         + "</div></li>"
-        for k, (p, ip) in enumerate(t["steps"], 1))
+        for k, (p, cmd) in enumerate(t["steps"], 1))
     faq = "".join(f'<div class="card"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["faq"])
     en_cur = "true" if lang == "en" else "false"
     pt_cur = "true" if lang == "pt" else "false"
@@ -488,7 +486,7 @@ def page(lang: str) -> str:
 <section id="install" class="wrap install">
 <div class="copy">
 <span class="lbl">{e(t['inst_lbl'])}</span><h2>{e(t['inst_h'])}</h2><p class="p">{e(t['inst_p'])}</p>
-<div class="btns"><a class="btn pri" href="{REPO}/releases/latest">{e(t['inst_dl'])}</a><a class="btn sec" href="{t['guide']}">{e(t['inst_guide'])}</a></div>
+<div class="btns"><a class="btn pri" href="{t['guide']}">{e(t['inst_dl'])}</a><a class="btn sec" href="/install.sh">{e(t['inst_guide'])}</a></div>
 <p class="back">{e(t['inst_back'])}</p>
 </div>
 <ol class="steps">{steps}</ol>

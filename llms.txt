@@ -10,7 +10,7 @@ User guides for people who use the device. Each one is Markdown at the address b
 
 ## Get started
 
-- [Install](https://rackside-kvm.github.io/docs/install.md): Put Rackside OS on the device through the vendor's own recovery mode, with a computer, a network cable and the install file.
+- [Install](https://rackside-kvm.github.io/docs/install.md): Put Rackside OS on a device that runs GL.iNet's firmware, with one command over SSH from a computer on the same network.
 - [First start](https://rackside-kvm.github.io/docs/first-start.md): After the install, put the device on your network, open its web page and create the admin password with the code on the front screen.
 
 ## Everyday
