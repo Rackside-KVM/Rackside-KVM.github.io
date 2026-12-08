@@ -14,24 +14,40 @@ BRAND = {
     "repo": "https://github.com/Rackside-KVM/Rackside-RM10",
 }
 REPO = BRAND["repo"]
+N = BRAND["name"]
 
 T = {
     "en": {
         "html_lang": "en",
-        "title": f"{BRAND['name']}: open firmware for the GL.iNet Comet Pro",
+        "title": f"{N}: open firmware for the GL.iNet Comet Pro",
         "desc": "Replace the factory software of the GL.iNet Comet Pro (RM10) KVM with an open system built on PiKVM. No cloud, safe updates, always reversible.",
         "skip": "Skip to content", "nav_label": "Sections", "lang_label": "Language",
-        "nav": [("what", "What it is"), ("features", "Features"), ("install", "Install"), ("faq", "Questions")],
+        "nav": [("what", "What it is"), ("features", "Features"), ("open", "Inside"), ("install", "Install"), ("faq", "Questions")],
         "tape": "OPEN FIRMWARE · GL.iNet COMET PRO (RM10)",
         "h1": "Your KVM. Your rack. No cloud.",
-        "lead": f"{BRAND['name']} replaces the factory software of the GL.iNet Comet Pro. You get the full PiKVM in your browser, a front screen that helps, and updates that cannot leave you stranded. The device never talks to a vendor cloud.",
+        "lead": f"{N} replaces the factory software of the GL.iNet Comet Pro. You get the full PiKVM in your browser, a front screen that helps, and updates that cannot leave you stranded. The device never talks to a vendor cloud.",
         "cta_install": "How to install", "cta_source": "Source on GitHub",
         "status_head": "In development.",
         "status": "It runs every day on a test unit. Try it if you are comfortable flashing firmware; going back to the original is always possible.",
-        "front_alt": "The device's front screen: the time, Wi-Fi, temperature, the address and the HDMI input.",
-        "caption": "The front screen, as the device draws it",
+        "tour_label": "Front screen tour", "tour_pause": "Pause the tour", "tour_play": "Play the tour",
+        "tour": [
+            ("main", "Home", "The time, the network, the temperature and the HDMI input at a glance. The eye counts who is watching remotely.",
+             "Home screen: the time 17:39, Wi-Fi Home 5G, 57 °C, the address 192.168.1.187 and HDMI 3840×2160."),
+            ("panel", "Panel", "One tap from home: clock, network, Wi-Fi, HDMI input, serial console, display, device and lock.",
+             "The panel: Clock, Network, Wi-Fi, HDMI input, Serial, Display, Device and Lock."),
+            ("phonestep1", "Wi-Fi", "No keyboard on a 2-inch screen: scan the code with your phone and pick your network there.",
+             "Join with your phone: a QR code with the device's own network name and password."),
+            ("hdmi", "HDMI", "What the computer is sending, who is watching, and a live preview on the device itself.",
+             "HDMI input: 3840 × 2160 at 60 Hz, one person watching, HDMI out closed, a Preview button."),
+            ("update", "Update", "New versions show up on the screen. Hold Install; if the new version does not start, the device goes back.",
+             "Software update: 0.3.0 available, signed, 52 MB, with an Install button."),
+        ],
         "what_lbl": "What it is", "what_h": "A keyboard, screen and mouse for a computer that is somewhere else",
         "what_p": "A KVM over IP plugs into a computer like a monitor and a keyboard would, and lets you use that computer from a browser. It works before the operating system starts, so you can fix a server that does not boot, change BIOS settings or install a new system without walking to the rack.",
+        "kvm_label": "The picture travels from the computer to your browser; your keys and clicks travel back.",
+        "kvm_nodes": [("Your browser", "anywhere on your network"), ("Comet Pro", N), ("The computer", "server, PC, anything with HDMI")],
+        "kvm_links": ["NETWORK", "HDMI + USB"],
+        "kvm_pic": "Picture, to you", "kvm_keys": "Keys and clicks, to the computer",
         "how": [
             ("Plug it in", "HDMI and USB from the device to the computer you want to reach, and a network cable or Wi-Fi."),
             ("Open its address", "The front screen shows the address. Open it in any browser on your network."),
@@ -46,6 +62,63 @@ T = {
             ("TRUST", "Signed, never locked", "Every release is signed. The device tells you whether a file is signed by the project, and still lets you install your own after a warning."),
             ("YOUR DEVICE", "Always reversible", "The factory recovery mode is never touched, so the original GL.iNet firmware goes back the same way it came off."),
         ],
+        "upd_lbl": "Updates", "upd_h": "Watch an update go wrong, safely",
+        "upd_p": "The device has two places for the system, A and B. A new version goes into the one not in use and starts once as a trial. Pick how the trial ends.",
+        "upd_out_label": "How the trial ends", "upd_ok": "It starts", "upd_fail": "It does not start", "upd_replay": "Replay",
+        "upd_steps": [
+            ("Download and check", "0.3.0 is written into B while 0.2.0 keeps running from A. The signature and the SHA-256 are checked before anything else."),
+            ("Restart as a trial", "The device starts from B once. Video and the web page come back in about a minute."),
+        ],
+        "upd_end_ok": ("It stays", "0.3.0 started, so B becomes the system. A keeps 0.2.0 for the next update."),
+        "upd_end_fail": ("It goes back by itself", "0.3.0 did not start, so the device starts from A again, with your settings, and tells you on the web page."),
+        "slot": "SLOT", "s_running": "running", "s_writing": "writing · checking", "s_trial": "trial start",
+        "s_empty": "free", "s_kept": "kept for next time", "s_failed": "did not start", "s_back": "running again",
+        "s_boot": "starts from",
+        "web_where": "ON THE WEB PAGE · SYSTEM",
+        "web_msg": "The last new version did not start, so the device went back to this one. The boot log is in the downloaded logs.",
+        "shot_verifying": "Software update: checking the signature and SHA-256, then it restarts on its own.",
+        "shot_restarting": "Software update: restarting into 0.3.0, about a minute.",
+        "shot_main": "Home screen after the update, running normally.",
+        "talk_lbl": "Privacy", "talk_h": "Who your device talks to",
+        "talk_p": "Everything it connects to on its own, and what we took out. Nothing here needs an account.",
+        "talk_yes": "TALKS TO", "talk_no": "TAKEN OUT",
+        "talk_dev": "Comet Pro", "talk_dev2": N,
+        "yes": [
+            ("Your browser and your phone", "On your own network. This is the KVM."),
+            ("Time servers", "The board has no clock battery. Your network's own server when it offers one, pool.ntp.org when not."),
+            ("Release check on GitHub", "Once a day, to show new versions. You can turn it off."),
+            ("Google's STUN server", "When you open the video, as PiKVM does, so the picture can reach you through a router."),
+        ],
+        "no": [
+            ("GL.iNet's cloud", "The GoodCloud agent, its AstroWarp tunnel, the P2P daemon and the cloud link monitor."),
+            ("Remote terminal", "A root shell reachable through GL.iNet's servers (rtty)."),
+            ("Factory test webhook", "A test that sent the device's address and network to an outside server."),
+            ("Script runner", "A startup hook that ran any script from the writable area as root."),
+        ],
+        "open_lbl": "Inside", "open_h": "What we took out, and what we kept",
+        "open_p": f"{N} is built from source: our own Linux, the original PiKVM and our own apps. Of the factory firmware, only what cannot be rebuilt stays, and every piece is named below.",
+        "rep_h": "Replaced with published source", "rep_note": "Closed program from the factory firmware, and what runs in its place.",
+        "rep": [
+            ("Vendor web interface", "PiKVM's own web interface"),
+            ("Vendor front screen app", "Our app, in C with LVGL"),
+            ("Closed WebRTC engine (gl‑pion)", "Janus, as in PiKVM"),
+            ("Closed video library (Rockit)", "Rockchip's open MPP encoder in ustreamer"),
+            ("Closed HDMI splitter tool", "Our lt86102d, which also fixes the stuck 1080p"),
+            ("Vendor's Linux fork", "Rockchip's public kernel"),
+        ],
+        "keep_h": "Open source we build on",
+        "keep": [
+            ("PiKVM kvmd and ustreamer", "GPL-3.0"), ("Linux", "GPL-2.0"), ("Buildroot", "GPL-2.0"),
+            ("Janus", "GPL-3.0"), ("Rockchip MPP", "Apache-2.0"), ("LVGL", "MIT"), ("nginx", "BSD-2"),
+            ("AIC8800 Wi-Fi driver", "GPL-2.0"),
+        ],
+        "closed_h": "Closed, because it cannot be rebuilt",
+        "closed": [
+            ("Wi-Fi and Bluetooth chip firmware", "AICSemi", "It runs inside the chip; Linux only hands it over at power-up, as in every distribution."),
+            ("Bootloader and recovery mode", "Rockchip, GL.iNet", "Never written by us. It is how you can always go back, and its install screens are reused."),
+            ("HDMI capture chip firmware", "Lontium", "It lives in the chip and is never touched."),
+        ],
+        "closed_note": "The source repository holds none of these files: a build takes them from the vendor image you download. Release images include them, credited.",
         "inst_lbl": "Install", "inst_h": "Install in about five minutes",
         "inst_p": "You need the device, a computer with a network port (or a USB network adapter), a cable and a pin for the reset hole. These are GL.iNet’s own recovery steps, with our file instead of theirs.",
         "inst_dl": "Download the install file", "inst_guide": "Full guide",
@@ -55,37 +128,51 @@ T = {
             ("Turn the device off and connect your computer to it with a network cable.", None),
             ("Hold the reset pinhole and power the device on. Let go when its screen tells you to.", None),
             ("Set your computer’s address to 192.168.1.2, open this address and upload the file:", "192.168.1.1"),
-            (f"Wait about three minutes. It restarts into {BRAND['name']} and shows a code to create your password.", None),
+            (f"Wait about three minutes. It restarts into {N} and shows a code to create your password.", None),
         ],
+        "shot_setup": "Setup code 481 902, to type on the web page and create the admin password.",
         "faq_lbl": "Questions", "faq_h": "Before you flash",
         "faq": [
-            ("Can I go back to the original firmware?", f"Yes. {BRAND['name']} never writes the bootloader or the recovery mode, so GL.iNet’s firmware installs back through the same recovery page."),
-            ("Does it need the internet?", "No. It works on your local network. It only goes online to check for updates, and you can turn that off."),
-            ("Will my settings carry over?", f"No. {BRAND['name']} starts fresh, like after a factory reset: you set the password and network again."),
+            ("Can I go back to the original firmware?", f"Yes. {N} never writes the bootloader or the recovery mode, so GL.iNet’s firmware installs back through the same recovery page."),
+            ("Does it need the internet?", "No. It works on your local network. It only goes online for the time and to check for updates, and you can turn the check off."),
+            ("Will my settings carry over?", f"No. {N} starts fresh, like after a factory reset: you set the password and network again."),
             ("Is it free?", "Free to use. The source is open to read and build under the PolyForm Shield licence, which only forbids selling it or making a competing product from it."),
         ],
-        "built_lbl": "Built on open source",
-        "built": f"{BRAND['name']} stands on the work of PiKVM (kvmd), Linux, Buildroot, Rockchip MPP, Janus and LVGL, with credit and licences in every release.",
         "f_source": "Source", "f_releases": "Releases", "f_license": "Licence",
         "f_note": "An independent project, not affiliated with GL.iNet or PiKVM. Product names are trademarks of their owners.",
         "guide": f"{REPO}/blob/main/docs/user/install.md",
     },
     "pt": {
         "html_lang": "pt-BR",
-        "title": f"{BRAND['name']}: firmware aberto para o GL.iNet Comet Pro",
+        "title": f"{N}: firmware aberto para o GL.iNet Comet Pro",
         "desc": "Troque o software de fábrica do KVM GL.iNet Comet Pro (RM10) por um sistema aberto feito sobre o PiKVM. Sem nuvem, atualização segura, sempre dá para voltar.",
         "skip": "Pular para o conteúdo", "nav_label": "Seções", "lang_label": "Idioma",
-        "nav": [("what", "O que é"), ("features", "Recursos"), ("install", "Instalar"), ("faq", "Perguntas")],
+        "nav": [("what", "O que é"), ("features", "Recursos"), ("open", "Por dentro"), ("install", "Instalar"), ("faq", "Perguntas")],
         "tape": "FIRMWARE ABERTO · GL.iNet COMET PRO (RM10)",
         "h1": "Seu KVM. Seu rack. Sem nuvem.",
-        "lead": f"O {BRAND['name']} substitui o software de fábrica do GL.iNet Comet Pro. Você tem o PiKVM completo no navegador, uma tela frontal que ajuda e atualizações que não te deixam na mão. O aparelho nunca fala com a nuvem do fabricante.",
+        "lead": f"O {N} substitui o software de fábrica do GL.iNet Comet Pro. Você tem o PiKVM completo no navegador, uma tela frontal que ajuda e atualizações que não te deixam na mão. O aparelho nunca fala com a nuvem do fabricante.",
         "cta_install": "Como instalar", "cta_source": "Código no GitHub",
         "status_head": "Em desenvolvimento.",
         "status": "Roda todo dia num aparelho de teste. Experimente se você se sente à vontade gravando firmware; voltar ao original é sempre possível.",
-        "front_alt": "A tela frontal do aparelho: a hora, o Wi-Fi, a temperatura, o endereço e a entrada HDMI.",
-        "caption": "A tela frontal, como o aparelho desenha",
+        "tour_label": "Tour pela tela frontal", "tour_pause": "Pausar o tour", "tour_play": "Tocar o tour",
+        "tour": [
+            ("main", "Início", "A hora, a rede, a temperatura e a entrada HDMI de relance. O olho conta quem está assistindo de longe.",
+             "Tela inicial: a hora 17:39, Wi-Fi Home 5G, 57 °C, o endereço 192.168.1.187 e HDMI 3840×2160."),
+            ("panel", "Painel", "A um toque do início: relógio, rede, Wi-Fi, entrada HDMI, console serial, tela, aparelho e bloqueio.",
+             "O painel: Relógio, Rede, Wi-Fi, Entrada HDMI, Serial, Tela, Aparelho e Bloquear."),
+            ("phonestep1", "Wi-Fi", "Sem teclado numa tela de 2 polegadas: leia o código com o celular e escolha a sua rede por lá.",
+             "Entrar pelo celular: um QR code com o nome e a senha da rede do próprio aparelho."),
+            ("hdmi", "HDMI", "O que o computador está mandando, quem está assistindo, e uma prévia ao vivo no próprio aparelho.",
+             "Entrada HDMI: 3840 × 2160 a 60 Hz, uma pessoa assistindo, saída HDMI fechada, botão de prévia."),
+            ("update", "Atualizar", "Versões novas aparecem na tela. Segure Instalar; se a versão nova não subir, o aparelho volta.",
+             "Atualização: 0.3.0 disponível, assinada, 52 MB, com botão Instalar."),
+        ],
         "what_lbl": "O que é", "what_h": "Teclado, tela e mouse de um computador que está em outro lugar",
         "what_p": "Um KVM por IP se liga ao computador como um monitor e um teclado, e deixa você usar esse computador pelo navegador. Funciona antes de o sistema operacional subir: dá para consertar um servidor que não liga, mexer na BIOS ou instalar um sistema novo sem ir até o rack.",
+        "kvm_label": "A imagem vai do computador até o seu navegador; suas teclas e cliques fazem o caminho de volta.",
+        "kvm_nodes": [("Seu navegador", "em qualquer lugar da sua rede"), ("Comet Pro", N), ("O computador", "servidor, PC, o que tiver HDMI")],
+        "kvm_links": ["REDE", "HDMI + USB"],
+        "kvm_pic": "Imagem, para você", "kvm_keys": "Teclas e cliques, para o computador",
         "how": [
             ("Ligue os cabos", "HDMI e USB do aparelho ao computador que você quer acessar, e um cabo de rede ou Wi-Fi."),
             ("Abra o endereço", "A tela frontal mostra o endereço. Abra em qualquer navegador da sua rede."),
@@ -100,6 +187,63 @@ T = {
             ("CONFIANÇA", "Assinado, nunca travado", "Toda versão é assinada. O aparelho diz se um arquivo é assinado pelo projeto e ainda deixa você instalar o seu, depois de um aviso."),
             ("SEU APARELHO", "Sempre dá para voltar", "O modo de recuperação de fábrica nunca é tocado, então o firmware original da GL.iNet volta pelo mesmo caminho."),
         ],
+        "upd_lbl": "Atualizações", "upd_h": "Veja uma atualização dar errado, sem perigo",
+        "upd_p": "O aparelho tem dois lugares para o sistema, A e B. A versão nova vai para o que não está em uso e sobe uma vez como teste. Escolha como o teste termina.",
+        "upd_out_label": "Como o teste termina", "upd_ok": "Ela sobe", "upd_fail": "Ela não sobe", "upd_replay": "Repetir",
+        "upd_steps": [
+            ("Baixa e confere", "A 0.3.0 é gravada no B enquanto a 0.2.0 segue rodando no A. A assinatura e o SHA-256 são conferidos antes de tudo."),
+            ("Reinicia como teste", "O aparelho sobe pelo B uma vez. O vídeo e a página voltam em cerca de um minuto."),
+        ],
+        "upd_end_ok": ("Ela fica", "A 0.3.0 subiu, então o B vira o sistema. O A guarda a 0.2.0 para a próxima atualização."),
+        "upd_end_fail": ("Ele volta sozinho", "A 0.3.0 não subiu, então o aparelho sobe pelo A de novo, com suas configurações, e avisa na página."),
+        "slot": "LUGAR", "s_running": "rodando", "s_writing": "gravando · conferindo", "s_trial": "subida de teste",
+        "s_empty": "livre", "s_kept": "guardada para a próxima", "s_failed": "não subiu", "s_back": "rodando de novo",
+        "s_boot": "sobe por",
+        "web_where": "NA PÁGINA WEB · SISTEMA",
+        "web_msg": "A última versão nova não subiu, então o aparelho voltou para esta. O log da subida está nos logs baixados.",
+        "shot_verifying": "Atualização: conferindo a assinatura e o SHA-256, depois reinicia sozinho.",
+        "shot_restarting": "Atualização: reiniciando na 0.3.0, cerca de um minuto.",
+        "shot_main": "Tela inicial depois da atualização, rodando normal.",
+        "talk_lbl": "Privacidade", "talk_h": "Com quem o seu aparelho fala",
+        "talk_p": "Tudo o que ele acessa por conta própria, e o que nós tiramos. Nada aqui pede conta.",
+        "talk_yes": "FALA COM", "talk_no": "TIRAMOS",
+        "talk_dev": "Comet Pro", "talk_dev2": N,
+        "yes": [
+            ("Seu navegador e seu celular", "Na sua própria rede. Isto é o KVM."),
+            ("Servidores de hora", "A placa não tem bateria de relógio. O servidor da sua rede quando ela oferece um, pool.ntp.org quando não."),
+            ("Checagem de versões no GitHub", "Uma vez por dia, para mostrar versões novas. Dá para desligar."),
+            ("Servidor STUN do Google", "Quando você abre o vídeo, como o PiKVM faz, para a imagem chegar até você passando pelo roteador."),
+        ],
+        "no": [
+            ("A nuvem da GL.iNet", "O agente GoodCloud, o túnel AstroWarp, o serviço P2P e o monitor de conexão com a nuvem."),
+            ("Terminal remoto", "Um shell de root acessível pelos servidores da GL.iNet (rtty)."),
+            ("Webhook do teste de fábrica", "Um teste que mandava o endereço e a rede do aparelho para um servidor de fora."),
+            ("Executor de scripts", "Um gancho de inicialização que rodava como root qualquer script da área gravável."),
+        ],
+        "open_lbl": "Por dentro", "open_h": "O que tiramos, e o que ficou",
+        "open_p": f"O {N} é compilado do código-fonte: nosso próprio Linux, o PiKVM original e os nossos apps. Do firmware de fábrica só fica o que não dá para refazer, e cada peça está nomeada aqui.",
+        "rep_h": "Trocado por código publicado", "rep_note": "Programa fechado do firmware de fábrica, e o que roda no lugar dele.",
+        "rep": [
+            ("Interface web do fabricante", "A interface web do próprio PiKVM"),
+            ("App da tela frontal do fabricante", "Nosso app, em C com LVGL"),
+            ("Motor WebRTC fechado (gl‑pion)", "Janus, como no PiKVM"),
+            ("Biblioteca de vídeo fechada (Rockit)", "O codificador aberto MPP da Rockchip no ustreamer"),
+            ("Programa fechado do divisor HDMI", "Nosso lt86102d, que ainda corrige o 1080p travado"),
+            ("Linux modificado do fabricante", "O kernel público da Rockchip"),
+        ],
+        "keep_h": "Código aberto em que nos apoiamos",
+        "keep": [
+            ("PiKVM kvmd e ustreamer", "GPL-3.0"), ("Linux", "GPL-2.0"), ("Buildroot", "GPL-2.0"),
+            ("Janus", "GPL-3.0"), ("Rockchip MPP", "Apache-2.0"), ("LVGL", "MIT"), ("nginx", "BSD-2"),
+            ("Driver Wi-Fi AIC8800", "GPL-2.0"),
+        ],
+        "closed_h": "Fechado, porque não dá para refazer",
+        "closed": [
+            ("Firmware do chip de Wi-Fi e Bluetooth", "AICSemi", "Roda dentro do chip; o Linux só entrega ao ligar, como em toda distribuição."),
+            ("Bootloader e modo de recuperação", "Rockchip, GL.iNet", "Nunca gravamos. É por ele que sempre dá para voltar, e as telas de instalação dele são reaproveitadas."),
+            ("Firmware do chip de captura HDMI", "Lontium", "Mora no chip e nunca é tocado."),
+        ],
+        "closed_note": "O repositório do código não guarda nenhum desses arquivos: a compilação tira eles da imagem do fabricante que você baixa. As imagens das versões trazem eles, com crédito.",
         "inst_lbl": "Instalar", "inst_h": "Instale em uns cinco minutos",
         "inst_p": "Você precisa do aparelho, um computador com porta de rede (ou adaptador USB de rede), um cabo e um alfinete para o furo do reset. São os passos de recuperação da própria GL.iNet, com o nosso arquivo no lugar do deles.",
         "inst_dl": "Baixar o arquivo de instalação", "inst_guide": "Guia completo (em inglês)",
@@ -109,22 +253,46 @@ T = {
             ("Desligue o aparelho e ligue o computador nele com um cabo de rede.", None),
             ("Segure o reset com o alfinete e ligue o aparelho. Solte quando a tela pedir.", None),
             ("Ponha o endereço do computador em 192.168.1.2, abra este endereço e envie o arquivo:", "192.168.1.1"),
-            (f"Espere uns três minutos. Ele reinicia no {BRAND['name']} e mostra um código para criar sua senha.", None),
+            (f"Espere uns três minutos. Ele reinicia no {N} e mostra um código para criar sua senha.", None),
         ],
+        "shot_setup": "Código de configuração 481 902, para digitar na página e criar a senha de administrador.",
         "faq_lbl": "Perguntas", "faq_h": "Antes de gravar",
         "faq": [
-            ("Dá para voltar ao firmware original?", f"Sim. O {BRAND['name']} nunca grava o bootloader nem o modo de recuperação, então o firmware da GL.iNet volta pela mesma página de recuperação."),
-            ("Precisa de internet?", "Não. Funciona na sua rede local. Só vai à internet para procurar atualizações, e isso pode ser desligado."),
-            ("Minhas configurações vêm junto?", f"Não. O {BRAND['name']} começa do zero, como depois de um reset de fábrica: você cria a senha e configura a rede de novo."),
+            ("Dá para voltar ao firmware original?", f"Sim. O {N} nunca grava o bootloader nem o modo de recuperação, então o firmware da GL.iNet volta pela mesma página de recuperação."),
+            ("Precisa de internet?", "Não. Funciona na sua rede local. Só vai à internet para acertar a hora e procurar atualizações, e a procura pode ser desligada."),
+            ("Minhas configurações vêm junto?", f"Não. O {N} começa do zero, como depois de um reset de fábrica: você cria a senha e configura a rede de novo."),
             ("É grátis?", "De graça para usar. O código é aberto para ler e compilar sob a licença PolyForm Shield, que só proíbe vender ou fazer um produto concorrente com ele."),
         ],
-        "built_lbl": "Feito sobre código aberto",
-        "built": f"O {BRAND['name']} se apoia no trabalho do PiKVM (kvmd), Linux, Buildroot, Rockchip MPP, Janus e LVGL, com créditos e licenças em toda versão.",
         "f_source": "Código", "f_releases": "Versões", "f_license": "Licença",
         "f_note": "Projeto independente, sem vínculo com a GL.iNet ou o PiKVM. Nomes de produtos são marcas dos seus donos.",
         "guide": f"{REPO}/blob/main/docs/user/install.md",
     },
 }
+
+# Line icons (24 px grid, stroke), drawn here so the site makes no third-party requests.
+ICON = {
+    "browser": '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 8h18"/><path d="M8 21h8"/><path d="M12 17v4"/>',
+    "server": '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01"/><path d="M7 16.5h.01"/>',
+    "pause": '<rect x="7" y="5" width="3.5" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="3.5" height="14" rx="1" fill="currentColor" stroke="none"/>',
+    "play": '<path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none"/>',
+    "replay": '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>',
+    "warn": '<path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.5"/>',
+    "arrow": '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
+    "check": '<path d="M5 12.5l4.5 4.5L19 7"/>',
+    "x": '<path d="M6 6l12 12"/><path d="M18 6L6 18"/>',
+}
+
+
+def icon(name: str, size: int = 24, cls: str = "") -> str:
+    c = f' class="{cls}"' if cls else ""
+    return (f'<svg{c} aria-hidden="true" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" '
+            f'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICON[name]}</svg>')
+
+
+def plate(inner: str, cls: str = "") -> str:
+    """The rack unit around a front screen picture: ears with screws, the glass, the picture."""
+    ear = '<div class="ear" aria-hidden="true"><span class="screw"></span><span class="screw"></span></div>'
+    return f'<div class="plate {cls}">{ear}<div class="glass">{inner}</div>{ear}</div>'
 
 
 def page(lang: str) -> str:
@@ -132,23 +300,97 @@ def page(lang: str) -> str:
     e = escape
     up = "" if lang == "en" else "../"
     a = f"{up}assets/"
+    shot = lambda name: f"{a}screens/{name}-{lang}.png"
     nav = "".join(f'<a href="#{i}">{e(n)}</a>' for i, n in t["nav"])
+
+    # Hero: the front screen tour. Without script it shows the first screen and its caption.
+    tour = t["tour"]
+    HIDDEN, NOTAB = ' aria-hidden="true"', ' tabindex="-1"'
+    tour_imgs = "".join(
+        f'<img id="tour-{k}" class="shot{" on" if i == 0 else ""}" src="{shot(k)}" width="456" height="180" alt="{e(alt)}"'
+        f'{"" if i == 0 else HIDDEN} decoding="async">'
+        for i, (k, _, _, alt) in enumerate(tour))
+    tour_tabs = "".join(
+        f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" aria-controls="tour-{k}" '
+        f'data-cap="{e(cap)}"{"" if i == 0 else NOTAB}><span>{e(label)}</span><i class="bar" aria-hidden="true"></i></button>'
+        for i, (k, label, cap, _) in enumerate(tour))
+
+    # What it is: the path of the picture and of the keys.
+    nodes = t["kvm_nodes"]
+    link = lambda label: (f'<div class="link" aria-hidden="true"><span class="lane pic"></span><span class="lane keys"></span>'
+                          f'<span class="lbl">{e(label)}</span></div>')
+    kvm = (f'<div class="kvm" role="img" aria-label="{e(t["kvm_label"])}">'
+           f'<div class="node">{icon("browser", 28)}<b>{e(nodes[0][0])}</b><span>{e(nodes[0][1])}</span></div>'
+           + link(t["kvm_links"][0]) +
+           f'<div class="node dev"><img src="{a}mark.svg" alt="" width="56" height="30"><b>{e(nodes[1][0])}</b><span>{e(nodes[1][1])}</span></div>'
+           + link(t["kvm_links"][1]) +
+           f'<div class="node">{icon("server", 28)}<b>{e(nodes[2][0])}</b><span>{e(nodes[2][1])}</span></div>'
+           '</div>'
+           f'<div class="legend" aria-hidden="true"><span><i class="sw pic"></i>{e(t["kvm_pic"])}</span>'
+           f'<span><i class="sw keys"></i>{e(t["kvm_keys"])}</span></div>')
     how = "".join(
         f'<li class="card step"><span class="num" aria-hidden="true">{k}</span><div><h3>{e(h)}</h3><p>{e(p)}</p></div></li>'
         for k, (h, p) in enumerate(t["how"], 1))
     feats = "".join(
         f'<div class="card"><div class="tag"><span class="led g" aria-hidden="true"></span><span class="lbl">{e(tag)}</span></div><h3>{e(h)}</h3><p>{e(p)}</p></div>'
         for tag, h, p in t["feats"])
+
+    # Update demo. The markup is the end state of "it starts", so it reads right without script.
+    (s1h, s1p), (s2h, s2p) = t["upd_steps"]
+    okh, okp = t["upd_end_ok"]
+    fh, fp = t["upd_end_fail"]
+    st = lambda cls, text: f'<span class="st {cls}">{e(text)}</span>'
+    upd = f"""<div class="upd" data-upd data-stage="3" data-outcome="ok">
+<div class="upd-ctl">
+<ol class="upd-steps">
+<li data-s="1"><span class="num" aria-hidden="true">1</span><div><h3>{e(s1h)}</h3><p>{e(s1p)}</p></div></li>
+<li data-s="2"><span class="num" aria-hidden="true">2</span><div><h3>{e(s2h)}</h3><p>{e(s2p)}</p></div></li>
+<li data-s="3"><span class="num" aria-hidden="true">3</span><div class="end ok"><h3>{e(okh)}</h3><p>{e(okp)}</p></div><div class="end fail"><h3>{e(fh)}</h3><p>{e(fp)}</p></div></li>
+</ol>
+<div class="upd-btns">
+<div class="seg out" role="group" aria-label="{e(t['upd_out_label'])}"><button type="button" data-out="ok" aria-pressed="true">{icon("check", 16)}{e(t['upd_ok'])}</button><button type="button" data-out="fail" aria-pressed="false">{icon("x", 16)}{e(t['upd_fail'])}</button></div>
+<button type="button" class="btn sec small" data-replay>{icon("replay", 18)}{e(t['upd_replay'])}</button>
+</div>
+</div>
+<div class="upd-vis">
+<div class="slots" aria-hidden="true">
+<div class="boot"><span>{e(t['s_boot'])}</span>{icon("arrow", 16)}</div>
+<div class="slot a"><span class="lbl">{e(t['slot'])} A</span><span class="ver">0.2.0</span><span class="state"><i class="led"></i>{st("s0 s1 s2", t['s_running'])}{st("ok", t['s_kept'])}{st("fail", t['s_back'])}</span></div>
+<div class="slot b"><i class="fill"></i><span class="lbl">{e(t['slot'])} B</span><span class="ver">0.3.0</span><span class="state"><i class="led"></i>{st("s0", t['s_empty'])}{st("s1", t['s_writing'])}{st("s2", t['s_trial'])}{st("ok", t['s_running'])}{st("fail", t['s_failed'])}</span></div>
+</div>
+<div class="upd-screen">
+{plate(f'<img class="shot v1" src="{shot("updateverifying")}" width="456" height="180" alt="{e(t["shot_verifying"])}" loading="lazy"><img class="shot v2" src="{shot("updaterestarting")}" width="456" height="180" alt="{e(t["shot_restarting"])}" loading="lazy"><img class="shot v3" src="{shot("main")}" width="456" height="180" alt="{e(t["shot_main"])}" loading="lazy">')}
+<div class="webnote" role="note"><span class="lbl">{e(t['web_where'])}</span><p>{icon("warn", 18)}<span>{e(t['web_msg'])}</span></p></div>
+</div>
+</div>
+</div>"""
+
+    # Who it talks to.
+    yes = "".join(f'<li><div><b>{e(h)}</b><span>{e(p)}</span></div><i class="wire" aria-hidden="true"></i></li>' for h, p in t["yes"])
+    no = "".join(f'<li style="--i:{k}"><i class="wire" aria-hidden="true">{icon("x", 14)}</i><div><b><span class="x">{e(h)}</span></b><span>{e(p)}</span></div></li>' for k, (h, p) in enumerate(t["no"]))
+    talk = f"""<div class="talk">
+<div class="talk-col yes"><span class="lbl"><i class="led g" aria-hidden="true"></i>{e(t['talk_yes'])}</span><ul>{yes}</ul></div>
+<div class="talk-dev" aria-hidden="true"><img src="{a}mark.svg" alt="" width="92" height="50"><b>{e(t['talk_dev'])}</b><span>{e(t['talk_dev2'])}</span></div>
+<div class="talk-col no"><span class="lbl"><i class="led r" aria-hidden="true"></i>{e(t['talk_no'])}</span><ul>{no}</ul></div>
+</div>"""
+
+    # What we took out and what we kept.
+    rep = "".join(f'<li style="--i:{k}"><s><span class="x">{e(old)}</span></s>{icon("arrow", 16, "to")}<b>{e(new)}</b></li>' for k, (old, new) in enumerate(t["rep"]))
+    keep = "".join(f'<li><b>{e(n)}</b><span class="lic">{e(l)}</span></li>' for n, l in t["keep"])
+    closed = "".join(f'<li><div><b>{e(n)}</b><span class="who">{e(w)}</span></div><p>{e(p)}</p></li>' for n, w, p in t["closed"])
+
     steps = "".join(
-        f'<li><span class="num" aria-hidden="true">{k}</span><p>{e(p)}'
-        + (f' <a class="ip" href="http://{ip}/">{ip}</a>' if ip else "") + "</p></li>"
+        f'<li><span class="num" aria-hidden="true">{k}</span><div><p>{e(p)}'
+        + (f' <a class="ip" href="http://{ip}/">{ip}</a>' if ip else "") + "</p>"
+        + (plate(f'<img class="shot" src="{shot("setupcode")}" width="456" height="180" alt="{e(t["shot_setup"])}" loading="lazy">', "small") if k == 5 else "")
+        + "</div></li>"
         for k, (p, ip) in enumerate(t["steps"], 1))
     faq = "".join(f'<div class="card"><h3>{e(h)}</h3><p>{e(p)}</p></div>' for h, p in t["faq"])
     en_cur = "true" if lang == "en" else "false"
     pt_cur = "true" if lang == "pt" else "false"
     url = BRAND["site"] + ("" if lang == "en" else "pt/")
     return f"""<!doctype html>
-<html lang="{t['html_lang']}">
+<html lang="{t['html_lang']}" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -167,12 +409,14 @@ def page(lang: str) -> str:
 <link rel="apple-touch-icon" href="{a}icon.png">
 <link rel="preload" href="{a}fonts/SpaceGrotesk-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="{a}site.css">
+<script>document.documentElement.className = "js";</script>
+<script src="{a}site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">{e(t['skip'])}</a>
 <header class="top">
 <div class="wrap">
-<a class="logo" href="#main"><img src="{a}mark.svg" alt="" width="46" height="25"><span>{e(BRAND['name'])}</span></a>
+<a class="logo" href="#main"><img src="{a}mark.svg" alt="" width="46" height="25"><span>{e(N)}</span></a>
 <nav class="nav" aria-label="{e(t['nav_label'])}">{nav}</nav>
 <div class="seg" role="group" aria-label="{e(t['lang_label'])}"><a href="{up or './'}" hreflang="en" lang="en" aria-current="{en_cur}">EN</a><a href="{'./' if lang == 'pt' else 'pt/'}" hreflang="pt-BR" lang="pt-BR" aria-current="{pt_cur}">PT</a></div>
 <a class="btn sec small" href="{REPO}">GitHub</a>
@@ -188,19 +432,20 @@ def page(lang: str) -> str:
 <div class="btns"><a class="btn pri" href="#install">{e(t['cta_install'])}</a><a class="btn sec" href="{REPO}">{e(t['cta_source'])}</a></div>
 <p class="status"><span class="led a" aria-hidden="true"></span><span><b>{e(t['status_head'])}</b> {e(t['status'])}</span></p>
 </div>
-<figure class="unit">
-<div class="plate">
-<div class="ear" aria-hidden="true"><span class="screw"></span><span class="screw"></span></div>
-<div class="glass"><img src="{a}front-{lang}.png" width="456" height="180" alt="{e(t['front_alt'])}"></div>
-<div class="ear" aria-hidden="true"><span class="screw"></span><span class="screw"></span></div>
+<figure class="unit tour" data-tour data-pause="{e(t['tour_pause'])}" data-play="{e(t['tour_play'])}">
+{plate(tour_imgs, "stack")}
+<div class="tour-bar">
+<div class="tabs" role="tablist" aria-label="{e(t['tour_label'])}">{tour_tabs}</div>
+<button type="button" class="tour-play" data-toggle aria-label="{e(t['tour_pause'])}">{icon("pause", 18, "i-pause")}{icon("play", 18, "i-play")}</button>
 </div>
-<figcaption class="lbl">{e(t['caption'])}</figcaption>
+<figcaption class="tour-cap">{e(tour[0][2])}</figcaption>
 </figure>
 </section>
 
 <section id="what" class="band">
 <div class="wrap section">
 <div class="head"><span class="lbl">{e(t['what_lbl'])}</span><h2>{e(t['what_h'])}</h2><p class="p">{e(t['what_p'])}</p></div>
+<div class="kvm-wrap">{kvm}</div>
 <ol class="grid three">{how}</ol>
 </div>
 </section>
@@ -210,27 +455,51 @@ def page(lang: str) -> str:
 <div class="grid">{feats}</div>
 </section>
 
-<section id="install" class="band">
-<div class="wrap install">
+<section id="updates" class="band">
+<div class="wrap section">
+<div class="head"><span class="lbl">{e(t['upd_lbl'])}</span><h2>{e(t['upd_h'])}</h2><p class="p">{e(t['upd_p'])}</p></div>
+{upd}
+</div>
+</section>
+
+<section id="privacy" class="wrap section">
+<div class="head"><span class="lbl">{e(t['talk_lbl'])}</span><h2>{e(t['talk_h'])}</h2><p class="p">{e(t['talk_p'])}</p></div>
+{talk}
+</section>
+
+<section id="open" class="band">
+<div class="wrap section">
+<div class="head"><span class="lbl">{e(t['open_lbl'])}</span><h2>{e(t['open_h'])}</h2><p class="p">{e(t['open_p'])}</p></div>
+<div class="open">
+<div class="card rep"><h3>{e(t['rep_h'])}</h3><p>{e(t['rep_note'])}</p><ul>{rep}</ul></div>
+<div class="open-side">
+<div class="card keep"><h3>{e(t['keep_h'])}</h3><ul>{keep}</ul></div>
+<div class="card closed"><h3>{e(t['closed_h'])}</h3><ul>{closed}</ul><p class="note">{e(t['closed_note'])}</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="install" class="wrap install">
 <div class="copy">
 <span class="lbl">{e(t['inst_lbl'])}</span><h2>{e(t['inst_h'])}</h2><p class="p">{e(t['inst_p'])}</p>
 <div class="btns"><a class="btn pri" href="{REPO}/releases/latest">{e(t['inst_dl'])}</a><a class="btn sec" href="{t['guide']}">{e(t['inst_guide'])}</a></div>
 <p class="back">{e(t['inst_back'])}</p>
 </div>
 <ol class="steps">{steps}</ol>
-</div>
 </section>
 
-<section id="faq" class="wrap section">
+<section id="faq" class="band">
+<div class="wrap section">
 <div class="head"><span class="lbl">{e(t['faq_lbl'])}</span><h2>{e(t['faq_h'])}</h2></div>
 <div class="grid two">{faq}</div>
-<div class="built"><span class="lbl">{e(t['built_lbl'])}</span><p class="p">{e(t['built'])}</p></div>
+</div>
 </section>
 </main>
 
 <footer class="foot">
 <div class="wrap">
-<span class="name">{e(BRAND['name'])}</span>
+<span class="name">{e(N)}</span>
 <a href="{REPO}">{e(t['f_source'])}</a>
 <a href="{REPO}/releases">{e(t['f_releases'])}</a>
 <a href="{REPO}/blob/main/LICENSE.md">{e(t['f_license'])}</a>
