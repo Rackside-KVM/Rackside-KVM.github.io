@@ -12,8 +12,8 @@ BRAND = {
     "name": "Rackside OS",
     "site": "https://rackside-kvm.github.io/",
     "repo": "https://github.com/Rackside-KVM/Rackside-RM10",
-    # While the OS repository is private, its file links lead nowhere for visitors: the docs leave them out.
-    "repo_public": False,
+    # The docs link each guide to its source file for edits; False leaves those links out (private repo).
+    "repo_public": True,
 }
 REPO = BRAND["repo"]
 N = BRAND["name"]
@@ -143,7 +143,7 @@ T = {
         ],
         "f_source": "Source", "f_releases": "Releases", "f_license": "Licence",
         "f_note": "An independent project, not affiliated with GL.iNet or PiKVM. Product names are trademarks of their owners.",
-        "guide": f"{REPO}/blob/main/docs/user/install.md",
+        "guide": "docs/install.html",
     },
     "pt": {
         "html_lang": "pt-BR",
@@ -269,7 +269,7 @@ T = {
         ],
         "f_source": "Código", "f_releases": "Versões", "f_license": "Licença",
         "f_note": "Projeto independente, sem vínculo com a GL.iNet ou o PiKVM. Nomes de produtos são marcas dos seus donos.",
-        "guide": f"{REPO}/blob/main/docs/user/install.md",
+        "guide": "docs/install.html",
     },
 }
 

@@ -41,7 +41,7 @@
 
 <main id="main">
 <article class="doc">
-<div class="crumb"><a href="/pt/docs/">Guia</a><span aria-hidden="true">›</span><span>Primeiros passos</span><span class="tape">Para a versão 0.8</span></div>
+<div class="crumb"><a href="/pt/docs/">Guia</a><span aria-hidden="true">›</span><span>Primeiros passos</span><span class="tape">Para a versão 0.10</span></div>
 <h1>Instalação</h1>
 
 <p class="lead">O Rackside OS é instalado pelo modo de recuperação que o fabricante já colocou no aparelho. Você precisa de um computador com um cabo de rede ligado ao aparelho e do arquivo de instalação <code>rackside-os-rm10-X.Y.Z-install.img</code>, que fica nas versões publicadas do projeto. Os mesmos passos recuperam um aparelho que não liga.</p>
@@ -51,7 +51,7 @@
 <ul><li>São gravadas as partições <code>boot</code> e <code>rootfs</code> do aparelho, mais o carregador e a tabela de partições do próprio fabricante, os mesmos bytes que o aparelho já tem. O U-Boot e o modo de recuperação dele nunca mudam, então dá sempre para gravar o firmware oficial de volta do mesmo jeito (<a href="/pt/docs/recovery.html">Recuperação</a>). Só mudam as imagens que o U-Boot mostra enquanto você segura o reset: elas vêm da partição <code>boot</code>, que agora é nossa.</li><li>As configurações do firmware do fabricante não são aproveitadas: o Rackside OS começa como depois de uma restauração de fábrica.</li><li>O arquivo de instalação não é assinado pelo fabricante; o modo de recuperação do fabricante não exige isso. Já a página web de atualização do fabricante recusa qualquer arquivo que ele não tenha assinado, então ela não serve para instalar o Rackside OS.</li><li>Depois do primeiro uso, as atualizações vêm do próprio Rackside OS (<a href="/pt/docs/update.html">Atualizações</a>).</li></ul>
 <p>O sistema fica em duas cópias na partição de dados; o primeiro início de uma cópia nova é um teste, e o aparelho volta para a anterior se ela não subir.</p>
 <nav class="pager" aria-label="Guias"><a href="/pt/docs/"><span class="lbl">‹ Antes</span>Comece aqui</a><a class="nx" href="/pt/docs/first-start.html"><span class="lbl">Próximo ›</span>Primeiro uso</a></nav>
-<p class="edit"><a href="/pt/docs/install.md">Esta página em Markdown</a></p>
+<p class="edit"><a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/docs/user/pt/install.md" rel="noopener">Melhore esta página no GitHub</a> · <a href="/pt/docs/install.md">Esta página em Markdown</a></p>
 </article>
 </main>
 

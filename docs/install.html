@@ -41,7 +41,7 @@
 
 <main id="main">
 <article class="doc">
-<div class="crumb"><a href="/docs/">Docs</a><span aria-hidden="true">›</span><span>Get started</span><span class="tape">For version 0.8</span></div>
+<div class="crumb"><a href="/docs/">Docs</a><span aria-hidden="true">›</span><span>Get started</span><span class="tape">For version 0.10</span></div>
 <h1>Install</h1>
 
 <p class="lead">Rackside OS installs through the recovery mode built into the device by the vendor. You need a computer with a network cable to the device, and the install file <code>rackside-os-rm10-X.Y.Z-install.img</code> from the project&#x27;s releases. The same steps bring back a device that does not start.</p>
@@ -51,7 +51,7 @@
 <ul><li>It writes the device&#x27;s <code>boot</code> and <code>rootfs</code> partitions, plus the vendor&#x27;s own loader and partition table, the same bytes the device already has. It never changes U-Boot or its recovery mode, so the official firmware can always be flashed back the same way (<a href="/docs/recovery.html">Recovery</a>). Only the pictures U-Boot shows while you hold reset change: they come from the <code>boot</code> partition, which is now ours.</li><li>The settings of the vendor firmware are not carried over: Rackside OS starts as after a factory reset.</li><li>The install file is not signed by the vendor; the vendor&#x27;s recovery mode does not ask for it. The vendor&#x27;s web update page, on the other hand, refuses any file the vendor did not sign, so it cannot be used to install Rackside OS.</li><li>After the first start, updates come from Rackside OS itself (<a href="/docs/update.html">Update</a>).</li></ul>
 <p>The system lives in two copies on the data partition; the first start of a new copy is a trial, and the device goes back to the previous one if it does not come up.</p>
 <nav class="pager" aria-label="Guides"><a href="/docs/"><span class="lbl">‹ Before</span>Start here</a><a class="nx" href="/docs/first-start.html"><span class="lbl">Next ›</span>First start</a></nav>
-<p class="edit"><a href="/docs/install.md">This page as Markdown</a></p>
+<p class="edit"><a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/docs/user/install.md" rel="noopener">Improve this page on GitHub</a> · <a href="/docs/install.md">This page as Markdown</a></p>
 </article>
 </main>
 
