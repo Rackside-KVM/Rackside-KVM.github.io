@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rackside OS: open firmware for the GL.iNet Comet Pro</title>
+<meta name="description" content="Replace the factory software of the GL.iNet Comet Pro (RM10) KVM with an open system built on PiKVM. No cloud, safe updates, always reversible.">
+<meta name="theme-color" content="#121110">
+<link rel="canonical" href="https://rackside-kvm.github.io/">
+<link rel="alternate" hreflang="en" href="https://rackside-kvm.github.io/">
+<link rel="alternate" hreflang="pt-BR" href="https://rackside-kvm.github.io/pt/">
+<meta property="og:title" content="Rackside OS: open firmware for the GL.iNet Comet Pro">
+<meta property="og:description" content="Replace the factory software of the GL.iNet Comet Pro (RM10) KVM with an open system built on PiKVM. No cloud, safe updates, always reversible.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rackside-kvm.github.io/">
+<meta property="og:image" content="https://rackside-kvm.github.io/assets/icon.png">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/fonts/SpaceGrotesk-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="#main"><img src="assets/mark.svg" alt="" width="46" height="25"><span>Rackside OS</span></a>
+<nav class="nav" aria-label="Sections"><a href="#what">What it is</a><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">Questions</a></nav>
+<div class="seg" role="group" aria-label="Language"><a href="./" hreflang="en" lang="en" aria-current="true">EN</a><a href="pt/" hreflang="pt-BR" lang="pt-BR" aria-current="false">PT</a></div>
+<a class="btn sec small" href="https://github.com/Rackside-KVM/Rackside-RM10">GitHub</a>
+</div>
+</header>
+
+<main id="main">
+<section class="wrap hero">
+<div class="copy">
+<span class="tape">OPEN FIRMWARE · GL.iNet COMET PRO (RM10)</span>
+<h1>Your KVM. Your rack. No cloud.</h1>
+<p class="p lead">Rackside OS replaces the factory software of the GL.iNet Comet Pro. You get the full PiKVM in your browser, a front screen that helps, and updates that cannot leave you stranded. The device never talks to a vendor cloud.</p>
+<div class="btns"><a class="btn pri" href="#install">How to install</a><a class="btn sec" href="https://github.com/Rackside-KVM/Rackside-RM10">Source on GitHub</a></div>
+<p class="status"><span class="led a" aria-hidden="true"></span><span><b>In development.</b> It runs every day on a test unit. Try it if you are comfortable flashing firmware; going back to the original is always possible.</span></p>
+</div>
+<figure class="unit">
+<div class="plate">
+<div class="ear" aria-hidden="true"><span class="screw"></span><span class="screw"></span></div>
+<div class="glass"><img src="assets/front-en.png" width="456" height="180" alt="The device&#x27;s front screen: the time, Wi-Fi, temperature, the address and the HDMI input."></div>
+<div class="ear" aria-hidden="true"><span class="screw"></span><span class="screw"></span></div>
+</div>
+<figcaption class="lbl">The front screen, as the device draws it</figcaption>
+</figure>
+</section>
+
+<section id="what" class="band">
+<div class="wrap section">
+<div class="head"><span class="lbl">What it is</span><h2>A keyboard, screen and mouse for a computer that is somewhere else</h2><p class="p">A KVM over IP plugs into a computer like a monitor and a keyboard would, and lets you use that computer from a browser. It works before the operating system starts, so you can fix a server that does not boot, change BIOS settings or install a new system without walking to the rack.</p></div>
+<ol class="grid three"><li class="card step"><span class="num" aria-hidden="true">1</span><div><h3>Plug it in</h3><p>HDMI and USB from the device to the computer you want to reach, and a network cable or Wi-Fi.</p></div></li><li class="card step"><span class="num" aria-hidden="true">2</span><div><h3>Open its address</h3><p>The front screen shows the address. Open it in any browser on your network.</p></div></li><li class="card step"><span class="num" aria-hidden="true">3</span><div><h3>Use the computer</h3><p>See its screen and type and click as if you were there, from power-on to desktop.</p></div></li></ol>
+</div>
+</section>
+
+<section id="features" class="wrap section">
+<div class="head"><span class="lbl">Features</span><h2>What changes when you switch</h2></div>
+<div class="grid"><div class="card"><div class="tag"><span class="led g" aria-hidden="true"></span><span class="lbl">PRIVACY</span></div><h3>No cloud, no phone-home</h3><p>No vendor account, remote tunnel or background check-ins. The device talks only to what you point it at.</p></div><div class="card"><div class="tag"><span class="led g" aria-hidden="true"></span><span class="lbl">REMOTE CONTROL</span></div><h3>The full PiKVM in your browser</h3><p>Video up to 4K at 30 frames per second, keyboard, mouse and virtual USB drives, from the open-source PiKVM project.</p></div><div class="card"><div class="tag"><span class="led g" aria-hidden="true"></span><span class="lbl">FRONT SCREEN</span></div><h3>A front screen that helps</h3><p>Clock, network status, Wi-Fi setup on the screen or from your phone, and the HDMI input with a live preview. In English and Portuguese.</p></div><div class="card"><div class="tag"><span class="led g" aria-hidden="true"></span><span class="lbl">UPDATES</span></div><h3>Updates that cannot strand you</h3><p>The device keeps two copies of the system. A new version starts once as a trial and stays only if it works; if not, the device goes back by itself.</p></div><div class="card"><div class="tag"><span class="led g" aria-hidden="true"></span><span class="lbl">TRUST</span></div><h3>Signed, never locked</h3><p>Every release is signed. The device tells you whether a file is signed by the project, and still lets you install your own after a warning.</p></div><div class="card"><div class="tag"><span class="led g" aria-hidden="true"></span><span class="lbl">YOUR DEVICE</span></div><h3>Always reversible</h3><p>The factory recovery mode is never touched, so the original GL.iNet firmware goes back the same way it came off.</p></div></div>
+</section>
+
+<section id="install" class="band">
+<div class="wrap install">
+<div class="copy">
+<span class="lbl">Install</span><h2>Install in about five minutes</h2><p class="p">You need the device, a computer with a network port (or a USB network adapter), a cable and a pin for the reset hole. These are GL.iNet’s own recovery steps, with our file instead of theirs.</p>
+<div class="btns"><a class="btn pri" href="https://github.com/Rackside-KVM/Rackside-RM10/releases/latest">Download the install file</a><a class="btn sec" href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/docs/user/install.md">Full guide</a></div>
+<p class="back">Changed your mind? The same steps with GL.iNet’s firmware file put the original back.</p>
+</div>
+<ol class="steps"><li><span class="num" aria-hidden="true">1</span><p>Download the install file from the latest release.</p></li><li><span class="num" aria-hidden="true">2</span><p>Turn the device off and connect your computer to it with a network cable.</p></li><li><span class="num" aria-hidden="true">3</span><p>Hold the reset pinhole and power the device on. Let go when its screen tells you to.</p></li><li><span class="num" aria-hidden="true">4</span><p>Set your computer’s address to 192.168.1.2, open this address and upload the file: <a class="ip" href="http://192.168.1.1/">192.168.1.1</a></p></li><li><span class="num" aria-hidden="true">5</span><p>Wait about three minutes. It restarts into Rackside OS and shows a code to create your password.</p></li></ol>
+</div>
+</section>
+
+<section id="faq" class="wrap section">
+<div class="head"><span class="lbl">Questions</span><h2>Before you flash</h2></div>
+<div class="grid two"><div class="card"><h3>Can I go back to the original firmware?</h3><p>Yes. Rackside OS never writes the bootloader or the recovery mode, so GL.iNet’s firmware installs back through the same recovery page.</p></div><div class="card"><h3>Does it need the internet?</h3><p>No. It works on your local network. It only goes online to check for updates, and you can turn that off.</p></div><div class="card"><h3>Will my settings carry over?</h3><p>No. Rackside OS starts fresh, like after a factory reset: you set the password and network again.</p></div><div class="card"><h3>Is it free?</h3><p>Free to use. The source is open to read and build under the PolyForm Shield licence, which only forbids selling it or making a competing product from it.</p></div></div>
+<div class="built"><span class="lbl">Built on open source</span><p class="p">Rackside OS stands on the work of PiKVM (kvmd), Linux, Buildroot, Rockchip MPP, Janus and LVGL, with credit and licences in every release.</p></div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="wrap">
+<span class="name">Rackside OS</span>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10">Source</a>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10/releases">Releases</a>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/LICENSE.md">Licence</a>
+<span class="note">An independent project, not affiliated with GL.iNet or PiKVM. Product names are trademarks of their owners.</span>
+</div>
+</footer>
+</body>
+</html>
