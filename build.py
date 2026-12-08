@@ -23,6 +23,7 @@ T = {
         "desc": "Replace the factory software of the GL.iNet Comet Pro (RM10) KVM with an open system built on PiKVM. No cloud, safe updates, always reversible.",
         "skip": "Skip to content", "nav_label": "Sections", "lang_label": "Language",
         "nav": [("what", "What it is"), ("features", "Features"), ("open", "Inside"), ("install", "Install"), ("faq", "Questions")],
+        "nav_docs": "Docs",
         "tape": "OPEN FIRMWARE · GL.iNet COMET PRO (RM10)",
         "h1": "Your KVM. Your rack. No cloud.",
         "lead": f"{N} replaces the factory software of the GL.iNet Comet Pro. You get the full PiKVM in your browser, a front screen that helps, and updates that cannot leave you stranded. The device never talks to a vendor cloud.",
@@ -148,6 +149,7 @@ T = {
         "desc": "Troque o software de fábrica do KVM GL.iNet Comet Pro (RM10) por um sistema aberto feito sobre o PiKVM. Sem nuvem, atualização segura, sempre dá para voltar.",
         "skip": "Pular para o conteúdo", "nav_label": "Seções", "lang_label": "Idioma",
         "nav": [("what", "O que é"), ("features", "Recursos"), ("open", "Por dentro"), ("install", "Instalar"), ("faq", "Perguntas")],
+        "nav_docs": "Guia",
         "tape": "FIRMWARE ABERTO · GL.iNet COMET PRO (RM10)",
         "h1": "Seu KVM. Seu rack. Sem nuvem.",
         "lead": f"O {N} substitui o software de fábrica do GL.iNet Comet Pro. Você tem o PiKVM completo no navegador, uma tela frontal que ajuda e atualizações que não te deixam na mão. O aparelho nunca fala com a nuvem do fabricante.",
@@ -302,6 +304,7 @@ def page(lang: str) -> str:
     a = f"{up}assets/"
     shot = lambda name: f"{a}screens/{name}-{lang}.png"
     nav = "".join(f'<a href="#{i}">{e(n)}</a>' for i, n in t["nav"])
+    nav += f'<a href="docs/">{e(t["nav_docs"])}</a>'
 
     # Hero: the front screen tour. Without script it shows the first screen and its caption.
     tour = t["tour"]

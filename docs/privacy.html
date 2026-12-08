@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy and security · Rackside OS</title>
+<meta name="description" content="Who the device talks to on the internet, what protects its web page, the front screen and the setup Wi-Fi, and how updates are checked.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://rackside-kvm.github.io/docs/privacy.html">
+<link rel="alternate" hreflang="pt-BR" href="https://rackside-kvm.github.io/pt/docs/privacy.html">
+<link rel="alternate" type="text/markdown" href="/docs/privacy.md">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/docs.js" defer></script>
+</head>
+<body class="docs" data-lang="en" data-results="{n} results" data-none="Nothing found.">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="/"><img src="/assets/mark.svg" alt="" width="46" height="25"><span>Rackside OS</span></a>
+<nav class="nav" aria-label="Sections"><a href="/#what">What it is</a><a href="/#features">Features</a><a href="/#open">Inside</a><a href="/#install">Install</a><a href="/#faq">Questions</a><a href="/docs/" aria-current="page">Docs</a></nav>
+<div class="seg" role="group" aria-label="Language"><a href="/docs/privacy.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="/pt/docs/privacy.html" hreflang="pt-BR" lang="pt-BR" aria-current="false">PT</a></div>
+<a class="btn sec small" href="https://github.com/Rackside-KVM/Rackside-RM10">GitHub</a>
+</div>
+</header>
+
+<div class="doclay">
+<details class="side" open>
+<summary class="menu">Guides</summary>
+<div class="side-in">
+<div class="search" role="search">
+<label class="sr" for="q">Search the docs</label>
+<input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+</div>
+<div class="results" id="results" hidden><p class="count" id="count" aria-live="polite"></p><div id="hits"></div></div>
+<nav class="guides" aria-label="Guides"><div class="grp"><span class="lbl">Get started</span><a href="/docs/"><span class="led" aria-hidden="true"></span>Start here</a><a href="/docs/install.html"><span class="led" aria-hidden="true"></span>Install</a><a href="/docs/first-start.html"><span class="led" aria-hidden="true"></span>First start</a></div><div class="grp"><span class="lbl">Everyday</span><a href="/docs/using-the-kvm.html"><span class="led" aria-hidden="true"></span>Using the KVM</a><a href="/docs/front-screen.html"><span class="led" aria-hidden="true"></span>The front screen</a><a href="/docs/settings.html"><span class="led" aria-hidden="true"></span>Settings</a></div><div class="grp"><span class="lbl">Keep it running</span><a href="/docs/update.html"><span class="led" aria-hidden="true"></span>Updates</a><a href="/docs/troubleshooting.html"><span class="led" aria-hidden="true"></span>Something is wrong</a><a href="/docs/recovery.html"><span class="led" aria-hidden="true"></span>Recovery</a></div><div class="grp"><span class="lbl">About</span><a href="/docs/privacy.html" aria-current="page"><span class="led" aria-hidden="true"></span>Privacy and security</a></div></nav>
+</div>
+</details>
+
+<main id="main">
+<article class="doc">
+<div class="crumb"><a href="/docs/">Docs</a><span aria-hidden="true">›</span><span>About</span><span class="tape">For version 0.8</span></div>
+<h1>Privacy and security</h1>
+<details class="jump"><summary>On this page</summary><div class="list"><a href="#who-the-device-talks-to">Who the device talks to</a><a href="#what-protects-it">What protects it</a><a href="#keep-it-safe">Keep it safe</a></div></details>
+<h2 id="who-the-device-talks-to">Who the device talks to</h2>
+<p>Rackside OS has no vendor account and no cloud. On its own, the device reaches only:</p>
+<ul><li><b>Time servers</b>, to keep its clock right. You can change them on the System page.</li><li><b>GitHub</b>, once a day, to see if there is a new version, only while <b>Check for updates once a day</b> is on. You can turn it off on the System page.</li><li><b>Google&#x27;s STUN server</b>, when you open the video, as PiKVM does, so the picture can reach you through a router.</li></ul>
+<p>Everything else happens on your own network, between your browser and the device.</p>
+<h2 id="what-protects-it">What protects it</h2>
+<ul><li><b>The web page</b> needs your password. There is no default password: it is created with a code that only the front screen shows (<a href="/docs/first-start.html">First start</a>).</li><li><b>The front screen</b> can be locked with a PIN (<a href="/docs/front-screen.html">The front screen</a>).</li><li><b>The setup Wi‑Fi</b> (<b>By phone</b>) only turns on from the front screen, uses a new password each time, and closes after 10 minutes.</li><li><b>The serial console</b> over USB is off unless an administrator turns it on.</li><li><b>Updates are signed.</b> The device checks each new version&#x27;s signature before it installs it, and warns you about a file that is not signed by the project. It still lets you install your own: it is your device (<a href="/docs/update.html">Updates</a>).</li></ul>
+<h2 id="keep-it-safe">Keep it safe</h2>
+<ul><li>Choose a strong web password, and keep the device on a network you trust.</li><li>Do not open the device&#x27;s page to the internet. To reach it from away, use a VPN to your network.</li><li>Install updates: they fix problems as they are found.</li></ul>
+<p>To report a security problem, see the project&#x27;s <a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/SECURITY.md" rel="noopener">security policy</a>.</p>
+<nav class="pager" aria-label="Guides"><a href="/docs/recovery.html"><span class="lbl">‹ Before</span>Recovery</a></nav>
+<p class="edit"><a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/docs/user/privacy.md" rel="noopener">Improve this page on GitHub</a> · <a href="/docs/privacy.md">This page as Markdown</a></p>
+</article>
+</main>
+
+<aside class="toc">
+<nav class="toc-list" aria-label="On this page"><span class="lbl">On this page</span><div class="list"><a href="#who-the-device-talks-to">Who the device talks to</a><a href="#what-protects-it">What protects it</a><a href="#keep-it-safe">Keep it safe</a></div></nav>
+<div class="ai"><span class="lbl">For AI assistants</span><a href="/docs/privacy.md">This page as Markdown</a><a href="/llms.txt">llms.txt (every guide)</a></div>
+</aside>
+</div>
+
+<footer class="foot">
+<div class="wrap">
+<span class="name">Rackside OS</span>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10">Source</a>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10/releases">Releases</a>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/LICENSE.md">Licence</a>
+<span class="note">An independent project, not affiliated with GL.iNet or PiKVM. Product names are trademarks of their owners.</span>
+</div>
+</footer>
+</body>
+</html>

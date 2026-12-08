@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidade e segurança · Rackside OS</title>
+<meta name="description" content="Com quem o aparelho conversa na internet, o que protege a página web, a tela frontal e o Wi-Fi de configuração, e como as atualizações são conferidas.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://rackside-kvm.github.io/docs/privacy.html">
+<link rel="alternate" hreflang="pt-BR" href="https://rackside-kvm.github.io/pt/docs/privacy.html">
+<link rel="alternate" type="text/markdown" href="/pt/docs/privacy.md">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/docs.js" defer></script>
+</head>
+<body class="docs" data-lang="pt" data-results="{n} resultados" data-none="Nada encontrado.">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="/pt/"><img src="/assets/mark.svg" alt="" width="46" height="25"><span>Rackside OS</span></a>
+<nav class="nav" aria-label="Seções"><a href="/pt/#what">O que é</a><a href="/pt/#features">Recursos</a><a href="/pt/#open">Por dentro</a><a href="/pt/#install">Instalar</a><a href="/pt/#faq">Perguntas</a><a href="/pt/docs/" aria-current="page">Guia</a></nav>
+<div class="seg" role="group" aria-label="Idioma"><a href="/docs/privacy.html" hreflang="en" lang="en" aria-current="false">EN</a><a href="/pt/docs/privacy.html" hreflang="pt-BR" lang="pt-BR" aria-current="true">PT</a></div>
+<a class="btn sec small" href="https://github.com/Rackside-KVM/Rackside-RM10">GitHub</a>
+</div>
+</header>
+
+<div class="doclay">
+<details class="side" open>
+<summary class="menu">Guias</summary>
+<div class="side-in">
+<div class="search" role="search">
+<label class="sr" for="q">Buscar no guia</label>
+<input id="q" type="search" placeholder="Buscar no guia" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+</div>
+<div class="results" id="results" hidden><p class="count" id="count" aria-live="polite"></p><div id="hits"></div></div>
+<nav class="guides" aria-label="Guias"><div class="grp"><span class="lbl">Primeiros passos</span><a href="/pt/docs/"><span class="led" aria-hidden="true"></span>Comece aqui</a><a href="/pt/docs/install.html"><span class="led" aria-hidden="true"></span>Instalação</a><a href="/pt/docs/first-start.html"><span class="led" aria-hidden="true"></span>Primeiro uso</a></div><div class="grp"><span class="lbl">No dia a dia</span><a href="/pt/docs/using-the-kvm.html"><span class="led" aria-hidden="true"></span>Usando o KVM</a><a href="/pt/docs/front-screen.html"><span class="led" aria-hidden="true"></span>A tela frontal</a><a href="/pt/docs/settings.html"><span class="led" aria-hidden="true"></span>Configurações</a></div><div class="grp"><span class="lbl">Mantendo tudo funcionando</span><a href="/pt/docs/update.html"><span class="led" aria-hidden="true"></span>Atualizações</a><a href="/pt/docs/troubleshooting.html"><span class="led" aria-hidden="true"></span>Algo deu errado</a><a href="/pt/docs/recovery.html"><span class="led" aria-hidden="true"></span>Recuperação</a></div><div class="grp"><span class="lbl">Sobre</span><a href="/pt/docs/privacy.html" aria-current="page"><span class="led" aria-hidden="true"></span>Privacidade e segurança</a></div></nav>
+</div>
+</details>
+
+<main id="main">
+<article class="doc">
+<div class="crumb"><a href="/pt/docs/">Guia</a><span aria-hidden="true">›</span><span>Sobre</span><span class="tape">Para a versão 0.8</span></div>
+<h1>Privacidade e segurança</h1>
+<details class="jump"><summary>Nesta página</summary><div class="list"><a href="#com-quem-o-aparelho-conversa">Com quem o aparelho conversa</a><a href="#o-que-protege-o-aparelho">O que protege o aparelho</a><a href="#mantenha-seguro">Mantenha seguro</a></div></details>
+<h2 id="com-quem-o-aparelho-conversa">Com quem o aparelho conversa</h2>
+<p>O Rackside OS não tem conta de fabricante nem nuvem. Por conta própria, o aparelho só fala com:</p>
+<ul><li><b>Servidores de hora</b>, para manter o relógio certo. Você pode trocá-los na página <b>System</b> (sistema).</li><li><b>GitHub</b>, uma vez por dia, para ver se há uma versão nova, e só enquanto <b>Check for updates once a day</b> (verificar atualizações uma vez por dia) estiver ligado. Você pode desligar na página System.</li><li><b>O servidor STUN do Google</b>, quando você abre o vídeo, como o PiKVM faz, para que a imagem chegue até você através de um roteador.</li></ul>
+<p>Todo o resto acontece na sua própria rede, entre o seu navegador e o aparelho.</p>
+<h2 id="o-que-protege-o-aparelho">O que protege o aparelho</h2>
+<ul><li><b>A página web</b> exige a sua senha. Não existe senha padrão: ela é criada com um código que só a tela frontal mostra (<a href="/pt/docs/first-start.html">Primeiro uso</a>).</li><li><b>A tela frontal</b> pode ser bloqueada com um PIN (<a href="/pt/docs/front-screen.html">A tela frontal</a>).</li><li><b>O Wi‑Fi de configuração</b> (<b>Pelo celular</b>) só liga pela tela frontal, usa uma senha nova a cada vez e fecha depois de 10 minutos.</li><li><b>O console serial</b> pelo USB fica desligado, a menos que um administrador o ligue.</li><li><b>As atualizações são assinadas.</b> O aparelho confere a assinatura de cada versão nova antes de instalar, e avisa você sobre um arquivo que não é assinado pelo projeto. Mesmo assim, deixa você instalar o seu: o aparelho é seu (<a href="/pt/docs/update.html">Atualizações</a>).</li></ul>
+<h2 id="mantenha-seguro">Mantenha seguro</h2>
+<ul><li>Escolha uma senha web forte e deixe o aparelho em uma rede em que você confia.</li><li>Não abra a página do aparelho para a internet. Para acessar de longe, use uma VPN até a sua rede.</li><li>Instale as atualizações: elas corrigem problemas conforme eles são encontrados.</li></ul>
+<p>Para relatar um problema de segurança, veja a <a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/SECURITY.md" rel="noopener">política de segurança</a> do projeto.</p>
+<nav class="pager" aria-label="Guias"><a href="/pt/docs/recovery.html"><span class="lbl">‹ Antes</span>Recuperação</a></nav>
+<p class="edit"><a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/docs/user/pt/privacy.md" rel="noopener">Melhore esta página no GitHub</a> · <a href="/pt/docs/privacy.md">Esta página em Markdown</a></p>
+</article>
+</main>
+
+<aside class="toc">
+<nav class="toc-list" aria-label="Nesta página"><span class="lbl">Nesta página</span><div class="list"><a href="#com-quem-o-aparelho-conversa">Com quem o aparelho conversa</a><a href="#o-que-protege-o-aparelho">O que protege o aparelho</a><a href="#mantenha-seguro">Mantenha seguro</a></div></nav>
+<div class="ai"><span class="lbl">Para assistentes de IA</span><a href="/pt/docs/privacy.md">Esta página em Markdown</a><a href="/llms.txt">llms.txt (todos os guias)</a></div>
+</aside>
+</div>
+
+<footer class="foot">
+<div class="wrap">
+<span class="name">Rackside OS</span>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10">Código</a>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10/releases">Versões</a>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/LICENSE.md">Licença</a>
+<span class="note">Projeto independente, sem vínculo com a GL.iNet ou o PiKVM. Nomes de produtos são marcas dos seus donos.</span>
+</div>
+</footer>
+</body>
+</html>

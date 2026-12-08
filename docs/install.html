@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install · Rackside OS</title>
+<meta name="description" content="Put Rackside OS on the device through the vendor&#x27;s own recovery mode, with a computer, a network cable and the install file.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://rackside-kvm.github.io/docs/install.html">
+<link rel="alternate" hreflang="pt-BR" href="https://rackside-kvm.github.io/pt/docs/install.html">
+<link rel="alternate" type="text/markdown" href="/docs/install.md">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/docs.js" defer></script>
+</head>
+<body class="docs" data-lang="en" data-results="{n} results" data-none="Nothing found.">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="/"><img src="/assets/mark.svg" alt="" width="46" height="25"><span>Rackside OS</span></a>
+<nav class="nav" aria-label="Sections"><a href="/#what">What it is</a><a href="/#features">Features</a><a href="/#open">Inside</a><a href="/#install">Install</a><a href="/#faq">Questions</a><a href="/docs/" aria-current="page">Docs</a></nav>
+<div class="seg" role="group" aria-label="Language"><a href="/docs/install.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="/pt/docs/install.html" hreflang="pt-BR" lang="pt-BR" aria-current="false">PT</a></div>
+<a class="btn sec small" href="https://github.com/Rackside-KVM/Rackside-RM10">GitHub</a>
+</div>
+</header>
+
+<div class="doclay">
+<details class="side" open>
+<summary class="menu">Guides</summary>
+<div class="side-in">
+<div class="search" role="search">
+<label class="sr" for="q">Search the docs</label>
+<input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+</div>
+<div class="results" id="results" hidden><p class="count" id="count" aria-live="polite"></p><div id="hits"></div></div>
+<nav class="guides" aria-label="Guides"><div class="grp"><span class="lbl">Get started</span><a href="/docs/"><span class="led" aria-hidden="true"></span>Start here</a><a href="/docs/install.html" aria-current="page"><span class="led" aria-hidden="true"></span>Install</a><a href="/docs/first-start.html"><span class="led" aria-hidden="true"></span>First start</a></div><div class="grp"><span class="lbl">Everyday</span><a href="/docs/using-the-kvm.html"><span class="led" aria-hidden="true"></span>Using the KVM</a><a href="/docs/front-screen.html"><span class="led" aria-hidden="true"></span>The front screen</a><a href="/docs/settings.html"><span class="led" aria-hidden="true"></span>Settings</a></div><div class="grp"><span class="lbl">Keep it running</span><a href="/docs/update.html"><span class="led" aria-hidden="true"></span>Updates</a><a href="/docs/troubleshooting.html"><span class="led" aria-hidden="true"></span>Something is wrong</a><a href="/docs/recovery.html"><span class="led" aria-hidden="true"></span>Recovery</a></div><div class="grp"><span class="lbl">About</span><a href="/docs/privacy.html"><span class="led" aria-hidden="true"></span>Privacy and security</a></div></nav>
+</div>
+</details>
+
+<main id="main">
+<article class="doc">
+<div class="crumb"><a href="/docs/">Docs</a><span aria-hidden="true">›</span><span>Get started</span><span class="tape">For version 0.8</span></div>
+<h1>Install</h1>
+
+<p class="lead">Rackside OS installs through the recovery mode built into the device by the vendor. You need a computer with a network cable to the device, and the install file <code>rackside-os-rm10-X.Y.Z-install.img</code> from the project&#x27;s releases. The same steps bring back a device that does not start.</p>
+<ol class="steps"><li><span class="num" aria-hidden="true">1</span><div>Turn the device off and connect your computer straight to the device&#x27;s network port with a cable (a USB network adapter works if the computer has no port).</div></li><li><span class="num" aria-hidden="true">2</span><div>Hold the reset button (the pinhole) and power the device on. Keep holding for about 5 seconds, until the front screen tells you to let go.</div></li><li><span class="num" aria-hidden="true">3</span><div>Set the computer&#x27;s wired network by hand: address <code>192.168.1.2</code>, mask <code>255.255.255.0</code>, router <code>192.168.1.1</code>.</div></li><li><span class="num" aria-hidden="true">4</span><div>Open <code>http://192.168.1.1</code> (turn off any VPN or proxy if it does not load). The vendor&#x27;s firmware update page opens.</div></li><li><span class="num" aria-hidden="true">5</span><div>Choose the install file, then <b>Update firmware</b>. The device writes it and restarts by itself in about 3 minutes. Do not turn it off meanwhile.</div></li><li><span class="num" aria-hidden="true">6</span><div>Set the computer&#x27;s network back to automatic and plug the device into your network.</div></li><li><span class="num" aria-hidden="true">7</span><div>On the first start, Rackside OS copies itself into place and starts. The front screen then shows the code to create the web password.</div></li></ol>
+<p>These are the vendor&#x27;s own recovery steps (<a href="https://docs.gl-inet.com/kvm/en/faq/how_to_unbrick_kvm_via_u-boot/" rel="noopener">GL.iNet: How to unbrick KVM via U-Boot</a>), with the Rackside OS install file in place of the vendor firmware.</p>
+<p>What it changes and what it keeps:</p>
+<ul><li>It writes only the device&#x27;s <code>boot</code> and <code>rootfs</code> partitions. The vendor&#x27;s U-Boot and its recovery mode are never touched, so the official firmware can always be flashed back the same way (<a href="/docs/recovery.html">Recovery</a>).</li><li>The settings of the vendor firmware are not carried over: Rackside OS starts as after a factory reset.</li><li>The install file is not signed by the vendor; the vendor&#x27;s recovery mode does not ask for it. The vendor&#x27;s web update page, on the other hand, refuses any file the vendor did not sign, so it cannot be used to install Rackside OS.</li><li>After the first start, updates come from Rackside OS itself (<a href="/docs/update.html">Update</a>).</li></ul>
+<p>The system lives in two copies on the data partition; the first start of a new copy is a trial, and the device goes back to the previous one if it does not come up.</p>
+<nav class="pager" aria-label="Guides"><a href="/docs/"><span class="lbl">‹ Before</span>Start here</a><a class="nx" href="/docs/first-start.html"><span class="lbl">Next ›</span>First start</a></nav>
+<p class="edit"><a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/docs/user/install.md" rel="noopener">Improve this page on GitHub</a> · <a href="/docs/install.md">This page as Markdown</a></p>
+</article>
+</main>
+
+<aside class="toc">
+
+<div class="ai"><span class="lbl">For AI assistants</span><a href="/docs/install.md">This page as Markdown</a><a href="/llms.txt">llms.txt (every guide)</a></div>
+</aside>
+</div>
+
+<footer class="foot">
+<div class="wrap">
+<span class="name">Rackside OS</span>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10">Source</a>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10/releases">Releases</a>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/LICENSE.md">Licence</a>
+<span class="note">An independent project, not affiliated with GL.iNet or PiKVM. Product names are trademarks of their owners.</span>
+</div>
+</footer>
+</body>
+</html>

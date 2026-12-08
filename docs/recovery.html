@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovery · Rackside OS</title>
+<meta name="description" content="Factory reset, going back to the original firmware, and bringing back a device that does not start.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://rackside-kvm.github.io/docs/recovery.html">
+<link rel="alternate" hreflang="pt-BR" href="https://rackside-kvm.github.io/pt/docs/recovery.html">
+<link rel="alternate" type="text/markdown" href="/docs/recovery.md">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/docs.js" defer></script>
+</head>
+<body class="docs" data-lang="en" data-results="{n} results" data-none="Nothing found.">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="/"><img src="/assets/mark.svg" alt="" width="46" height="25"><span>Rackside OS</span></a>
+<nav class="nav" aria-label="Sections"><a href="/#what">What it is</a><a href="/#features">Features</a><a href="/#open">Inside</a><a href="/#install">Install</a><a href="/#faq">Questions</a><a href="/docs/" aria-current="page">Docs</a></nav>
+<div class="seg" role="group" aria-label="Language"><a href="/docs/recovery.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="/pt/docs/recovery.html" hreflang="pt-BR" lang="pt-BR" aria-current="false">PT</a></div>
+<a class="btn sec small" href="https://github.com/Rackside-KVM/Rackside-RM10">GitHub</a>
+</div>
+</header>
+
+<div class="doclay">
+<details class="side" open>
+<summary class="menu">Guides</summary>
+<div class="side-in">
+<div class="search" role="search">
+<label class="sr" for="q">Search the docs</label>
+<input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+</div>
+<div class="results" id="results" hidden><p class="count" id="count" aria-live="polite"></p><div id="hits"></div></div>
+<nav class="guides" aria-label="Guides"><div class="grp"><span class="lbl">Get started</span><a href="/docs/"><span class="led" aria-hidden="true"></span>Start here</a><a href="/docs/install.html"><span class="led" aria-hidden="true"></span>Install</a><a href="/docs/first-start.html"><span class="led" aria-hidden="true"></span>First start</a></div><div class="grp"><span class="lbl">Everyday</span><a href="/docs/using-the-kvm.html"><span class="led" aria-hidden="true"></span>Using the KVM</a><a href="/docs/front-screen.html"><span class="led" aria-hidden="true"></span>The front screen</a><a href="/docs/settings.html"><span class="led" aria-hidden="true"></span>Settings</a></div><div class="grp"><span class="lbl">Keep it running</span><a href="/docs/update.html"><span class="led" aria-hidden="true"></span>Updates</a><a href="/docs/troubleshooting.html"><span class="led" aria-hidden="true"></span>Something is wrong</a><a href="/docs/recovery.html" aria-current="page"><span class="led" aria-hidden="true"></span>Recovery</a></div><div class="grp"><span class="lbl">About</span><a href="/docs/privacy.html"><span class="led" aria-hidden="true"></span>Privacy and security</a></div></nav>
+</div>
+</details>
+
+<main id="main">
+<article class="doc">
+<div class="crumb"><a href="/docs/">Docs</a><span aria-hidden="true">›</span><span>Keep it running</span><span class="tape">For version 0.8</span></div>
+<h1>Recovery</h1>
+<details class="jump"><summary>On this page</summary><div class="list"><a href="#a-version-that-does-not-start">A version that does not start</a><a href="#factory-reset">Factory reset</a><a href="#back-to-the-vendor-firmware">Back to the vendor firmware</a><a href="#a-device-that-does-not-start-at-all">A device that does not start at all</a></div></details>
+<p class="lead">From the gentlest to the strongest.</p>
+<h2 id="a-version-that-does-not-start">A version that does not start</h2>
+<p>Nothing to do: the device goes back to the version before by itself (see <a href="/docs/update.html">Update</a>). The bell in the KVM top bar and the System page say it happened, and the boot log is in <b>System, Logs</b>.</p>
+<h2 id="factory-reset">Factory reset</h2>
+<p>Erases the settings and keeps the firmware: the web password and two-factor key, Wi-Fi networks and network settings, device name and time zone, the front screen PIN, USB and screen identity, HDMI output privacy, the serial console, and the update settings and GitHub token. The HTTPS certificate, the logs and both system copies stay.</p>
+<ul><li><b>From the web</b>: System, <b>Factory reset</b>.</li><li><b>With the button</b>: hold the reset button for 10 seconds. The front screen counts down; letting go before the end cancels it.</li></ul>
+<p>After the restart the web asks for a new password, with a code shown on the front screen. Without a network cable, set up Wi-Fi again on the front screen (or <b>By phone</b>).</p>
+<h2 id="back-to-the-vendor-firmware">Back to the vendor firmware</h2>
+<p>Rackside OS never touches the bootloader or the vendor&#x27;s U-Boot recovery mode, so the official firmware can always be flashed back: <a href="https://docs.gl-inet.com/kvm/en/faq/how_to_unbrick_kvm_via_u-boot/" rel="noopener">How to unbrick KVM via U-Boot</a> (GL.iNet documentation).</p>
+<h2 id="a-device-that-does-not-start-at-all">A device that does not start at all</h2>
+<p>The same recovery mode takes the Rackside OS install file: follow <a href="/docs/install.html">Install</a>. It rewrites the system and keeps your Rackside OS settings and both copies on the data partition; the installed version becomes the one that starts.</p>
+<nav class="pager" aria-label="Guides"><a href="/docs/troubleshooting.html"><span class="lbl">‹ Before</span>Something is wrong</a><a class="nx" href="/docs/privacy.html"><span class="lbl">Next ›</span>Privacy and security</a></nav>
+<p class="edit"><a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/docs/user/recovery.md" rel="noopener">Improve this page on GitHub</a> · <a href="/docs/recovery.md">This page as Markdown</a></p>
+</article>
+</main>
+
+<aside class="toc">
+<nav class="toc-list" aria-label="On this page"><span class="lbl">On this page</span><div class="list"><a href="#a-version-that-does-not-start">A version that does not start</a><a href="#factory-reset">Factory reset</a><a href="#back-to-the-vendor-firmware">Back to the vendor firmware</a><a href="#a-device-that-does-not-start-at-all">A device that does not start at all</a></div></nav>
+<div class="ai"><span class="lbl">For AI assistants</span><a href="/docs/recovery.md">This page as Markdown</a><a href="/llms.txt">llms.txt (every guide)</a></div>
+</aside>
+</div>
+
+<footer class="foot">
+<div class="wrap">
+<span class="name">Rackside OS</span>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10">Source</a>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10/releases">Releases</a>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/LICENSE.md">Licence</a>
+<span class="note">An independent project, not affiliated with GL.iNet or PiKVM. Product names are trademarks of their owners.</span>
+</div>
+</footer>
+</body>
+</html>

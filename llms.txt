@@ -1,0 +1,30 @@
+# Rackside OS
+
+> Open firmware for the GL.iNet Comet Pro (GL-RM10) KVM over IP, built on PiKVM: no cloud, a front touch screen, A/B updates with a trial start, signed releases, always reversible.
+
+User guides for people who use the device. Each one is Markdown at the address below; the same guides in Portuguese are under https://rackside-kvm.github.io/pt/docs/. Source and releases: https://github.com/Rackside-KVM/Rackside-RM10. Every guide in one file: https://rackside-kvm.github.io/llms-full.txt.
+
+## Start
+
+- [Start here](https://rackside-kvm.github.io/docs/index.md): What Rackside OS is, what you need, and which guide to read for each job.
+
+## Get started
+
+- [Install](https://rackside-kvm.github.io/docs/install.md): Put Rackside OS on the device through the vendor's own recovery mode, with a computer, a network cable and the install file.
+- [First start](https://rackside-kvm.github.io/docs/first-start.md): After the install, put the device on your network, open its web page and create the admin password with the code on the front screen.
+
+## Everyday
+
+- [Using the KVM](https://rackside-kvm.github.io/docs/using-the-kvm.md): Open the KVM page, see the other computer's screen, use its keyboard and mouse, paste text, send key combinations and attach a virtual USB drive or CD.
+- [The front screen](https://rackside-kvm.github.io/docs/front-screen.md): What the touch screen on the front of the device shows, its menu, display settings, PIN lock, live preview and Wake.
+- [Settings](https://rackside-kvm.github.io/docs/settings.md): The device's own web pages, Network, Privacy and ports, Identity and System, and what each setting does.
+
+## Keep it running
+
+- [Updates](https://rackside-kvm.github.io/docs/update.md): How updates work, from the web page, the front screen or a file, with two system copies, a trial start and signatures.
+- [Something is wrong](https://rackside-kvm.github.io/docs/troubleshooting.md): Fixes for common problems, no address, the page does not open, no picture, keyboard or mouse not working, virtual drive refused, Wi-Fi will not join, forgotten password or PIN, an update that went back.
+- [Recovery](https://rackside-kvm.github.io/docs/recovery.md): Factory reset, going back to the original firmware, and bringing back a device that does not start.
+
+## About
+
+- [Privacy and security](https://rackside-kvm.github.io/docs/privacy.md): Who the device talks to on the internet, what protects its web page, the front screen and the setup Wi-Fi, and how updates are checked.

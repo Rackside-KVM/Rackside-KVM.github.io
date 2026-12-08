@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · Rackside OS</title>
+<meta name="description" content="The device&#x27;s own web pages, Network, Privacy and ports, Identity and System, and what each setting does.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://rackside-kvm.github.io/docs/settings.html">
+<link rel="alternate" hreflang="pt-BR" href="https://rackside-kvm.github.io/pt/docs/settings.html">
+<link rel="alternate" type="text/markdown" href="/docs/settings.md">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/docs.js" defer></script>
+</head>
+<body class="docs" data-lang="en" data-results="{n} results" data-none="Nothing found.">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="/"><img src="/assets/mark.svg" alt="" width="46" height="25"><span>Rackside OS</span></a>
+<nav class="nav" aria-label="Sections"><a href="/#what">What it is</a><a href="/#features">Features</a><a href="/#open">Inside</a><a href="/#install">Install</a><a href="/#faq">Questions</a><a href="/docs/" aria-current="page">Docs</a></nav>
+<div class="seg" role="group" aria-label="Language"><a href="/docs/settings.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="/pt/docs/settings.html" hreflang="pt-BR" lang="pt-BR" aria-current="false">PT</a></div>
+<a class="btn sec small" href="https://github.com/Rackside-KVM/Rackside-RM10">GitHub</a>
+</div>
+</header>
+
+<div class="doclay">
+<details class="side" open>
+<summary class="menu">Guides</summary>
+<div class="side-in">
+<div class="search" role="search">
+<label class="sr" for="q">Search the docs</label>
+<input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+</div>
+<div class="results" id="results" hidden><p class="count" id="count" aria-live="polite"></p><div id="hits"></div></div>
+<nav class="guides" aria-label="Guides"><div class="grp"><span class="lbl">Get started</span><a href="/docs/"><span class="led" aria-hidden="true"></span>Start here</a><a href="/docs/install.html"><span class="led" aria-hidden="true"></span>Install</a><a href="/docs/first-start.html"><span class="led" aria-hidden="true"></span>First start</a></div><div class="grp"><span class="lbl">Everyday</span><a href="/docs/using-the-kvm.html"><span class="led" aria-hidden="true"></span>Using the KVM</a><a href="/docs/front-screen.html"><span class="led" aria-hidden="true"></span>The front screen</a><a href="/docs/settings.html" aria-current="page"><span class="led" aria-hidden="true"></span>Settings</a></div><div class="grp"><span class="lbl">Keep it running</span><a href="/docs/update.html"><span class="led" aria-hidden="true"></span>Updates</a><a href="/docs/troubleshooting.html"><span class="led" aria-hidden="true"></span>Something is wrong</a><a href="/docs/recovery.html"><span class="led" aria-hidden="true"></span>Recovery</a></div><div class="grp"><span class="lbl">About</span><a href="/docs/privacy.html"><span class="led" aria-hidden="true"></span>Privacy and security</a></div></nav>
+</div>
+</details>
+
+<main id="main">
+<article class="doc">
+<div class="crumb"><a href="/docs/">Docs</a><span aria-hidden="true">›</span><span>Everyday</span><span class="tape">For version 0.8</span></div>
+<h1>Settings</h1>
+<details class="jump"><summary>On this page</summary><div class="list"><a href="#network">Network</a><a href="#privacy-and-ports">Privacy and ports</a><a href="#identity">Identity</a><a href="#system">System</a></div></details>
+<p class="lead">Sign in on the device&#x27;s page. Next to <b>KVM</b>, the start page has the device&#x27;s own pages.</p>
+<h2 id="network">Network</h2>
+<ul><li><b>Wi‑Fi</b>: scan, join a network (or a hidden one by its name), and see the saved ones. If a new network does not connect in 30 seconds or the password is wrong, the device goes back to the network it had.</li><li><b>Cable</b>: automatic (the usual), or a fixed address with gateway and DNS servers. A fixed address that cuts the page off undoes itself after 2 minutes, so a typo cannot lock you out.</li><li><b>Device name</b>: the name on your network. With <code>rackside</code>, the page is at <code>https://rackside.local</code>.</li><li><b>Time zone</b>: one tap takes your browser&#x27;s zone.</li></ul>
+<h2 id="privacy-and-ports">Privacy and ports</h2>
+<ul><li><b>HDMI output</b>: what a monitor plugged into the device&#x27;s HDMI output shows. <b>Always on</b>, <b>Off while someone is watching</b> (it goes dark while someone uses the KVM, so people at the rack do not see your work), or <b>Always off</b>.</li><li><b>Front screen PIN</b>: shows whether the screen has a PIN, and <b>Remove PIN</b> if someone forgot it.</li><li><b>Serial console over USB</b>: for administrators. It adds a serial port on the same USB cable, to reach the device when the network fails. It is off at first and needs a root password set over SSH.</li></ul>
+<h2 id="identity">Identity</h2>
+<p>What the other computer sees of the device: a USB keyboard, mouse and drive, and a monitor on its HDMI port. Most people never change this. Some computers and programs treat a device called &quot;PiKVM&quot; differently; here you can give it other names. Applying reconnects the keyboard and mouse, or makes the computer&#x27;s screen go dark for a moment. <b>Back to the defaults</b> undoes it.</p>
+<h2 id="system">System</h2>
+<ul><li><b>Firmware</b>: the two copies of the system on the device, which one runs, and <b>Restart into it</b> for the other one.</li><li><b>Updates</b>: see <a href="/docs/update.html">Updates</a>.</li><li><b>Time</b>: the time servers the device asks for the time. The usual ones work for most people.</li><li><b>Logs</b>: downloads a file with the device&#x27;s logs. Attach it when you report a problem.</li><li><b>Restart and reset</b>: <b>Restart</b>, and <b>Factory reset</b>, which erases the settings (<a href="/docs/recovery.html">Recovery</a>).</li></ul>
+<nav class="pager" aria-label="Guides"><a href="/docs/front-screen.html"><span class="lbl">‹ Before</span>The front screen</a><a class="nx" href="/docs/update.html"><span class="lbl">Next ›</span>Updates</a></nav>
+<p class="edit"><a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/docs/user/settings.md" rel="noopener">Improve this page on GitHub</a> · <a href="/docs/settings.md">This page as Markdown</a></p>
+</article>
+</main>
+
+<aside class="toc">
+<nav class="toc-list" aria-label="On this page"><span class="lbl">On this page</span><div class="list"><a href="#network">Network</a><a href="#privacy-and-ports">Privacy and ports</a><a href="#identity">Identity</a><a href="#system">System</a></div></nav>
+<div class="ai"><span class="lbl">For AI assistants</span><a href="/docs/settings.md">This page as Markdown</a><a href="/llms.txt">llms.txt (every guide)</a></div>
+</aside>
+</div>
+
+<footer class="foot">
+<div class="wrap">
+<span class="name">Rackside OS</span>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10">Source</a>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10/releases">Releases</a>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/LICENSE.md">Licence</a>
+<span class="note">An independent project, not affiliated with GL.iNet or PiKVM. Product names are trademarks of their owners.</span>
+</div>
+</footer>
+</body>
+</html>

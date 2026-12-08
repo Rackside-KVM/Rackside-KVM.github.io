@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First start · Rackside OS</title>
+<meta name="description" content="After the install, put the device on your network, open its web page and create the admin password with the code on the front screen.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://rackside-kvm.github.io/docs/first-start.html">
+<link rel="alternate" hreflang="pt-BR" href="https://rackside-kvm.github.io/pt/docs/first-start.html">
+<link rel="alternate" type="text/markdown" href="/docs/first-start.md">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/docs.js" defer></script>
+</head>
+<body class="docs" data-lang="en" data-results="{n} results" data-none="Nothing found.">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="/"><img src="/assets/mark.svg" alt="" width="46" height="25"><span>Rackside OS</span></a>
+<nav class="nav" aria-label="Sections"><a href="/#what">What it is</a><a href="/#features">Features</a><a href="/#open">Inside</a><a href="/#install">Install</a><a href="/#faq">Questions</a><a href="/docs/" aria-current="page">Docs</a></nav>
+<div class="seg" role="group" aria-label="Language"><a href="/docs/first-start.html" hreflang="en" lang="en" aria-current="true">EN</a><a href="/pt/docs/first-start.html" hreflang="pt-BR" lang="pt-BR" aria-current="false">PT</a></div>
+<a class="btn sec small" href="https://github.com/Rackside-KVM/Rackside-RM10">GitHub</a>
+</div>
+</header>
+
+<div class="doclay">
+<details class="side" open>
+<summary class="menu">Guides</summary>
+<div class="side-in">
+<div class="search" role="search">
+<label class="sr" for="q">Search the docs</label>
+<input id="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+</div>
+<div class="results" id="results" hidden><p class="count" id="count" aria-live="polite"></p><div id="hits"></div></div>
+<nav class="guides" aria-label="Guides"><div class="grp"><span class="lbl">Get started</span><a href="/docs/"><span class="led" aria-hidden="true"></span>Start here</a><a href="/docs/install.html"><span class="led" aria-hidden="true"></span>Install</a><a href="/docs/first-start.html" aria-current="page"><span class="led" aria-hidden="true"></span>First start</a></div><div class="grp"><span class="lbl">Everyday</span><a href="/docs/using-the-kvm.html"><span class="led" aria-hidden="true"></span>Using the KVM</a><a href="/docs/front-screen.html"><span class="led" aria-hidden="true"></span>The front screen</a><a href="/docs/settings.html"><span class="led" aria-hidden="true"></span>Settings</a></div><div class="grp"><span class="lbl">Keep it running</span><a href="/docs/update.html"><span class="led" aria-hidden="true"></span>Updates</a><a href="/docs/troubleshooting.html"><span class="led" aria-hidden="true"></span>Something is wrong</a><a href="/docs/recovery.html"><span class="led" aria-hidden="true"></span>Recovery</a></div><div class="grp"><span class="lbl">About</span><a href="/docs/privacy.html"><span class="led" aria-hidden="true"></span>Privacy and security</a></div></nav>
+</div>
+</details>
+
+<main id="main">
+<article class="doc">
+<div class="crumb"><a href="/docs/">Docs</a><span aria-hidden="true">›</span><span>Get started</span><span class="tape">For version 0.8</span></div>
+<h1>First start</h1>
+<details class="jump"><summary>On this page</summary><div class="list"><a href="#1-put-it-on-your-network">1. Put it on your network</a><a href="#2-open-its-page">2. Open its page</a><a href="#3-create-your-password">3. Create your password</a><a href="#if-the-page-does-not-open">If the page does not open</a></div></details>
+<p class="lead">After the install the device starts on its own. Three things and it is ready: put it on your network, open its page, and create your password.</p>
+<h2 id="1-put-it-on-your-network" class="numbered"><span class="num" aria-hidden="true">1</span><span><span class="sr">1. </span>Put it on your network</span></h2>
+<p><b>With a cable.</b> Plug it into your router or switch. Nothing else to do: it gets an address by itself.</p>
+<p><b>With Wi‑Fi.</b> If no cable is plugged in, after about 30 seconds the front screen shows <b>No network</b> with two buttons:</p>
+<ul><li><b>Manual setup</b> lists the networks in range. Tap yours and type its password on the screen.</li><li><b>By phone</b> turns on a small Wi‑Fi of the device&#x27;s own and shows a code. Scan it with your phone&#x27;s camera to join, then scan the second code: a page opens on your phone where you choose your network and type its password with your phone&#x27;s keyboard.</li></ul>
+<p>Joining takes up to 30 seconds. If the password is wrong, the screen says so and the device stays on its old network.</p>
+<figure class="shot"><div class="frame"><img src="/docs/images/main-en.png" alt="The home screen: the address is at the bottom left" width="456" height="180" loading="lazy"></div><figcaption>The home screen: the address is at the bottom left</figcaption></figure>
+<h2 id="2-open-its-page" class="numbered"><span class="num" aria-hidden="true">2</span><span><span class="sr">2. </span>Open its page</span></h2>
+<p>The home screen shows the device&#x27;s address at the bottom left, like <code>192.168.1.187</code>. Type it in your browser, or open <code>https://rackside.local</code> (the name works on most computers and phones).</p>
+<p>The first time, the browser warns that the connection is not private. The device makes its own certificate, which browsers do not know. Choose to continue to the page (in Chrome: <b>Advanced</b>, then <b>Proceed</b>; in Safari: <b>Show details</b>, then <b>visit this website</b>).</p>
+<h2 id="3-create-your-password" class="numbered"><span class="num" aria-hidden="true">3</span><span><span class="sr">3. </span>Create your password</span></h2>
+<p>The page asks for a code. Look at the front screen: the code is there, and it stays for 10 minutes.</p>
+<figure class="shot"><div class="frame"><img src="/docs/images/setupcode-en.png" alt="The setup code on the front screen" width="456" height="180" loading="lazy"></div><figcaption>The setup code on the front screen</figcaption></figure>
+<ol class="steps"><li><span class="num" aria-hidden="true">1</span><div>Type the code.</div></li><li><span class="num" aria-hidden="true">2</span><div>The user is <code>admin</code>. Choose a password of 8 characters or more and type it twice.</div></li><li><span class="num" aria-hidden="true">3</span><div>Optionally pick your time zone (the page offers the one your browser uses).</div></li><li><span class="num" aria-hidden="true">4</span><div><b>Create password</b>. The login page opens: sign in with <code>admin</code> and your password.</div></li></ol>
+<aside class="note"><span class="led g" aria-hidden="true"></span><div><b>Why a code on the screen?</b><p>Only someone standing at the device sees it. Nobody else on your network can claim the device before you do.</p></div></aside>
+<h2 id="if-the-page-does-not-open">If the page does not open</h2>
+<ul><li>Check that your computer is on the same network as the device.</li><li>Type the address exactly as the screen shows it, with <code>https://</code> in front.</li><li>Turn off a VPN or a proxy while you set it up.</li><li>Still nothing? See <a href="/docs/troubleshooting.html">Something is wrong</a>.</li></ul>
+<p>Next: <a href="/docs/using-the-kvm.html">Using the KVM</a>.</p>
+<nav class="pager" aria-label="Guides"><a href="/docs/install.html"><span class="lbl">‹ Before</span>Install</a><a class="nx" href="/docs/using-the-kvm.html"><span class="lbl">Next ›</span>Using the KVM</a></nav>
+<p class="edit"><a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/docs/user/first-start.md" rel="noopener">Improve this page on GitHub</a> · <a href="/docs/first-start.md">This page as Markdown</a></p>
+</article>
+</main>
+
+<aside class="toc">
+<nav class="toc-list" aria-label="On this page"><span class="lbl">On this page</span><div class="list"><a href="#1-put-it-on-your-network">1. Put it on your network</a><a href="#2-open-its-page">2. Open its page</a><a href="#3-create-your-password">3. Create your password</a><a href="#if-the-page-does-not-open">If the page does not open</a></div></nav>
+<div class="ai"><span class="lbl">For AI assistants</span><a href="/docs/first-start.md">This page as Markdown</a><a href="/llms.txt">llms.txt (every guide)</a></div>
+</aside>
+</div>
+
+<footer class="foot">
+<div class="wrap">
+<span class="name">Rackside OS</span>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10">Source</a>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10/releases">Releases</a>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/LICENSE.md">Licence</a>
+<span class="note">An independent project, not affiliated with GL.iNet or PiKVM. Product names are trademarks of their owners.</span>
+</div>
+</footer>
+</body>
+</html>

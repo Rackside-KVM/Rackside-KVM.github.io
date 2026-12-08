@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usando o KVM · Rackside OS</title>
+<meta name="description" content="Abra a página do KVM, veja a tela do outro computador, use o teclado e o mouse dele, cole texto, envie combinações de teclas e conecte um pen drive ou CD virtual.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://rackside-kvm.github.io/docs/using-the-kvm.html">
+<link rel="alternate" hreflang="pt-BR" href="https://rackside-kvm.github.io/pt/docs/using-the-kvm.html">
+<link rel="alternate" type="text/markdown" href="/pt/docs/using-the-kvm.md">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/docs.js" defer></script>
+</head>
+<body class="docs" data-lang="pt" data-results="{n} resultados" data-none="Nada encontrado.">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="/pt/"><img src="/assets/mark.svg" alt="" width="46" height="25"><span>Rackside OS</span></a>
+<nav class="nav" aria-label="Seções"><a href="/pt/#what">O que é</a><a href="/pt/#features">Recursos</a><a href="/pt/#open">Por dentro</a><a href="/pt/#install">Instalar</a><a href="/pt/#faq">Perguntas</a><a href="/pt/docs/" aria-current="page">Guia</a></nav>
+<div class="seg" role="group" aria-label="Idioma"><a href="/docs/using-the-kvm.html" hreflang="en" lang="en" aria-current="false">EN</a><a href="/pt/docs/using-the-kvm.html" hreflang="pt-BR" lang="pt-BR" aria-current="true">PT</a></div>
+<a class="btn sec small" href="https://github.com/Rackside-KVM/Rackside-RM10">GitHub</a>
+</div>
+</header>
+
+<div class="doclay">
+<details class="side" open>
+<summary class="menu">Guias</summary>
+<div class="side-in">
+<div class="search" role="search">
+<label class="sr" for="q">Buscar no guia</label>
+<input id="q" type="search" placeholder="Buscar no guia" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+</div>
+<div class="results" id="results" hidden><p class="count" id="count" aria-live="polite"></p><div id="hits"></div></div>
+<nav class="guides" aria-label="Guias"><div class="grp"><span class="lbl">Primeiros passos</span><a href="/pt/docs/"><span class="led" aria-hidden="true"></span>Comece aqui</a><a href="/pt/docs/install.html"><span class="led" aria-hidden="true"></span>Instalação</a><a href="/pt/docs/first-start.html"><span class="led" aria-hidden="true"></span>Primeiro uso</a></div><div class="grp"><span class="lbl">No dia a dia</span><a href="/pt/docs/using-the-kvm.html" aria-current="page"><span class="led" aria-hidden="true"></span>Usando o KVM</a><a href="/pt/docs/front-screen.html"><span class="led" aria-hidden="true"></span>A tela frontal</a><a href="/pt/docs/settings.html"><span class="led" aria-hidden="true"></span>Configurações</a></div><div class="grp"><span class="lbl">Mantendo tudo funcionando</span><a href="/pt/docs/update.html"><span class="led" aria-hidden="true"></span>Atualizações</a><a href="/pt/docs/troubleshooting.html"><span class="led" aria-hidden="true"></span>Algo deu errado</a><a href="/pt/docs/recovery.html"><span class="led" aria-hidden="true"></span>Recuperação</a></div><div class="grp"><span class="lbl">Sobre</span><a href="/pt/docs/privacy.html"><span class="led" aria-hidden="true"></span>Privacidade e segurança</a></div></nav>
+</div>
+</details>
+
+<main id="main">
+<article class="doc">
+<div class="crumb"><a href="/pt/docs/">Guia</a><span aria-hidden="true">›</span><span>No dia a dia</span><span class="tape">Para a versão 0.8</span></div>
+<h1>Usando o KVM</h1>
+<details class="jump"><summary>Nesta página</summary><div class="list"><a href="#ligue-no-computador">Ligue no computador</a><a href="#abra-o-kvm">Abra o KVM</a><a href="#teclas-que-o-seu-computador-guarda-para-si">Teclas que o seu computador guarda para si</a><a href="#drives-virtuais">Drives virtuais</a><a href="#mais">Mais</a></div></details>
+<h2 id="ligue-no-computador">Ligue no computador</h2>
+<p>O aparelho precisa de dois cabos ligados ao computador que você quer controlar:</p>
+<ul><li><b>HDMI</b>: da saída de vídeo do computador para a entrada HDMI do aparelho. É a imagem.</li><li><b>USB</b>: da porta USB do aparelho para uma porta USB do computador. É o teclado, o mouse e os drives virtuais. Use o cabo que veio com o aparelho: alguns cabos levam só energia.</li></ul>
+<p>Um monitor local pode continuar no computador: ligue-o na saída HDMI do aparelho e ele mostra a mesma imagem (em <a href="/pt/docs/settings.html">Configurações</a> há uma opção de privacidade para isso).</p>
+<h2 id="abra-o-kvm">Abra o KVM</h2>
+<p>Entre na página do aparelho e escolha <b>KVM</b>. A tela do outro computador aparece no seu navegador. Clique nela e o seu teclado e mouse passam a controlar aquele computador.</p>
+<ul><li>A imagem chega a 4K, a 30 quadros por segundo.</li><li>O olho na tela frontal do aparelho conta quem está assistindo.</li><li>Se a imagem estiver preta, o computador pode estar dormindo: na tela frontal, abra <b>Entrada HDMI</b> e toque em <b>Acordar</b>, ou aperte uma tecla no navegador.</li></ul>
+<h2 id="teclas-que-o-seu-computador-guarda-para-si">Teclas que o seu computador guarda para si</h2>
+<p>Algumas combinações de teclas nunca chegam ao outro computador, porque o seu próprio computador as captura antes (Ctrl+Alt+Delete no Windows, Command+Tab no Mac). Use o menu <b>Shortcuts</b> (atalhos) na barra de cima do KVM para enviá-las.</p>
+<p>Para digitar um texto longo (uma senha ou um comando), use o menu <b>Text</b> (texto): cole o texto lá e o aparelho digita no outro computador, tecla por tecla.</p>
+<h2 id="drives-virtuais">Drives virtuais</h2>
+<p>O aparelho pode funcionar como um pen drive USB ou um CD para o outro computador. Use para instalar um sistema operacional ou rodar um disco de resgate sem ir até a máquina.</p>
+<ol class="steps"><li><span class="num" aria-hidden="true">1</span><div>Abra o menu <b>Drive</b> (unidade) na barra de cima do KVM.</div></li><li><span class="num" aria-hidden="true">2</span><div>Envie um arquivo de imagem do seu computador (<code>.iso</code> ou <code>.img</code>). Ele fica guardado no aparelho, que tem cerca de 27 GB para imagens.</div></li><li><span class="num" aria-hidden="true">3</span><div>Escolha o arquivo, escolha <b>CD-ROM</b> ou <b>Flash</b>, e conecte.</div></li><li><span class="num" aria-hidden="true">4</span><div>O outro computador vê um drive novo. Para iniciar por ele, escolha-o no menu de boot do computador.</div></li></ol>
+<p>Trocar entre CD e pen drive reconecta o USB por alguns segundos, então o teclado e o mouse somem e voltam.</p>
+<aside class="note"><span class="led g" aria-hidden="true"></span><div><b>No Mac</b><p>, a tela bloqueada recusa drives novos. Desbloqueie o Mac primeiro. Ejete o drive no Mac antes de desconectá-lo no aparelho.</p></div></aside>
+<h2 id="mais">Mais</h2>
+<p>A página do KVM é do <a href="https://docs.pikvm.org/" rel="noopener">PiKVM</a>, o projeto de código aberto em que o Rackside OS se baseia. A documentação dele explica cada menu em detalhe. Alguns recursos do PiKVM precisam de hardware que este aparelho não tem (botões de energia por ATX, por exemplo), por isso não aparecem.</p>
+<nav class="pager" aria-label="Guias"><a href="/pt/docs/first-start.html"><span class="lbl">‹ Antes</span>Primeiro uso</a><a class="nx" href="/pt/docs/front-screen.html"><span class="lbl">Próximo ›</span>A tela frontal</a></nav>
+<p class="edit"><a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/docs/user/pt/using-the-kvm.md" rel="noopener">Melhore esta página no GitHub</a> · <a href="/pt/docs/using-the-kvm.md">Esta página em Markdown</a></p>
+</article>
+</main>
+
+<aside class="toc">
+<nav class="toc-list" aria-label="Nesta página"><span class="lbl">Nesta página</span><div class="list"><a href="#ligue-no-computador">Ligue no computador</a><a href="#abra-o-kvm">Abra o KVM</a><a href="#teclas-que-o-seu-computador-guarda-para-si">Teclas que o seu computador guarda para si</a><a href="#drives-virtuais">Drives virtuais</a><a href="#mais">Mais</a></div></nav>
+<div class="ai"><span class="lbl">Para assistentes de IA</span><a href="/pt/docs/using-the-kvm.md">Esta página em Markdown</a><a href="/llms.txt">llms.txt (todos os guias)</a></div>
+</aside>
+</div>
+
+<footer class="foot">
+<div class="wrap">
+<span class="name">Rackside OS</span>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10">Código</a>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10/releases">Versões</a>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/LICENSE.md">Licença</a>
+<span class="note">Projeto independente, sem vínculo com a GL.iNet ou o PiKVM. Nomes de produtos são marcas dos seus donos.</span>
+</div>
+</footer>
+</body>
+</html>

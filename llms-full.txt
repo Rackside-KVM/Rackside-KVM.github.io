@@ -1,0 +1,517 @@
+# Rackside OS: user guides
+
+---
+title: Start here
+description: What Rackside OS is, what you need, and which guide to read for each job.
+---
+
+# Start here
+
+Rackside OS is new software for the GL.iNet Comet Pro (GL-RM10) KVM. The KVM plugs into a computer like
+a monitor and a keyboard would, and lets you use that computer from a web browser, even before its
+operating system starts. These guides are for people who use the device; nothing here needs a terminal.
+
+## Get started
+
+- [Install](https://rackside-kvm.github.io/docs/install.md): put Rackside OS on the device, through its own recovery mode.
+- [First start](https://rackside-kvm.github.io/docs/first-start.md): put it on your network, open its page and create your password.
+
+## Everyday
+
+- [Using the KVM](https://rackside-kvm.github.io/docs/using-the-kvm.md): see and control the other computer from your browser.
+- [The front screen](https://rackside-kvm.github.io/docs/front-screen.md): what the small touch screen shows and what it can do.
+- [Settings](https://rackside-kvm.github.io/docs/settings.md): the Network, Privacy and ports, Identity and System pages.
+
+## Keep it running
+
+- [Updates](https://rackside-kvm.github.io/docs/update.md): new versions, from the web page or the front screen.
+- [Something is wrong](https://rackside-kvm.github.io/docs/troubleshooting.md): no picture, no keyboard, a forgotten password, and more.
+- [Recovery](https://rackside-kvm.github.io/docs/recovery.md): factory reset, going back to the original firmware, a device that does not start.
+
+## About
+
+- [Privacy and security](https://rackside-kvm.github.io/docs/privacy.md): who the device talks to, and what protects it.
+
+## What you need
+
+- The Comet Pro, its power supply, and the cables that came with it.
+- A computer, tablet or phone with a web browser on the same network as the device.
+- For the install only: a computer with a network port (or a USB network adapter), a network cable and
+  a pin for the reset hole.
+
+
+---
+title: Install
+description: Put Rackside OS on the device through the vendor's own recovery mode, with a computer, a network cable and the install file.
+---
+
+# Install
+
+Rackside OS installs through the recovery mode built into the device by the vendor. You need a computer
+with a network cable to the device, and the install file `rackside-os-rm10-X.Y.Z-install.img` from the
+project's releases. The same steps bring back a device that does not start.
+
+1. Turn the device off and connect your computer straight to the device's network port with a cable
+   (a USB network adapter works if the computer has no port).
+2. Hold the reset button (the pinhole) and power the device on. Keep holding for about 5 seconds, until
+   the front screen tells you to let go.
+3. Set the computer's wired network by hand: address `192.168.1.2`, mask `255.255.255.0`, router
+   `192.168.1.1`.
+4. Open `http://192.168.1.1` (turn off any VPN or proxy if it does not load). The vendor's firmware
+   update page opens.
+5. Choose the install file, then **Update firmware**. The device writes it and restarts by itself in
+   about 3 minutes. Do not turn it off meanwhile.
+6. Set the computer's network back to automatic and plug the device into your network.
+7. On the first start, Rackside OS copies itself into place and starts. The front screen then shows the
+   code to create the web password.
+
+These are the vendor's own recovery steps ([GL.iNet: How to unbrick KVM via U-Boot](https://docs.gl-inet.com/kvm/en/faq/how_to_unbrick_kvm_via_u-boot/)),
+with the Rackside OS install file in place of the vendor firmware.
+
+What it changes and what it keeps:
+
+- It writes only the device's `boot` and `rootfs` partitions. The vendor's U-Boot and its recovery mode
+  are never touched, so the official firmware can always be flashed back the same way
+  ([Recovery](https://rackside-kvm.github.io/docs/recovery.md)).
+- The settings of the vendor firmware are not carried over: Rackside OS starts as after a factory reset.
+- The install file is not signed by the vendor; the vendor's recovery mode does not ask for it. The
+  vendor's web update page, on the other hand, refuses any file the vendor did not sign, so it cannot be
+  used to install Rackside OS.
+- After the first start, updates come from Rackside OS itself ([Update](https://rackside-kvm.github.io/docs/update.md)).
+
+The system lives in two copies on the data partition; the first start of a new copy is a trial, and the
+device goes back to the previous one if it does not come up.
+
+
+---
+title: First start
+description: After the install, put the device on your network, open its web page and create the admin password with the code on the front screen.
+---
+
+# First start
+
+After the install the device starts on its own. Three things and it is ready: put it on your network,
+open its page, and create your password.
+
+## 1. Put it on your network
+
+**With a cable.** Plug it into your router or switch. Nothing else to do: it gets an address by itself.
+
+**With Wi‑Fi.** If no cable is plugged in, after about 30 seconds the front screen shows **No network**
+with two buttons:
+
+- **Manual setup** lists the networks in range. Tap yours and type its password on the screen.
+- **By phone** turns on a small Wi‑Fi of the device's own and shows a code. Scan it with your phone's
+  camera to join, then scan the second code: a page opens on your phone where you choose your network
+  and type its password with your phone's keyboard.
+
+Joining takes up to 30 seconds. If the password is wrong, the screen says so and the device stays on its
+old network.
+
+![The home screen: the address is at the bottom left](https://rackside-kvm.github.io/docs/images/main-en.png)
+
+## 2. Open its page
+
+The home screen shows the device's address at the bottom left, like `192.168.1.187`. Type it in your
+browser, or open `https://rackside.local` (the name works on most computers and phones).
+
+The first time, the browser warns that the connection is not private. The device makes its own
+certificate, which browsers do not know. Choose to continue to the page (in Chrome: **Advanced**, then
+**Proceed**; in Safari: **Show details**, then **visit this website**).
+
+## 3. Create your password
+
+The page asks for a code. Look at the front screen: the code is there, and it stays for 10 minutes.
+
+![The setup code on the front screen](https://rackside-kvm.github.io/docs/images/setupcode-en.png)
+
+1. Type the code.
+2. The user is `admin`. Choose a password of 8 characters or more and type it twice.
+3. Optionally pick your time zone (the page offers the one your browser uses).
+4. **Create password**. The login page opens: sign in with `admin` and your password.
+
+> **Why a code on the screen?** Only someone standing at the device sees it. Nobody else on your network
+> can claim the device before you do.
+
+## If the page does not open
+
+- Check that your computer is on the same network as the device.
+- Type the address exactly as the screen shows it, with `https://` in front.
+- Turn off a VPN or a proxy while you set it up.
+- Still nothing? See [Something is wrong](https://rackside-kvm.github.io/docs/troubleshooting.md).
+
+Next: [Using the KVM](https://rackside-kvm.github.io/docs/using-the-kvm.md).
+
+
+---
+title: Using the KVM
+description: Open the KVM page, see the other computer's screen, use its keyboard and mouse, paste text, send key combinations and attach a virtual USB drive or CD.
+---
+
+# Using the KVM
+
+## Connect it to the computer
+
+The device needs two cables to the computer you want to control:
+
+- **HDMI**: from the computer's video output to the device's HDMI input. This is the picture.
+- **USB**: from the device's USB port to a USB port of the computer. This is the keyboard, the mouse and
+  the virtual drives. Use the cable that came with the device: some cables carry only power.
+
+A local monitor can stay on the computer: plug it into the device's HDMI output and it shows the same
+picture ([Settings](https://rackside-kvm.github.io/docs/settings.md) has a privacy option for it).
+
+## Open the KVM
+
+Sign in on the device's page and choose **KVM**. The other computer's screen appears in your browser.
+Click on it and your keyboard and mouse control that computer.
+
+- The picture goes up to 4K at 30 frames per second.
+- The eye on the device's front screen counts who is watching.
+- If the picture is black, the computer may be asleep: on the front screen, open **HDMI input** and tap
+  **Wake**, or press a key in the browser.
+
+## Keys your computer keeps for itself
+
+Some key combinations never reach the other computer, because your own computer catches them first
+(Ctrl+Alt+Delete on Windows, Command+Tab on a Mac). Use the **Shortcuts** menu in the KVM's top bar to
+send them.
+
+To type a long text (a password or a command), use the **Text** menu: paste it there and the device
+types it on the other computer, key by key.
+
+## Virtual drives
+
+The device can act as a USB flash drive or a CD for the other computer. Use it to install an operating
+system or run a rescue disk without walking to the machine.
+
+1. Open the **Drive** menu in the KVM's top bar.
+2. Upload an image file from your computer (`.iso` or `.img`). It stays on the device, which has about
+   27 GB for images.
+3. Choose it, choose **CD-ROM** or **Flash**, and connect it.
+4. The other computer sees a new drive. To boot from it, pick it in the computer's boot menu.
+
+Switching between a CD and a flash drive reconnects the USB for a few seconds, so the keyboard and mouse
+disappear and come back.
+
+> **On a Mac**, a locked screen refuses new drives. Unlock the Mac first. Eject the drive on the Mac
+> before you disconnect it on the device.
+
+## More
+
+The KVM page is [PiKVM](https://docs.pikvm.org/)'s, the open-source project Rackside OS builds on. Its
+documentation covers every menu in detail. Some PiKVM features need hardware this device does not have
+(power buttons through ATX, for example), so they do not show.
+
+
+---
+title: The front screen
+description: What the touch screen on the front of the device shows, its menu, display settings, PIN lock, live preview and Wake.
+---
+
+# The front screen
+
+The small touch screen on the front shows how the device is doing and lets you set it up without a
+computer. It speaks English and Portuguese.
+
+## Home
+
+![The home screen](https://rackside-kvm.github.io/docs/images/main-en.png)
+
+- **The time and date**, in the time zone you chose.
+- **The network**: the Wi‑Fi name and signal, or the cable. Red means no network; tap to set one up.
+- **Temperature and time since the last start.**
+- **At the bottom**: the device's address (type it in a browser), the HDMI input (the resolution the
+  computer sends, or no signal), and the eye with how many people are watching.
+
+The screen goes back to home after 30 seconds without a touch, and turns its light off after the time
+you choose (1 minute at first). A touch wakes it; that first touch presses nothing.
+
+## The menu
+
+Tap the clock to open the menu. Every screen has a **Back** strip on its left edge.
+
+![The menu](https://rackside-kvm.github.io/docs/images/panel-en.png)
+
+| Block | What it does |
+| :--- | :--- |
+| **Clock** | Back to home. |
+| **Network** | How the device is connected, its name and address, and buttons to set up Wi‑Fi. |
+| **Wi‑Fi** | The networks in range. Tap one to join; a password opens a keyboard. **By phone** does it from your phone. |
+| **HDMI input** | The signal, who is watching, and **Preview**: the computer's screen, live, on the device. With no signal, **Wake** moves the mouse and presses Shift to wake the computer. |
+| **Serial** | The serial console over USB, for people who manage the device itself. Needs a PIN. |
+| **Display** | Light, when it turns off, language, time zone, and **Lock with PIN**. |
+| **Device** | The version, the serial number and the web address. Tap **System** (the version) for **Software update**, and **Credits** for the open-source parts. |
+| **Lock** | Locks the screen now (or creates a PIN). |
+
+## Lock with PIN
+
+A 4-digit PIN keeps people at the rack from using the screen. With a PIN, the screen asks for it when it
+wakes and when the device starts. The live preview also stays behind the PIN, since it shows the other
+computer's screen.
+
+- Create it in **Display**, **Lock with PIN** (typed twice), or with the **Lock** block.
+- After five wrong PINs, the screen makes you wait, longer after each new mistake.
+- Forgot it? Sign in on the web and use **Remove PIN** on the Privacy and ports page.
+
+## The reset button
+
+The pinhole on the device is also a button.
+
+- **Held for 10 seconds while the device is on**: factory reset. The screen counts down; letting go
+  before the end cancels. See [Recovery](https://rackside-kvm.github.io/docs/recovery.md).
+- **Held while you power the device on**: recovery mode, used to [install](https://rackside-kvm.github.io/docs/install.md) or to go back to the
+  original firmware. The screen guides you through it.
+
+
+---
+title: Settings
+description: The device's own web pages, Network, Privacy and ports, Identity and System, and what each setting does.
+---
+
+# Settings
+
+Sign in on the device's page. Next to **KVM**, the start page has the device's own pages.
+
+## Network
+
+- **Wi‑Fi**: scan, join a network (or a hidden one by its name), and see the saved ones. If a new network
+  does not connect in 30 seconds or the password is wrong, the device goes back to the network it had.
+- **Cable**: automatic (the usual), or a fixed address with gateway and DNS servers. A fixed address
+  that cuts the page off undoes itself after 2 minutes, so a typo cannot lock you out.
+- **Device name**: the name on your network. With `rackside`, the page is at `https://rackside.local`.
+- **Time zone**: one tap takes your browser's zone.
+
+## Privacy and ports
+
+- **HDMI output**: what a monitor plugged into the device's HDMI output shows.
+  **Always on**, **Off while someone is watching** (it goes dark while someone uses the KVM, so people
+  at the rack do not see your work), or **Always off**.
+- **Front screen PIN**: shows whether the screen has a PIN, and **Remove PIN** if someone forgot it.
+- **Serial console over USB**: for administrators. It adds a serial port on the same USB cable, to
+  reach the device when the network fails. It is off at first and needs a root password set over SSH.
+
+## Identity
+
+What the other computer sees of the device: a USB keyboard, mouse and drive, and a monitor on its HDMI
+port. Most people never change this. Some computers and programs treat a device called "PiKVM"
+differently; here you can give it other names. Applying reconnects the keyboard and mouse, or makes the
+computer's screen go dark for a moment. **Back to the defaults** undoes it.
+
+## System
+
+- **Firmware**: the two copies of the system on the device, which one runs, and **Restart into it** for
+  the other one.
+- **Updates**: see [Updates](https://rackside-kvm.github.io/docs/update.md).
+- **Time**: the time servers the device asks for the time. The usual ones work for most people.
+- **Logs**: downloads a file with the device's logs. Attach it when you report a problem.
+- **Restart and reset**: **Restart**, and **Factory reset**, which erases the settings
+  ([Recovery](https://rackside-kvm.github.io/docs/recovery.md)).
+
+
+---
+title: Updates
+description: How updates work, from the web page, the front screen or a file, with two system copies, a trial start and signatures.
+---
+
+# Updates
+
+The device keeps two copies of the system, A and B. An update always goes to the copy that is not
+running. At the next restart the new version starts once as a trial; it stays only when the KVM and the web
+pages come up and keep running for a minute. If it does not start (or nothing confirms it within 10 minutes), the
+device goes back to the version before on its own, and tells you so.
+
+## From the web
+
+Open **System** in the web interface (the PiKVM index, then System), section **Updates**.
+
+1. **Check now** asks GitHub for the newest release that has a system image. With **Check for updates once a day** on, the device
+   does this by itself and the bell in the KVM top bar shows a new version.
+2. **Download and install** downloads the image, checks its signature and installs it in the other copy.
+3. **Restart now** starts the new version. About a minute without video, keyboard and mouse.
+
+If your device follows releases from a private repository (a private fork, for example), the check
+needs a GitHub token with read access to its contents: open **GitHub token** under Updates and save it. It stays on the device, and a factory reset
+erases it.
+
+## From the front screen
+
+On the device's screen, open the menu, then **Device**, then tap the **System** cell (the version). When a
+newer version is known, the Device tile and the System cell show it in amber.
+
+- **Check** asks GitHub now (the device also checks once a day).
+- **Install** is held for 2 seconds. The device downloads the image, checks its signature, installs it
+  in the other copy and restarts by itself. The KVM keeps working during the download; **Cancel** stops
+  it.
+- An image that is not signed by the project stops before installing and asks for a second hold.
+
+A GitHub token, when one is needed, is saved on the web, never typed on the screen.
+
+## From a file
+
+**Install from a file** takes a `.squashfs` system image from your computer. If it is the image of the
+latest release, it shows as **Signed**. Any other image shows a warning; tick **I trust where this file
+came from** and **Install anyway** to install it. It still starts as a trial.
+
+## Signed or not signed
+
+Each release has a `manifest.json` (version, build, size, SHA-256) and `manifest.json.sig`, an ML-DSA-65
+signature (post-quantum) by the project key. The device verifies it with the public key built into the
+system. A download from a signed release that does not match is refused: it was damaged or changed on
+the way. See [SECURITY.md](https://github.com/Rackside-KVM/Rackside-RM10/blob/main/SECURITY.md).
+
+## Going back
+
+The other copy stays on the device. **Go back to this version**, on the version before in System, starts
+it once and keeps it if it starts.
+
+
+---
+title: Something is wrong
+description: Fixes for common problems, no address, the page does not open, no picture, keyboard or mouse not working, virtual drive refused, Wi-Fi will not join, forgotten password or PIN, an update that went back.
+---
+
+# Something is wrong
+
+## The device has no address
+
+The front screen shows **No network**, or the network in red on the home screen.
+
+- With a cable: check that it is plugged into a router or switch that gives addresses (most do).
+- With Wi‑Fi: tap the network on the screen and choose **Manual setup** or **By phone** to join again.
+
+## The page does not open
+
+- Use the address the front screen shows, with `https://` in front.
+- Your computer must be on the same network as the device. Guest Wi‑Fi networks often keep devices
+  apart.
+- Turn off a VPN or a proxy.
+- The browser warns about the certificate: that is expected, continue to the page
+  ([First start](https://rackside-kvm.github.io/docs/first-start.md)).
+
+## No picture
+
+- The front screen's **HDMI input** says **No signal**: check the HDMI cable, and tap **Wake** in case
+  the computer is asleep.
+- **The screen is off** with a black picture: the computer's monitor went to sleep. **Wake**, or press a
+  key in the browser.
+
+## The keyboard or mouse does not work
+
+- Check the USB cable between the device and the computer, and try another USB port. Some cables carry
+  only power.
+- Changing a setting on the Identity page, or switching a virtual drive between CD and flash, reconnects
+  the USB for a few seconds.
+
+## A virtual drive does not appear
+
+- On a Mac, unlock the screen: a locked Mac refuses new drives.
+- To boot from it, choose it in the computer's boot menu.
+- See [Using the KVM](https://rackside-kvm.github.io/docs/using-the-kvm.md).
+
+## Wi‑Fi will not join
+
+- The screen says the password is wrong: type it again; passwords care about upper and lower case.
+- Networks that ask for a user name as well as a password (company networks) are not supported. Use
+  a cable.
+
+## I forgot the web password
+
+Hold the reset button for 10 seconds with the device on. It erases all settings, then the page asks for
+a new password with a code on the front screen ([Recovery](https://rackside-kvm.github.io/docs/recovery.md)).
+
+## I forgot the front screen PIN
+
+Sign in on the web, open **Privacy and ports**, and choose **Remove PIN**. Without the web password
+too, the factory reset above removes both.
+
+## An update went back to the version before
+
+The new version did not start properly, so the device went back by itself. Nothing is lost. Download
+the logs (**System**, **Logs**) and report it on the project's GitHub page.
+
+## The device does not start at all
+
+See [Recovery](https://rackside-kvm.github.io/docs/recovery.md): the install steps bring it back.
+
+
+---
+title: Recovery
+description: Factory reset, going back to the original firmware, and bringing back a device that does not start.
+---
+
+# Recovery
+
+From the gentlest to the strongest.
+
+## A version that does not start
+
+Nothing to do: the device goes back to the version before by itself (see [Update](https://rackside-kvm.github.io/docs/update.md)). The bell
+in the KVM top bar and the System page say it happened, and the boot log is in **System, Logs**.
+
+## Factory reset
+
+Erases the settings and keeps the firmware: the web password and two-factor key, Wi-Fi networks and
+network settings, device name and time zone, the front screen PIN, USB and screen identity, HDMI output
+privacy, the serial console, and the update settings and GitHub token. The HTTPS certificate, the logs
+and both system copies stay.
+
+- **From the web**: System, **Factory reset**.
+- **With the button**: hold the reset button for 10 seconds. The front screen counts down; letting go
+  before the end cancels it.
+
+After the restart the web asks for a new password, with a code shown on the front screen. Without a
+network cable, set up Wi-Fi again on the front screen (or **By phone**).
+
+## Back to the vendor firmware
+
+Rackside OS never touches the bootloader or the vendor's U-Boot recovery mode, so the official firmware
+can always be flashed back: [How to unbrick KVM via U-Boot](https://docs.gl-inet.com/kvm/en/faq/how_to_unbrick_kvm_via_u-boot/)
+(GL.iNet documentation).
+
+## A device that does not start at all
+
+The same recovery mode takes the Rackside OS install file: follow [Install](https://rackside-kvm.github.io/docs/install.md). It rewrites the
+system and keeps your Rackside OS settings and both copies on the data partition; the installed version becomes the
+one that starts.
+
+
+---
+title: Privacy and security
+description: Who the device talks to on the internet, what protects its web page, the front screen and the setup Wi-Fi, and how updates are checked.
+---
+
+# Privacy and security
+
+## Who the device talks to
+
+Rackside OS has no vendor account and no cloud. On its own, the device reaches only:
+
+- **Time servers**, to keep its clock right. You can change them on the System page.
+- **GitHub**, once a day, to see if there is a new version, only while **Check for updates once a day**
+  is on. You can turn it off on the System page.
+- **Google's STUN server**, when you open the video, as PiKVM does, so the picture can reach you through
+  a router.
+
+Everything else happens on your own network, between your browser and the device.
+
+## What protects it
+
+- **The web page** needs your password. There is no default password: it is created with a code that only
+  the front screen shows ([First start](https://rackside-kvm.github.io/docs/first-start.md)).
+- **The front screen** can be locked with a PIN ([The front screen](https://rackside-kvm.github.io/docs/front-screen.md)).
+- **The setup Wi‑Fi** (**By phone**) only turns on from the front screen, uses a new password each
+  time, and closes after 10 minutes.
+- **The serial console** over USB is off unless an administrator turns it on.
+- **Updates are signed.** The device checks each new version's signature before it installs it, and
+  warns you about a file that is not signed by the project. It still lets you install your own: it is
+  your device ([Updates](https://rackside-kvm.github.io/docs/update.md)).
+
+## Keep it safe
+
+- Choose a strong web password, and keep the device on a network you trust.
+- Do not open the device's page to the internet. To reach it from away, use a VPN to your network.
+- Install updates: they fix problems as they are found.
+
+To report a security problem, see the project's
+[security policy](https://github.com/Rackside-KVM/Rackside-RM10/blob/main/SECURITY.md).

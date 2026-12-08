@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recuperação · Rackside OS</title>
+<meta name="description" content="Restauração de fábrica, volta ao firmware original e como recuperar um aparelho que não liga.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://rackside-kvm.github.io/docs/recovery.html">
+<link rel="alternate" hreflang="pt-BR" href="https://rackside-kvm.github.io/pt/docs/recovery.html">
+<link rel="alternate" type="text/markdown" href="/pt/docs/recovery.md">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/docs.js" defer></script>
+</head>
+<body class="docs" data-lang="pt" data-results="{n} resultados" data-none="Nada encontrado.">
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="/pt/"><img src="/assets/mark.svg" alt="" width="46" height="25"><span>Rackside OS</span></a>
+<nav class="nav" aria-label="Seções"><a href="/pt/#what">O que é</a><a href="/pt/#features">Recursos</a><a href="/pt/#open">Por dentro</a><a href="/pt/#install">Instalar</a><a href="/pt/#faq">Perguntas</a><a href="/pt/docs/" aria-current="page">Guia</a></nav>
+<div class="seg" role="group" aria-label="Idioma"><a href="/docs/recovery.html" hreflang="en" lang="en" aria-current="false">EN</a><a href="/pt/docs/recovery.html" hreflang="pt-BR" lang="pt-BR" aria-current="true">PT</a></div>
+<a class="btn sec small" href="https://github.com/Rackside-KVM/Rackside-RM10">GitHub</a>
+</div>
+</header>
+
+<div class="doclay">
+<details class="side" open>
+<summary class="menu">Guias</summary>
+<div class="side-in">
+<div class="search" role="search">
+<label class="sr" for="q">Buscar no guia</label>
+<input id="q" type="search" placeholder="Buscar no guia" autocomplete="off" spellcheck="false">
+<kbd aria-hidden="true">/</kbd>
+</div>
+<div class="results" id="results" hidden><p class="count" id="count" aria-live="polite"></p><div id="hits"></div></div>
+<nav class="guides" aria-label="Guias"><div class="grp"><span class="lbl">Primeiros passos</span><a href="/pt/docs/"><span class="led" aria-hidden="true"></span>Comece aqui</a><a href="/pt/docs/install.html"><span class="led" aria-hidden="true"></span>Instalação</a><a href="/pt/docs/first-start.html"><span class="led" aria-hidden="true"></span>Primeiro uso</a></div><div class="grp"><span class="lbl">No dia a dia</span><a href="/pt/docs/using-the-kvm.html"><span class="led" aria-hidden="true"></span>Usando o KVM</a><a href="/pt/docs/front-screen.html"><span class="led" aria-hidden="true"></span>A tela frontal</a><a href="/pt/docs/settings.html"><span class="led" aria-hidden="true"></span>Configurações</a></div><div class="grp"><span class="lbl">Mantendo tudo funcionando</span><a href="/pt/docs/update.html"><span class="led" aria-hidden="true"></span>Atualizações</a><a href="/pt/docs/troubleshooting.html"><span class="led" aria-hidden="true"></span>Algo deu errado</a><a href="/pt/docs/recovery.html" aria-current="page"><span class="led" aria-hidden="true"></span>Recuperação</a></div><div class="grp"><span class="lbl">Sobre</span><a href="/pt/docs/privacy.html"><span class="led" aria-hidden="true"></span>Privacidade e segurança</a></div></nav>
+</div>
+</details>
+
+<main id="main">
+<article class="doc">
+<div class="crumb"><a href="/pt/docs/">Guia</a><span aria-hidden="true">›</span><span>Mantendo tudo funcionando</span><span class="tape">Para a versão 0.8</span></div>
+<h1>Recuperação</h1>
+<details class="jump"><summary>Nesta página</summary><div class="list"><a href="#uma-versão-que-não-inicia">Uma versão que não inicia</a><a href="#restauração-de-fábrica">Restauração de fábrica</a><a href="#de-volta-ao-firmware-do-fabricante">De volta ao firmware do fabricante</a><a href="#um-aparelho-que-não-liga-de-jeito-nenhum">Um aparelho que não liga de jeito nenhum</a></div></details>
+<p class="lead">Do mais leve ao mais forte.</p>
+<h2 id="uma-versão-que-não-inicia">Uma versão que não inicia</h2>
+<p>Não precisa fazer nada: o aparelho volta sozinho para a versão de antes (veja <a href="/pt/docs/update.html">Atualizações</a>). O sino na barra de cima do KVM e a página System (sistema) avisam que isso aconteceu, e o registro de inicialização fica em <b>System, Logs</b> (registros).</p>
+<h2 id="restauração-de-fábrica">Restauração de fábrica</h2>
+<p>Apaga as configurações e mantém o firmware: a senha web e a chave de dois fatores, as redes Wi-Fi e as configurações de rede, o nome do aparelho e o fuso horário, o PIN da tela frontal, a identidade de USB e de tela, a privacidade da saída HDMI, o console serial, e as configurações de atualização e o token do GitHub. O certificado HTTPS, os registros e as duas cópias do sistema ficam.</p>
+<ul><li><b>Pela web</b>: System, <b>Factory reset</b> (restauração de fábrica).</li><li><b>Pelo botão</b>: segure o botão de reset por 10 segundos. A tela frontal faz a contagem regressiva; soltar antes do fim cancela.</li></ul>
+<p>Depois do reinício, a web pede uma senha nova, com um código mostrado na tela frontal. Sem cabo de rede, configure o Wi-Fi de novo na tela frontal (ou use <b>Pelo celular</b>).</p>
+<h2 id="de-volta-ao-firmware-do-fabricante">De volta ao firmware do fabricante</h2>
+<p>O Rackside OS nunca toca no bootloader nem no modo de recuperação U-Boot do fabricante, então dá sempre para gravar o firmware oficial de volta: <a href="https://docs.gl-inet.com/kvm/en/faq/how_to_unbrick_kvm_via_u-boot/" rel="noopener">How to unbrick KVM via U-Boot</a> (documentação da GL.iNet).</p>
+<h2 id="um-aparelho-que-não-liga-de-jeito-nenhum">Um aparelho que não liga de jeito nenhum</h2>
+<p>O mesmo modo de recuperação aceita o arquivo de instalação do Rackside OS: siga a <a href="/pt/docs/install.html">Instalação</a>. Ele reescreve o sistema e mantém as suas configurações do Rackside OS e as duas cópias na partição de dados; a versão instalada passa a ser a que inicia.</p>
+<nav class="pager" aria-label="Guias"><a href="/pt/docs/troubleshooting.html"><span class="lbl">‹ Antes</span>Algo deu errado</a><a class="nx" href="/pt/docs/privacy.html"><span class="lbl">Próximo ›</span>Privacidade e segurança</a></nav>
+<p class="edit"><a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/docs/user/pt/recovery.md" rel="noopener">Melhore esta página no GitHub</a> · <a href="/pt/docs/recovery.md">Esta página em Markdown</a></p>
+</article>
+</main>
+
+<aside class="toc">
+<nav class="toc-list" aria-label="Nesta página"><span class="lbl">Nesta página</span><div class="list"><a href="#uma-versão-que-não-inicia">Uma versão que não inicia</a><a href="#restauração-de-fábrica">Restauração de fábrica</a><a href="#de-volta-ao-firmware-do-fabricante">De volta ao firmware do fabricante</a><a href="#um-aparelho-que-não-liga-de-jeito-nenhum">Um aparelho que não liga de jeito nenhum</a></div></nav>
+<div class="ai"><span class="lbl">Para assistentes de IA</span><a href="/pt/docs/recovery.md">Esta página em Markdown</a><a href="/llms.txt">llms.txt (todos os guias)</a></div>
+</aside>
+</div>
+
+<footer class="foot">
+<div class="wrap">
+<span class="name">Rackside OS</span>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10">Código</a>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10/releases">Versões</a>
+<a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/LICENSE.md">Licença</a>
+<span class="note">Projeto independente, sem vínculo com a GL.iNet ou o PiKVM. Nomes de produtos são marcas dos seus donos.</span>
+</div>
+</footer>
+</body>
+</html>
