@@ -70,9 +70,10 @@ with the Rackside OS install file in place of the vendor firmware.
 
 What it changes and what it keeps:
 
-- It writes only the device's `boot` and `rootfs` partitions. The vendor's U-Boot and its recovery mode
-  are never touched, so the official firmware can always be flashed back the same way
-  ([Recovery](https://rackside-kvm.github.io/docs/recovery.md)).
+- It writes the device's `boot` and `rootfs` partitions, plus the vendor's own loader and partition
+  table, the same bytes the device already has. It never changes U-Boot or its recovery mode, so the
+  official firmware can always be flashed back the same way ([Recovery](https://rackside-kvm.github.io/docs/recovery.md)). Only the pictures
+  U-Boot shows while you hold reset change: they come from the `boot` partition, which is now ours.
 - The settings of the vendor firmware are not carried over: Rackside OS starts as after a factory reset.
 - The install file is not signed by the vendor; the vendor's recovery mode does not ask for it. The
   vendor's web update page, on the other hand, refuses any file the vendor did not sign, so it cannot be
@@ -186,9 +187,9 @@ The device can act as a USB flash drive or a CD for the other computer. Use it t
 system or run a rescue disk without walking to the machine.
 
 1. Open the **Drive** menu in the KVM's top bar.
-2. Upload an image file from your computer (`.iso` or `.img`). It stays on the device, which has about
-   27 GB for images.
-3. Choose it, choose **CD-ROM** or **Flash**, and connect it.
+2. **Upload new image**: pick an image file from your computer (`.iso` or `.img`). It stays on the
+   device, which has about 27 GB for images.
+3. Choose it under **Image**, set **Mode** to **CD/DVD** or **Flash**, then **Connect drive**.
 4. The other computer sees a new drive. To boot from it, pick it in the computer's boot menu.
 
 Switching between a CD and a flash drive reconnects the USB for a few seconds, so the keyboard and mouse
@@ -465,8 +466,9 @@ network cable, set up Wi-Fi again on the front screen (or **By phone**).
 
 ## Back to the vendor firmware
 
-Rackside OS never touches the bootloader or the vendor's U-Boot recovery mode, so the official firmware
-can always be flashed back: [How to unbrick KVM via U-Boot](https://docs.gl-inet.com/kvm/en/faq/how_to_unbrick_kvm_via_u-boot/)
+Rackside OS never changes the vendor's U-Boot or its recovery mode (only the pictures U-Boot shows while
+you hold reset, which come from the system's own `boot` partition), so the official firmware can always
+be flashed back: [How to unbrick KVM via U-Boot](https://docs.gl-inet.com/kvm/en/faq/how_to_unbrick_kvm_via_u-boot/)
 (GL.iNet documentation).
 
 ## A device that does not start at all
@@ -490,8 +492,9 @@ Rackside OS has no vendor account and no cloud. On its own, the device reaches o
 - **Time servers**, to keep its clock right. You can change them on the System page.
 - **GitHub**, once a day, to see if there is a new version, only while **Check for updates once a day**
   is on. You can turn it off on the System page.
-- **Google's STUN server**, when you open the video, as PiKVM does, so the picture can reach you through
-  a router.
+- **Google's STUN server**, every 10 seconds while the device is on, as PiKVM does. It only tells the
+  device its public address, so the video can reach you through a router. Your browser also asks it when
+  you open the video.
 
 Everything else happens on your own network, between your browser and the device.
 

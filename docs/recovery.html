@@ -52,11 +52,11 @@
 <ul><li><b>From the web</b>: System, <b>Factory reset</b>.</li><li><b>With the button</b>: hold the reset button for 10 seconds. The front screen counts down; letting go before the end cancels it.</li></ul>
 <p>After the restart the web asks for a new password, with a code shown on the front screen. Without a network cable, set up Wi-Fi again on the front screen (or <b>By phone</b>).</p>
 <h2 id="back-to-the-vendor-firmware">Back to the vendor firmware</h2>
-<p>Rackside OS never touches the bootloader or the vendor&#x27;s U-Boot recovery mode, so the official firmware can always be flashed back: <a href="https://docs.gl-inet.com/kvm/en/faq/how_to_unbrick_kvm_via_u-boot/" rel="noopener">How to unbrick KVM via U-Boot</a> (GL.iNet documentation).</p>
+<p>Rackside OS never changes the vendor&#x27;s U-Boot or its recovery mode (only the pictures U-Boot shows while you hold reset, which come from the system&#x27;s own <code>boot</code> partition), so the official firmware can always be flashed back: <a href="https://docs.gl-inet.com/kvm/en/faq/how_to_unbrick_kvm_via_u-boot/" rel="noopener">How to unbrick KVM via U-Boot</a> (GL.iNet documentation).</p>
 <h2 id="a-device-that-does-not-start-at-all">A device that does not start at all</h2>
 <p>The same recovery mode takes the Rackside OS install file: follow <a href="/docs/install.html">Install</a>. It rewrites the system and keeps your Rackside OS settings and both copies on the data partition; the installed version becomes the one that starts.</p>
 <nav class="pager" aria-label="Guides"><a href="/docs/troubleshooting.html"><span class="lbl">‹ Before</span>Something is wrong</a><a class="nx" href="/docs/privacy.html"><span class="lbl">Next ›</span>Privacy and security</a></nav>
-<p class="edit"><a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/docs/user/recovery.md" rel="noopener">Improve this page on GitHub</a> · <a href="/docs/recovery.md">This page as Markdown</a></p>
+<p class="edit"><a href="/docs/recovery.md">This page as Markdown</a></p>
 </article>
 </main>
 

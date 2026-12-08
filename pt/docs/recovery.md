@@ -10,8 +10,8 @@ Do mais leve ao mais forte.
 ## Uma versão que não inicia
 
 Não precisa fazer nada: o aparelho volta sozinho para a versão de antes (veja [Atualizações](https://rackside-kvm.github.io/pt/docs/update.md)).
-O sino na barra de cima do KVM e a página System (sistema) avisam que isso aconteceu, e o registro de
-inicialização fica em **System, Logs** (registros).
+O sino na barra de cima do KVM e a página **Sistema** avisam que isso aconteceu, e o registro de
+inicialização fica em **Sistema**, **Registros**.
 
 ## Restauração de fábrica
 
@@ -20,7 +20,7 @@ configurações de rede, o nome do aparelho e o fuso horário, o PIN da tela fro
 de tela, a privacidade da saída HDMI, o console serial, e as configurações de atualização e o token do
 GitHub. O certificado HTTPS, os registros e as duas cópias do sistema ficam.
 
-- **Pela web**: System, **Factory reset** (restauração de fábrica).
+- **Pela web**: **Sistema**, **Restaurar padrão**.
 - **Pelo botão**: segure o botão de reset por 10 segundos. A tela frontal faz a contagem regressiva;
   soltar antes do fim cancela.
 
@@ -29,8 +29,9 @@ configure o Wi-Fi de novo na tela frontal (ou use **Pelo celular**).
 
 ## De volta ao firmware do fabricante
 
-O Rackside OS nunca toca no bootloader nem no modo de recuperação U-Boot do fabricante, então dá sempre
-para gravar o firmware oficial de volta: [How to unbrick KVM via U-Boot](https://docs.gl-inet.com/kvm/en/faq/how_to_unbrick_kvm_via_u-boot/)
+O Rackside OS nunca muda o U-Boot do fabricante nem o modo de recuperação dele (só as imagens que o
+U-Boot mostra enquanto você segura o reset, que vêm da partição `boot` do próprio sistema), então dá
+sempre para gravar o firmware oficial de volta: [How to unbrick KVM via U-Boot](https://docs.gl-inet.com/kvm/en/faq/how_to_unbrick_kvm_via_u-boot/)
 (documentação da GL.iNet).
 
 ## Um aparelho que não liga de jeito nenhum

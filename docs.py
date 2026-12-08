@@ -328,7 +328,8 @@ def page(lang, guide, guides, groups, ver):
                  if toc else "")
     toc_mobile = f'<details class="jump"><summary>{e(l["toc"])}</summary><div class="list">{toc}</div></details>' if toc else ""
     md_url = f"{l['base']}{here}.md"
-    src = f"{SRC_IN_REPO}/{'pt/' if lang == 'pt' else ''}{guide['file']}"
+    edit = (f'<a href="{REPO}/blob/main/{SRC_IN_REPO}/{"pt/" if lang == "pt" else ""}{guide["file"]}" rel="noopener">{e(l["edit"])}</a> · '
+            if BRAND.get("repo_public") else "")
 
     return f"""<!DOCTYPE html>
 <html lang="{"en" if lang == "en" else "pt-BR"}">
@@ -378,7 +379,7 @@ def page(lang, guide, guides, groups, ver):
 {toc_mobile}
 {guide["html"]}
 {pager}
-<p class="edit"><a href="{REPO}/blob/main/{src}" rel="noopener">{e(l["edit"])}</a> · <a href="{md_url}">{e(l["ai_md"])}</a></p>
+<p class="edit">{edit}<a href="{md_url}">{e(l["ai_md"])}</a></p>
 </article>
 </main>
 

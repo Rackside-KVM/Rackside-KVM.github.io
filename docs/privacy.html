@@ -46,7 +46,7 @@
 <details class="jump"><summary>On this page</summary><div class="list"><a href="#who-the-device-talks-to">Who the device talks to</a><a href="#what-protects-it">What protects it</a><a href="#keep-it-safe">Keep it safe</a></div></details>
 <h2 id="who-the-device-talks-to">Who the device talks to</h2>
 <p>Rackside OS has no vendor account and no cloud. On its own, the device reaches only:</p>
-<ul><li><b>Time servers</b>, to keep its clock right. You can change them on the System page.</li><li><b>GitHub</b>, once a day, to see if there is a new version, only while <b>Check for updates once a day</b> is on. You can turn it off on the System page.</li><li><b>Google&#x27;s STUN server</b>, when you open the video, as PiKVM does, so the picture can reach you through a router.</li></ul>
+<ul><li><b>Time servers</b>, to keep its clock right. You can change them on the System page.</li><li><b>GitHub</b>, once a day, to see if there is a new version, only while <b>Check for updates once a day</b> is on. You can turn it off on the System page.</li><li><b>Google&#x27;s STUN server</b>, every 10 seconds while the device is on, as PiKVM does. It only tells the device its public address, so the video can reach you through a router. Your browser also asks it when you open the video.</li></ul>
 <p>Everything else happens on your own network, between your browser and the device.</p>
 <h2 id="what-protects-it">What protects it</h2>
 <ul><li><b>The web page</b> needs your password. There is no default password: it is created with a code that only the front screen shows (<a href="/docs/first-start.html">First start</a>).</li><li><b>The front screen</b> can be locked with a PIN (<a href="/docs/front-screen.html">The front screen</a>).</li><li><b>The setup Wi‑Fi</b> (<b>By phone</b>) only turns on from the front screen, uses a new password each time, and closes after 10 minutes.</li><li><b>The serial console</b> over USB is off unless an administrator turns it on.</li><li><b>Updates are signed.</b> The device checks each new version&#x27;s signature before it installs it, and warns you about a file that is not signed by the project. It still lets you install your own: it is your device (<a href="/docs/update.html">Updates</a>).</li></ul>
@@ -54,7 +54,7 @@
 <ul><li>Choose a strong web password, and keep the device on a network you trust.</li><li>Do not open the device&#x27;s page to the internet. To reach it from away, use a VPN to your network.</li><li>Install updates: they fix problems as they are found.</li></ul>
 <p>To report a security problem, see the project&#x27;s <a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/SECURITY.md" rel="noopener">security policy</a>.</p>
 <nav class="pager" aria-label="Guides"><a href="/docs/recovery.html"><span class="lbl">‹ Before</span>Recovery</a></nav>
-<p class="edit"><a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/docs/user/privacy.md" rel="noopener">Improve this page on GitHub</a> · <a href="/docs/privacy.md">This page as Markdown</a></p>
+<p class="edit"><a href="/docs/privacy.md">This page as Markdown</a></p>
 </article>
 </main>
 

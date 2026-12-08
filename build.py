@@ -12,6 +12,8 @@ BRAND = {
     "name": "Rackside OS",
     "site": "https://rackside-kvm.github.io/",
     "repo": "https://github.com/Rackside-KVM/Rackside-RM10",
+    # While the OS repository is private, its file links lead nowhere for visitors: the docs leave them out.
+    "repo_public": False,
 }
 REPO = BRAND["repo"]
 N = BRAND["name"]
@@ -56,12 +58,12 @@ T = {
         ],
         "feat_lbl": "Features", "feat_h": "What changes when you switch",
         "feats": [
-            ("PRIVACY", "No cloud, no phone-home", "No vendor account, remote tunnel or background check-ins. The device talks only to what you point it at."),
+            ("PRIVACY", "No cloud, no phone-home", "No vendor account, remote tunnel or remote terminal. Outside your network, only the time, the update check and the STUN server PiKVM uses for video."),
             ("REMOTE CONTROL", "The full PiKVM in your browser", "Video up to 4K at 30 frames per second, keyboard, mouse and virtual USB drives, from the open-source PiKVM project."),
             ("FRONT SCREEN", "A front screen that helps", "Clock, network status, Wi-Fi setup on the screen or from your phone, and the HDMI input with a live preview. In English and Portuguese."),
             ("UPDATES", "Updates that cannot strand you", "The device keeps two copies of the system. A new version starts once as a trial and stays only if it works; if not, the device goes back by itself."),
             ("TRUST", "Signed, never locked", "Every release is signed. The device tells you whether a file is signed by the project, and still lets you install your own after a warning."),
-            ("YOUR DEVICE", "Always reversible", "The factory recovery mode is never touched, so the original GL.iNet firmware goes back the same way it came off."),
+            ("YOUR DEVICE", "Always reversible", "U-Boot and its factory recovery mode never change, so the original GL.iNet firmware goes back the same way it came off."),
         ],
         "upd_lbl": "Updates", "upd_h": "Watch an update go wrong, safely",
         "upd_p": "The device has two places for the system, A and B. A new version goes into the one not in use and starts once as a trial. Pick how the trial ends.",
@@ -88,7 +90,7 @@ T = {
             ("Your browser and your phone", "On your own network. This is the KVM."),
             ("Time servers", "The board has no clock battery. Your network's own server when it offers one, pool.ntp.org when not."),
             ("Release check on GitHub", "Once a day, to show new versions. You can turn it off."),
-            ("Google's STUN server", "When you open the video, as PiKVM does, so the picture can reach you through a router."),
+            ("Google's STUN server", "Every 10 seconds, as PiKVM does. It only tells the device its public address, so the video can reach you through a router."),
         ],
         "no": [
             ("GL.iNet's cloud", "The GoodCloud agent, its AstroWarp tunnel, the P2P daemon and the cloud link monitor."),
@@ -134,8 +136,8 @@ T = {
         "shot_setup": "Setup code 481 902, to type on the web page and create the admin password.",
         "faq_lbl": "Questions", "faq_h": "Before you flash",
         "faq": [
-            ("Can I go back to the original firmware?", f"Yes. {N} never writes the bootloader or the recovery mode, so GL.iNet’s firmware installs back through the same recovery page."),
-            ("Does it need the internet?", "No. It works on your local network. It only goes online for the time and to check for updates, and you can turn the check off."),
+            ("Can I go back to the original firmware?", f"Yes. {N} never changes U-Boot or its recovery mode, so GL.iNet’s firmware installs back through the same recovery page."),
+            ("Does it need the internet?", "No. It works on your local network. With internet it goes online for the time, the update check (you can turn it off) and the STUN server PiKVM uses for video."),
             ("Will my settings carry over?", f"No. {N} starts fresh, like after a factory reset: you set the password and network again."),
             ("Is it free?", "Free to use. The source is open to read and build under the PolyForm Shield licence, which only forbids selling it or making a competing product from it."),
         ],
@@ -182,12 +184,12 @@ T = {
         ],
         "feat_lbl": "Recursos", "feat_h": "O que muda quando você troca",
         "feats": [
-            ("PRIVACIDADE", "Sem nuvem, sem telefonar para casa", "Sem conta no fabricante, túnel remoto ou checagens em segundo plano. O aparelho só fala com o que você mandar."),
+            ("PRIVACIDADE", "Sem nuvem, sem telefonar para casa", "Sem conta no fabricante, túnel remoto ou terminal remoto. Fora da sua rede, só a hora, a procura de atualizações e o servidor STUN que o PiKVM usa para o vídeo."),
             ("CONTROLE REMOTO", "O PiKVM completo no navegador", "Vídeo até 4K a 30 quadros por segundo, teclado, mouse e pendrives virtuais, do projeto aberto PiKVM."),
             ("TELA FRONTAL", "Uma tela frontal que ajuda", "Relógio, estado da rede, Wi-Fi configurado na tela ou pelo celular, e a entrada HDMI com prévia ao vivo. Em português e inglês."),
             ("ATUALIZAÇÕES", "Atualizações que não te deixam na mão", "O aparelho guarda duas cópias do sistema. Uma versão nova sobe uma vez como teste e só fica se funcionar; se não, o aparelho volta sozinho."),
             ("CONFIANÇA", "Assinado, nunca travado", "Toda versão é assinada. O aparelho diz se um arquivo é assinado pelo projeto e ainda deixa você instalar o seu, depois de um aviso."),
-            ("SEU APARELHO", "Sempre dá para voltar", "O modo de recuperação de fábrica nunca é tocado, então o firmware original da GL.iNet volta pelo mesmo caminho."),
+            ("SEU APARELHO", "Sempre dá para voltar", "O U-Boot e o modo de recuperação de fábrica nunca mudam, então o firmware original da GL.iNet volta pelo mesmo caminho."),
         ],
         "upd_lbl": "Atualizações", "upd_h": "Veja uma atualização dar errado, sem perigo",
         "upd_p": "O aparelho tem dois lugares para o sistema, A e B. A versão nova vai para o que não está em uso e sobe uma vez como teste. Escolha como o teste termina.",
@@ -214,7 +216,7 @@ T = {
             ("Seu navegador e seu celular", "Na sua própria rede. Isto é o KVM."),
             ("Servidores de hora", "A placa não tem bateria de relógio. O servidor da sua rede quando ela oferece um, pool.ntp.org quando não."),
             ("Checagem de versões no GitHub", "Uma vez por dia, para mostrar versões novas. Dá para desligar."),
-            ("Servidor STUN do Google", "Quando você abre o vídeo, como o PiKVM faz, para a imagem chegar até você passando pelo roteador."),
+            ("Servidor STUN do Google", "A cada 10 segundos, como o PiKVM faz. Ele só informa ao aparelho o endereço público dele, para a imagem chegar até você passando pelo roteador."),
         ],
         "no": [
             ("A nuvem da GL.iNet", "O agente GoodCloud, o túnel AstroWarp, o serviço P2P e o monitor de conexão com a nuvem."),
@@ -260,8 +262,8 @@ T = {
         "shot_setup": "Código de configuração 481 902, para digitar na página e criar a senha de administrador.",
         "faq_lbl": "Perguntas", "faq_h": "Antes de gravar",
         "faq": [
-            ("Dá para voltar ao firmware original?", f"Sim. O {N} nunca grava o bootloader nem o modo de recuperação, então o firmware da GL.iNet volta pela mesma página de recuperação."),
-            ("Precisa de internet?", "Não. Funciona na sua rede local. Só vai à internet para acertar a hora e procurar atualizações, e a procura pode ser desligada."),
+            ("Dá para voltar ao firmware original?", f"Sim. O {N} nunca muda o U-Boot nem o modo de recuperação, então o firmware da GL.iNet volta pela mesma página de recuperação."),
+            ("Precisa de internet?", "Não. Funciona na sua rede local. Com internet, vai lá para acertar a hora, procurar atualizações (dá para desligar) e consultar o servidor STUN que o PiKVM usa para o vídeo."),
             ("Minhas configurações vêm junto?", f"Não. O {N} começa do zero, como depois de um reset de fábrica: você cria a senha e configura a rede de novo."),
             ("É grátis?", "De graça para usar. O código é aberto para ler e compilar sob a licença PolyForm Shield, que só proíbe vender ou fazer um produto concorrente com ele."),
         ],

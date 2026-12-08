@@ -46,17 +46,17 @@
 <details class="jump"><summary>Nesta página</summary><div class="list"><a href="#uma-versão-que-não-inicia">Uma versão que não inicia</a><a href="#restauração-de-fábrica">Restauração de fábrica</a><a href="#de-volta-ao-firmware-do-fabricante">De volta ao firmware do fabricante</a><a href="#um-aparelho-que-não-liga-de-jeito-nenhum">Um aparelho que não liga de jeito nenhum</a></div></details>
 <p class="lead">Do mais leve ao mais forte.</p>
 <h2 id="uma-versão-que-não-inicia">Uma versão que não inicia</h2>
-<p>Não precisa fazer nada: o aparelho volta sozinho para a versão de antes (veja <a href="/pt/docs/update.html">Atualizações</a>). O sino na barra de cima do KVM e a página System (sistema) avisam que isso aconteceu, e o registro de inicialização fica em <b>System, Logs</b> (registros).</p>
+<p>Não precisa fazer nada: o aparelho volta sozinho para a versão de antes (veja <a href="/pt/docs/update.html">Atualizações</a>). O sino na barra de cima do KVM e a página <b>Sistema</b> avisam que isso aconteceu, e o registro de inicialização fica em <b>Sistema</b>, <b>Registros</b>.</p>
 <h2 id="restauração-de-fábrica">Restauração de fábrica</h2>
 <p>Apaga as configurações e mantém o firmware: a senha web e a chave de dois fatores, as redes Wi-Fi e as configurações de rede, o nome do aparelho e o fuso horário, o PIN da tela frontal, a identidade de USB e de tela, a privacidade da saída HDMI, o console serial, e as configurações de atualização e o token do GitHub. O certificado HTTPS, os registros e as duas cópias do sistema ficam.</p>
-<ul><li><b>Pela web</b>: System, <b>Factory reset</b> (restauração de fábrica).</li><li><b>Pelo botão</b>: segure o botão de reset por 10 segundos. A tela frontal faz a contagem regressiva; soltar antes do fim cancela.</li></ul>
+<ul><li><b>Pela web</b>: <b>Sistema</b>, <b>Restaurar padrão</b>.</li><li><b>Pelo botão</b>: segure o botão de reset por 10 segundos. A tela frontal faz a contagem regressiva; soltar antes do fim cancela.</li></ul>
 <p>Depois do reinício, a web pede uma senha nova, com um código mostrado na tela frontal. Sem cabo de rede, configure o Wi-Fi de novo na tela frontal (ou use <b>Pelo celular</b>).</p>
 <h2 id="de-volta-ao-firmware-do-fabricante">De volta ao firmware do fabricante</h2>
-<p>O Rackside OS nunca toca no bootloader nem no modo de recuperação U-Boot do fabricante, então dá sempre para gravar o firmware oficial de volta: <a href="https://docs.gl-inet.com/kvm/en/faq/how_to_unbrick_kvm_via_u-boot/" rel="noopener">How to unbrick KVM via U-Boot</a> (documentação da GL.iNet).</p>
+<p>O Rackside OS nunca muda o U-Boot do fabricante nem o modo de recuperação dele (só as imagens que o U-Boot mostra enquanto você segura o reset, que vêm da partição <code>boot</code> do próprio sistema), então dá sempre para gravar o firmware oficial de volta: <a href="https://docs.gl-inet.com/kvm/en/faq/how_to_unbrick_kvm_via_u-boot/" rel="noopener">How to unbrick KVM via U-Boot</a> (documentação da GL.iNet).</p>
 <h2 id="um-aparelho-que-não-liga-de-jeito-nenhum">Um aparelho que não liga de jeito nenhum</h2>
 <p>O mesmo modo de recuperação aceita o arquivo de instalação do Rackside OS: siga a <a href="/pt/docs/install.html">Instalação</a>. Ele reescreve o sistema e mantém as suas configurações do Rackside OS e as duas cópias na partição de dados; a versão instalada passa a ser a que inicia.</p>
 <nav class="pager" aria-label="Guias"><a href="/pt/docs/troubleshooting.html"><span class="lbl">‹ Antes</span>Algo deu errado</a><a class="nx" href="/pt/docs/privacy.html"><span class="lbl">Próximo ›</span>Privacidade e segurança</a></nav>
-<p class="edit"><a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/docs/user/pt/recovery.md" rel="noopener">Melhore esta página no GitHub</a> · <a href="/pt/docs/recovery.md">Esta página em Markdown</a></p>
+<p class="edit"><a href="/pt/docs/recovery.md">Esta página em Markdown</a></p>
 </article>
 </main>
 
