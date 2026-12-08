@@ -392,6 +392,7 @@ def page(lang, guide, guides, groups, ver):
 <footer class="foot">
 <div class="wrap">
 <span class="name">{e(N)}</span>
+<a href="{l["base"]}">{e(t['nav_docs'])}</a>
 <a href="{REPO}">{e(t['f_source'])}</a>
 <a href="{REPO}/releases">{e(t['f_releases'])}</a>
 <a href="{REPO}/blob/main/LICENSE.md">{e(t['f_license'])}</a>
