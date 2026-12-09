@@ -126,20 +126,20 @@
 </div>
 </section>
 
-<section id="install" class="wrap install">
+<section id="install" class="band">
+<div class="wrap install">
 <div class="copy">
 <span class="lbl">Install</span><h2>Install in about five minutes</h2><p class="p">You need the device on GL.iNet’s firmware, online, and a computer on the same network. One command installs it over SSH. It writes the system and the boot partition only: U-Boot and its recovery mode stay as they are.</p>
 <div class="btns"><a class="btn pri" href="docs/install.html">Full guide</a><a class="btn sec" href="/install.sh">Read the installer</a></div>
 <p class="back">Changed your mind? GL.iNet’s own recovery mode and firmware file put the original back.</p>
 </div>
 <ol class="steps"><li><span class="num" aria-hidden="true">1</span><div><p>Find the device’s address on its front screen.</p></div></li><li><span class="num" aria-hidden="true">2</span><div><p>On a computer on the same network, run this, with that address. The password is the one of GL.iNet’s web page:</p><pre class="cmd"><code>ssh -t root@&lt;address&gt; &#x27;curl -fsSLo /tmp/install.sh https://rackside-kvm.github.io/install.sh &amp;&amp; sh /tmp/install.sh&#x27;</code></pre></div></li><li><span class="num" aria-hidden="true">3</span><div><p>The installer checks the signature of the newest release and asks you to type yes.</p></div></li><li><span class="num" aria-hidden="true">4</span><div><p>It installs and restarts into Rackside OS, then shows a code to create your password.</p><div class="plate small"><div class="ear" aria-hidden="true"><span class="screw"></span><span class="screw"></span></div><div class="glass"><img class="shot" src="assets/screens/setupcode-en.png" width="456" height="180" alt="Setup code 481 902, to type on the web page and create the admin password." loading="lazy"></div><div class="ear" aria-hidden="true"><span class="screw"></span><span class="screw"></span></div></div></div></li></ol>
+</div>
 </section>
 
-<section id="faq" class="band">
-<div class="wrap section">
+<section id="faq" class="wrap section">
 <div class="head"><span class="lbl">Questions</span><h2>Before you install</h2></div>
 <div class="grid two"><div class="card"><h3>Can I go back to the original firmware?</h3><p>Yes. Rackside OS never changes U-Boot or its recovery mode, so GL.iNet’s firmware installs back through GL.iNet’s own recovery page.</p></div><div class="card"><h3>Does it need the internet?</h3><p>No. It works on your local network. With internet it goes online for the time, the update check (you can turn it off) and the STUN server PiKVM uses for video.</p></div><div class="card"><h3>Will my settings carry over?</h3><p>No. Rackside OS starts fresh, like after a factory reset: you set the password and network again.</p></div><div class="card"><h3>Is it free?</h3><p>Free to use. The source is open to read and build under the PolyForm Shield licence, which only forbids selling it or making a competing product from it.</p></div></div>
-</div>
 </section>
 </main>
 

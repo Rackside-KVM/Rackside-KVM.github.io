@@ -508,20 +508,20 @@ def page(lang: str) -> str:
 </div>
 </section>
 
-<section id="install" class="wrap install">
+<section id="install" class="band">
+<div class="wrap install">
 <div class="copy">
 <span class="lbl">{e(t['inst_lbl'])}</span><h2>{e(t['inst_h'])}</h2><p class="p">{e(t['inst_p'])}</p>
 <div class="btns"><a class="btn pri" href="{t['guide']}">{e(t['inst_dl'])}</a><a class="btn sec" href="/install.sh">{e(t['inst_guide'])}</a></div>
 <p class="back">{e(t['inst_back'])}</p>
 </div>
 <ol class="steps">{steps}</ol>
+</div>
 </section>
 
-<section id="faq" class="band">
-<div class="wrap section">
+<section id="faq" class="wrap section">
 <div class="head"><span class="lbl">{e(t['faq_lbl'])}</span><h2>{e(t['faq_h'])}</h2></div>
 <div class="grid two">{faq}</div>
-</div>
 </section>
 </main>
 
