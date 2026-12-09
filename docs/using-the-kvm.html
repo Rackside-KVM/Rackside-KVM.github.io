@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Using the KVM · Rackside OS</title>
-<meta name="description" content="Open the KVM page, see the other computer&#x27;s screen, use its keyboard and mouse, paste text, send key combinations and attach a virtual USB drive or CD.">
+<meta name="description" content="Open the KVM page, see the other computer&#x27;s screen and hear its sound, show HDR, use its keyboard and mouse, paste text, send key combinations and attach a virtual USB drive or CD.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#121110">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
@@ -41,16 +41,23 @@
 
 <main id="main">
 <article class="doc">
-<div class="crumb"><a href="/docs/">Docs</a><span aria-hidden="true">›</span><span>Everyday</span><span class="tape">For version 0.11</span></div>
+<div class="crumb"><a href="/docs/">Docs</a><span aria-hidden="true">›</span><span>Everyday</span><span class="tape">For version 0.17</span></div>
 <h1>Using the KVM</h1>
-<details class="jump"><summary>On this page</summary><div class="list"><a href="#connect-it-to-the-computer">Connect it to the computer</a><a href="#open-the-kvm">Open the KVM</a><a href="#keys-your-computer-keeps-for-itself">Keys your computer keeps for itself</a><a href="#virtual-drives">Virtual drives</a><a href="#more">More</a></div></details>
+<details class="jump"><summary>On this page</summary><div class="list"><a href="#connect-it-to-the-computer">Connect it to the computer</a><a href="#open-the-kvm">Open the KVM</a><a href="#sound">Sound</a><a href="#hdr">HDR</a><a href="#keys-your-computer-keeps-for-itself">Keys your computer keeps for itself</a><a href="#virtual-drives">Virtual drives</a><a href="#more">More</a></div></details>
 <h2 id="connect-it-to-the-computer">Connect it to the computer</h2>
 <p>The device needs two cables to the computer you want to control:</p>
 <ul><li><b>HDMI</b>: from the computer&#x27;s video output to the device&#x27;s HDMI input. This is the picture.</li><li><b>USB</b>: from the device&#x27;s USB port to a USB port of the computer. This is the keyboard, the mouse and the virtual drives. Use the cable that came with the device: some cables carry only power.</li></ul>
-<p>A local monitor can stay on the computer: plug it into the device&#x27;s HDMI output and it shows the same picture (<a href="/docs/settings.html">Settings</a> has a privacy option for it).</p>
+<p>A local monitor can stay on the computer: plug it into the device&#x27;s HDMI output and it shows the same picture (<a href="/docs/settings.html">Settings</a> has a privacy option for it). The computer then sees that monitor: its name, its colour profile and, if it shows HDR, HDR (see <a href="#hdr">HDR</a>). A name set on the <b>Identity</b> page takes the place of the monitor&#x27;s.</p>
 <h2 id="open-the-kvm">Open the KVM</h2>
 <p>Sign in on the device&#x27;s page and choose <b>KVM</b>. The other computer&#x27;s screen appears in your browser. Click on it and your keyboard and mouse control that computer.</p>
-<ul><li>The picture goes up to 4K at 30 frames per second.</li><li>The eye on the device&#x27;s front screen counts who is watching.</li><li>If the picture is black, the computer may be asleep: on the front screen, open <b>HDMI input</b> and tap <b>Wake</b>, or press a key in the browser.</li></ul>
+<ul><li>The picture goes up to 4K at 30 frames per second. A still screen uses little of your network, and a moving one as much as it needs, up to the bit rate set in the video settings.</li><li>The eye on the device&#x27;s front screen counts who is watching.</li><li>If the picture is black, the computer may be asleep: on the front screen, open <b>HDMI input</b> and tap <b>Wake</b>, or press a key in the browser.</li></ul>
+<h2 id="sound">Sound</h2>
+<p>The computer&#x27;s sound comes with the picture. In the KVM page, open the stream settings and choose the <b>WebRTC H.264</b> video mode, then turn on <b>Multimedia</b> and raise <b>Audio volume</b>. The computer has to send its sound to the HDMI output: on a Mac, the device shows up as an output in Sound settings.</p>
+<h2 id="hdr">HDR</h2>
+<p>With a monitor that shows HDR on the device&#x27;s HDMI output, the computer can send HDR, and the monitor shows it as usual. The device passes the signal; the computer decides.</p>
+<ol class="steps"><li><span class="num" aria-hidden="true">1</span><div><b>On the computer</b>, turn HDR on for the device&#x27;s screen, which has the monitor&#x27;s name: on a Mac, <b>High Dynamic Range</b> in System Settings, Displays; on Windows, <b>Use HDR</b> in the display settings.</div></li><li><span class="num" aria-hidden="true">2</span><div><b>In the KVM page</b>, open the <b>System</b> menu and turn on <b>HDR input</b>. The device cannot tell when the computer sends HDR, so the page needs to be told. The switch is saved in each browser.</div></li><li><span class="num" aria-hidden="true">3</span><div>A browser that shows HDR on an HDR display (Chrome or Edge) shows the picture in HDR. Any other browser, Safari included, converts it to normal colours right away. <b>Don&#x27;t convert</b> turns that off and shows the picture as it comes, washed out.</div></li></ol>
+<p>Turn <b>HDR input</b> off when the computer stops sending HDR, or the picture looks too dark and strong.</p>
+<ul><li>Turning HDR on or off on the computer makes the picture go away for a second or two. If the KVM page stays without a picture, after a few seconds the device makes the computer send it again, and the computer&#x27;s screen goes dark once for a moment.</li><li>Without a monitor on the HDMI output, or with one that does not show HDR, the computer does not offer HDR for the device.</li><li>The KVM page and the menu are PiKVM&#x27;s, in English.</li></ul>
 <h2 id="keys-your-computer-keeps-for-itself">Keys your computer keeps for itself</h2>
 <p>Some key combinations never reach the other computer, because your own computer catches them first (Ctrl+Alt+Delete on Windows, Command+Tab on a Mac). Use the <b>Shortcuts</b> menu in the KVM&#x27;s top bar to send them.</p>
 <p>To type a long text (a password or a command), use the <b>Text</b> menu: paste it there and the device types it on the other computer, key by key.</p>
@@ -67,7 +74,7 @@
 </main>
 
 <aside class="toc">
-<nav class="toc-list" aria-label="On this page"><span class="lbl">On this page</span><div class="list"><a href="#connect-it-to-the-computer">Connect it to the computer</a><a href="#open-the-kvm">Open the KVM</a><a href="#keys-your-computer-keeps-for-itself">Keys your computer keeps for itself</a><a href="#virtual-drives">Virtual drives</a><a href="#more">More</a></div></nav>
+<nav class="toc-list" aria-label="On this page"><span class="lbl">On this page</span><div class="list"><a href="#connect-it-to-the-computer">Connect it to the computer</a><a href="#open-the-kvm">Open the KVM</a><a href="#sound">Sound</a><a href="#hdr">HDR</a><a href="#keys-your-computer-keeps-for-itself">Keys your computer keeps for itself</a><a href="#virtual-drives">Virtual drives</a><a href="#more">More</a></div></nav>
 <div class="ai"><span class="lbl">For AI assistants</span><a href="/docs/using-the-kvm.md">This page as Markdown</a><a href="/llms.txt">llms.txt (every guide)</a></div>
 </aside>
 </div>

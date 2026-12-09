@@ -15,7 +15,7 @@ User guides for people who use the device. Each one is Markdown at the address b
 
 ## Everyday
 
-- [Using the KVM](https://rackside-kvm.github.io/docs/using-the-kvm.md): Open the KVM page, see the other computer's screen, use its keyboard and mouse, paste text, send key combinations and attach a virtual USB drive or CD.
+- [Using the KVM](https://rackside-kvm.github.io/docs/using-the-kvm.md): Open the KVM page, see the other computer's screen and hear its sound, show HDR, use its keyboard and mouse, paste text, send key combinations and attach a virtual USB drive or CD.
 - [The front screen](https://rackside-kvm.github.io/docs/front-screen.md): What the touch screen on the front of the device shows, its menu, display settings, PIN lock, live preview and Wake.
 - [Settings](https://rackside-kvm.github.io/docs/settings.md): The device's own web pages, Network, Privacy and ports, Identity and System, and what each setting does.
 

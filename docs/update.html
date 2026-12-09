@@ -41,17 +41,18 @@
 
 <main id="main">
 <article class="doc">
-<div class="crumb"><a href="/docs/">Docs</a><span aria-hidden="true">›</span><span>Keep it running</span><span class="tape">For version 0.11</span></div>
+<div class="crumb"><a href="/docs/">Docs</a><span aria-hidden="true">›</span><span>Keep it running</span><span class="tape">For version 0.17</span></div>
 <h1>Updates</h1>
 <details class="jump"><summary>On this page</summary><div class="list"><a href="#from-the-web">From the web</a><a href="#from-the-front-screen">From the front screen</a><a href="#from-a-file">From a file</a><a href="#signed-or-not-signed">Signed or not signed</a><a href="#going-back">Going back</a></div></details>
 <p class="lead">The device keeps two copies of the system, A and B. An update always goes to the copy that is not running. At the next restart the new version starts once as a trial; it stays only when the KVM and the web pages come up and keep running for a minute. If it does not start (or nothing confirms it within 10 minutes), the device goes back to the version before on its own, and tells you so.</p>
+<p>Each version brings its own kernel. When an update changes the kernel, the device restarts once more by itself to put it in place, so the update takes about a minute longer. If the new kernel does not start, the device goes back to the previous one with the previous version.</p>
 <h2 id="from-the-web">From the web</h2>
 <p>Open <b>System</b> in the web interface (the PiKVM index, then System), section <b>Updates</b>.</p>
 <ol class="steps"><li><span class="num" aria-hidden="true">1</span><div><b>Check now</b> asks GitHub for the newest release that has a system image. With <b>Check for updates once a day</b> on, the device does this by itself and the bell in the KVM top bar shows a new version.</div></li><li><span class="num" aria-hidden="true">2</span><div><b>Download and install</b> downloads the image, checks its signature and installs it in the other copy.</div></li><li><span class="num" aria-hidden="true">3</span><div><b>Restart now</b> starts the new version. About a minute without video, keyboard and mouse.</div></li></ol>
 <p>If your device follows releases from a private repository (a private fork, for example), the check needs a GitHub token with read access to its contents: open <b>GitHub token</b> under Updates and save it. It stays on the device, and a factory reset erases it.</p>
 <h2 id="from-the-front-screen">From the front screen</h2>
 <p>On the device&#x27;s screen, open the menu, then <b>Device</b>, then tap the <b>System</b> cell (the version). When a newer version is known, the Device tile and the System cell show it in amber.</p>
-<ul><li><b>Check</b> asks GitHub now (the device also checks once a day).</li><li><b>Install</b> is held for 2 seconds. The device downloads the image, checks its signature, installs it in the other copy and restarts by itself. The KVM keeps working during the download; <b>Cancel</b> stops it.</li><li>An image that is not signed by the project stops before installing and asks for a second hold.</li></ul>
+<ul><li><b>Check</b> asks GitHub now (the device also checks once a day).</li><li><b>Install</b> is held for 2 seconds. The device downloads the image, checks its signature, installs it in the other copy and restarts by itself. The KVM keeps working during the download; holding <b>Cancel</b> for 2 seconds stops it.</li><li>An image that is not signed by the project stops before installing and asks for a second hold.</li></ul>
 <p>A GitHub token, when one is needed, is saved on the web, never typed on the screen.</p>
 <h2 id="from-a-file">From a file</h2>
 <p><b>Install from a file</b> takes a <code>.squashfs</code> system image from your computer. If it is the image of the latest release, it shows as <b>Signed</b>. Any other image shows a warning; tick <b>I trust where this file came from</b> and <b>Install anyway</b> to install it. It still starts as a trial.</p>

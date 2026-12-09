@@ -10,6 +10,10 @@ running. At the next restart the new version starts once as a trial; it stays on
 pages come up and keep running for a minute. If it does not start (or nothing confirms it within 10 minutes), the
 device goes back to the version before on its own, and tells you so.
 
+Each version brings its own kernel. When an update changes the kernel, the device restarts once more by
+itself to put it in place, so the update takes about a minute longer. If the new kernel does not start, the
+device goes back to the previous one with the previous version.
+
 ## From the web
 
 Open **System** in the web interface (the PiKVM index, then System), section **Updates**.
@@ -30,8 +34,8 @@ newer version is known, the Device tile and the System cell show it in amber.
 
 - **Check** asks GitHub now (the device also checks once a day).
 - **Install** is held for 2 seconds. The device downloads the image, checks its signature, installs it
-  in the other copy and restarts by itself. The KVM keeps working during the download; **Cancel** stops
-  it.
+  in the other copy and restarts by itself. The KVM keeps working during the download; holding
+  **Cancel** for 2 seconds stops it.
 - An image that is not signed by the project stops before installing and asks for a second hold.
 
 A GitHub token, when one is needed, is saved on the web, never typed on the screen.

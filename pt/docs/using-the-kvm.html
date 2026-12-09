@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Usando o KVM · Rackside OS</title>
-<meta name="description" content="Abra a página do KVM, veja a tela do outro computador, use o teclado e o mouse dele, cole texto, envie combinações de teclas e conecte um pen drive ou CD virtual.">
+<meta name="description" content="Abra a página do KVM, veja a tela do outro computador e ouça o som dele, mostre HDR, use o teclado e o mouse dele, cole texto, envie combinações de teclas e conecte um pen drive ou CD virtual.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#121110">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
@@ -41,16 +41,23 @@
 
 <main id="main">
 <article class="doc">
-<div class="crumb"><a href="/pt/docs/">Guia</a><span aria-hidden="true">›</span><span>No dia a dia</span><span class="tape">Para a versão 0.11</span></div>
+<div class="crumb"><a href="/pt/docs/">Guia</a><span aria-hidden="true">›</span><span>No dia a dia</span><span class="tape">Para a versão 0.17</span></div>
 <h1>Usando o KVM</h1>
-<details class="jump"><summary>Nesta página</summary><div class="list"><a href="#ligue-no-computador">Ligue no computador</a><a href="#abra-o-kvm">Abra o KVM</a><a href="#teclas-que-o-seu-computador-guarda-para-si">Teclas que o seu computador guarda para si</a><a href="#drives-virtuais">Drives virtuais</a><a href="#mais">Mais</a></div></details>
+<details class="jump"><summary>Nesta página</summary><div class="list"><a href="#ligue-no-computador">Ligue no computador</a><a href="#abra-o-kvm">Abra o KVM</a><a href="#som">Som</a><a href="#hdr">HDR</a><a href="#teclas-que-o-seu-computador-guarda-para-si">Teclas que o seu computador guarda para si</a><a href="#drives-virtuais">Drives virtuais</a><a href="#mais">Mais</a></div></details>
 <h2 id="ligue-no-computador">Ligue no computador</h2>
 <p>O aparelho precisa de dois cabos ligados ao computador que você quer controlar:</p>
 <ul><li><b>HDMI</b>: da saída de vídeo do computador para a entrada HDMI do aparelho. É a imagem.</li><li><b>USB</b>: da porta USB do aparelho para uma porta USB do computador. É o teclado, o mouse e os drives virtuais. Use o cabo que veio com o aparelho: alguns cabos levam só energia.</li></ul>
-<p>Um monitor local pode continuar no computador: ligue-o na saída HDMI do aparelho e ele mostra a mesma imagem (em <a href="/pt/docs/settings.html">Configurações</a> há uma opção de privacidade para isso).</p>
+<p>Um monitor local pode continuar no computador: ligue-o na saída HDMI do aparelho e ele mostra a mesma imagem (em <a href="/pt/docs/settings.html">Configurações</a> há uma opção de privacidade para isso). O computador então vê esse monitor: o nome, o perfil de cor e, se ele mostra HDR, o HDR (veja <a href="#hdr">HDR</a>). Um nome definido na página <b>Identidade</b> toma o lugar do nome do monitor.</p>
 <h2 id="abra-o-kvm">Abra o KVM</h2>
 <p>Entre na página do aparelho e escolha <b>KVM</b>. A tela do outro computador aparece no seu navegador. Clique nela e o seu teclado e mouse passam a controlar aquele computador.</p>
-<ul><li>A imagem chega a 4K, a 30 quadros por segundo.</li><li>O olho na tela frontal do aparelho conta quem está assistindo.</li><li>Se a imagem estiver preta, o computador pode estar dormindo: na tela frontal, abra <b>Entrada HDMI</b> e toque em <b>Acordar</b>, ou aperte uma tecla no navegador.</li></ul>
+<ul><li>A imagem chega a 4K, a 30 quadros por segundo. Uma tela parada usa pouco da sua rede, e uma em movimento usa o que precisar, até a taxa definida nas configurações de vídeo.</li><li>O olho na tela frontal do aparelho conta quem está assistindo.</li><li>Se a imagem estiver preta, o computador pode estar dormindo: na tela frontal, abra <b>Entrada HDMI</b> e toque em <b>Acordar</b>, ou aperte uma tecla no navegador.</li></ul>
+<h2 id="som">Som</h2>
+<p>O som do computador vem junto com a imagem. Na página do KVM, abra as configurações de vídeo e escolha o modo <b>WebRTC H.264</b>, depois ligue <b>Multimedia</b> e aumente <b>Audio volume</b>. O computador precisa mandar o som para a saída HDMI: num Mac, o aparelho aparece como saída nos ajustes de Som.</p>
+<h2 id="hdr">HDR</h2>
+<p>Com um monitor que mostra HDR na saída HDMI do aparelho, o computador pode mandar HDR, e o monitor mostra como sempre. O aparelho passa o sinal; quem decide é o computador.</p>
+<ol class="steps"><li><span class="num" aria-hidden="true">1</span><div><b>No computador</b>, ligue o HDR na tela do aparelho, que tem o nome do monitor: no Mac, <b>Alto Alcance Dinâmico</b> em Ajustes do Sistema, Telas; no Windows, <b>Usar HDR</b> nas configurações de vídeo.</div></li><li><span class="num" aria-hidden="true">2</span><div><b>Na página do KVM</b>, abra o menu <b>System</b> e ligue <b>HDR input</b>. O aparelho não consegue saber quando o computador manda HDR, então a página precisa ser avisada. A chave fica salva em cada navegador.</div></li><li><span class="num" aria-hidden="true">3</span><div>Um navegador que mostra HDR numa tela HDR (Chrome ou Edge) mostra a imagem em HDR. Qualquer outro, inclusive o Safari, converte para cores normais na hora. <b>Don&#x27;t convert</b> desliga isso e mostra a imagem como chega, desbotada.</div></li></ol>
+<p>Desligue <b>HDR input</b> quando o computador parar de mandar HDR, senão a imagem fica escura e forte demais.</p>
+<ul><li>Ligar ou desligar o HDR no computador faz a imagem sumir por um ou dois segundos. Se a página do KVM ficar sem imagem, depois de alguns segundos o aparelho faz o computador mandar de novo, e a tela do computador apaga uma vez por um instante.</li><li>Sem monitor na saída HDMI, ou com um que não mostra HDR, o computador não oferece HDR para o aparelho.</li><li>A página do KVM e o menu são do PiKVM, em inglês.</li></ul>
 <h2 id="teclas-que-o-seu-computador-guarda-para-si">Teclas que o seu computador guarda para si</h2>
 <p>Algumas combinações de teclas nunca chegam ao outro computador, porque o seu próprio computador as captura antes (Ctrl+Alt+Delete no Windows, Command+Tab no Mac). Use o menu <b>Shortcuts</b> (atalhos) na barra de cima do KVM para enviá-las.</p>
 <p>Para digitar um texto longo (uma senha ou um comando), use o menu <b>Text</b> (texto): cole o texto lá e o aparelho digita no outro computador, tecla por tecla.</p>
@@ -67,7 +74,7 @@
 </main>
 
 <aside class="toc">
-<nav class="toc-list" aria-label="Nesta página"><span class="lbl">Nesta página</span><div class="list"><a href="#ligue-no-computador">Ligue no computador</a><a href="#abra-o-kvm">Abra o KVM</a><a href="#teclas-que-o-seu-computador-guarda-para-si">Teclas que o seu computador guarda para si</a><a href="#drives-virtuais">Drives virtuais</a><a href="#mais">Mais</a></div></nav>
+<nav class="toc-list" aria-label="Nesta página"><span class="lbl">Nesta página</span><div class="list"><a href="#ligue-no-computador">Ligue no computador</a><a href="#abra-o-kvm">Abra o KVM</a><a href="#som">Som</a><a href="#hdr">HDR</a><a href="#teclas-que-o-seu-computador-guarda-para-si">Teclas que o seu computador guarda para si</a><a href="#drives-virtuais">Drives virtuais</a><a href="#mais">Mais</a></div></nav>
 <div class="ai"><span class="lbl">Para assistentes de IA</span><a href="/pt/docs/using-the-kvm.md">Esta página em Markdown</a><a href="/llms.txt">llms.txt (todos os guias)</a></div>
 </aside>
 </div>

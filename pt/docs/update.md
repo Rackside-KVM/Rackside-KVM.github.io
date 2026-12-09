@@ -10,6 +10,10 @@ rodando. No próximo reinício, a versão nova inicia uma vez como teste; ela s�
 subirem e continuarem funcionando por um minuto. Se ela não iniciar (ou se nada confirmar em 10 minutos), o aparelho volta
 sozinho para a versão de antes e avisa você.
 
+Cada versão traz o próprio kernel. Quando uma atualização muda o kernel, o aparelho reinicia mais uma vez
+sozinho para colocá-lo no lugar, então a atualização leva cerca de um minuto a mais. Se o kernel novo não
+iniciar, o aparelho volta para o anterior, com a versão anterior.
+
 ## Pela web
 
 Abra **Sistema** na interface web (o índice do PiKVM, depois Sistema), na seção **Atualizações**.
@@ -33,7 +37,8 @@ há uma versão mais nova conhecida, o bloco Aparelho e a célula Sistema aparec
 
 - **Verificar** pergunta ao GitHub agora (o aparelho também verifica uma vez por dia).
 - **Instalar** é segurado por 2 segundos. O aparelho baixa a imagem, confere a assinatura, instala na
-  outra cópia e reinicia sozinho. O KVM continua funcionando durante o download; **Cancelar** interrompe.
+  outra cópia e reinicia sozinho. O KVM continua funcionando durante o download; segurar
+  **Cancelar** por 2 segundos interrompe.
 - Uma imagem que não é assinada pelo projeto para antes de instalar e pede que você segure de novo.
 
 Um token do GitHub, quando é preciso, é salvo na web, nunca digitado na tela.
