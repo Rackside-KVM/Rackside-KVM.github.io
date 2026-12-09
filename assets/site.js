@@ -12,7 +12,7 @@
 		}, { threshold: 0.25 }).observe(el);
 	}
 	// "inview" while on screen (the lines flow only then), "seen" from the first time on (strike-throughs).
-	document.querySelectorAll(".kvm, .talk, .open").forEach(function (el) {
+	document.querySelectorAll(".kvm, .talk, .open, .bento").forEach(function (el) {
 		if (reduce) el.classList.add("seen");
 		watch(el, function (on) {
 			el.classList.toggle("inview", on);

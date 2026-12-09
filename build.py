@@ -18,6 +18,8 @@ BRAND = {
     "repo_public": True,
 }
 REPO = BRAND["repo"]
+# The version the newest features came in, on their tiles ("NEW IN 0.17").
+NEW = "0.17"
 N = BRAND["name"]
 
 T = {
@@ -59,17 +61,27 @@ T = {
             ("Use the computer", "See its screen and type and click as if you were there, from power-on to desktop."),
         ],
         "feat_lbl": "Features", "feat_h": "What changes when you switch",
-        "feats": [
-            ("PRIVACY", "No cloud, no phone-home", "No vendor account, remote tunnel or remote terminal. SSH stays off until you add your key and turn it on. Outside your network, only the time, the update check and the STUN server PiKVM uses for video."),
-            ("REMOTE CONTROL", "The full PiKVM in your browser", "Video up to 4K at 30 frames per second, keyboard, mouse and virtual USB drives, from the open-source PiKVM project."),
-            ("FRONT SCREEN", "A front screen that helps", "Clock, network status, Wi-Fi setup on the screen or from your phone, and the HDMI input with a live preview. In English and Portuguese."),
-            ("UPDATES", "Updates that cannot strand you", "The device keeps two copies of the system. A new version starts once as a trial and stays only if it works; if not, the device goes back by itself."),
-            ("TRUST", "Signed, never locked", "Every release is signed. The device tells you whether a file is signed by the project, and still lets you install your own after a warning."),
-            ("YOUR DEVICE", "Always reversible", "U-Boot and its factory recovery mode never change, so GL.iNet’s own recovery always puts the original firmware back."),
-            ("HDR", "HDR from the computer", "With an HDR monitor on the device’s HDMI output, the computer can send HDR. The KVM page shows it in HDR in browsers that can, and converts it to normal colours in the rest."),
-            ("YOUR MONITOR", "Your monitor, by name", "The computer sees the monitor on the device’s HDMI output with its own name and colour profile, so the colours on your desk stay right."),
-            ("VIDEO", "Lighter video, with sound", "A still screen takes about a third of the network it used to, and the picture reacts faster. The computer’s sound plays in the browser."),
-        ],
+        # The features bento (board "Website: features section, two directions", A). NEW is the version the
+        # new tiles came in: change it, and which tiles are new, when the next big feature arrives.
+        "bento": {
+            "new": "NEW IN {v}",
+            "hdr": ("HDR", "HDR from the computer", "With an HDR monitor on the device’s HDMI output, the computer can send HDR. The KVM page shows it in HDR in browsers that can, and converts it to normal colours in the rest.",
+                    ("Chrome, Edge", "Safari, others"), ("0", "100 nits", "203 · white", "1000 nits")),
+            "monitor": ("YOUR MONITOR", "Your monitor, by name", "The computer sees the monitor on the device’s HDMI output with its own name and colour profile.",
+                        (("name", "STUDIO 27 HDR"), ("colours", "BT.2020 · sRGB · gamma 2.2"), ("HDR", "HDR10 · 10-bit"), ("through", N))),
+            "video": ("VIDEO", "Lighter video, with sound", ("Before", "5.9 Mbit/s"), ("Now, still screen", "about 2 Mbit/s"),
+                      "The computer’s sound plays in the browser."),
+            "remote": ("REMOTE CONTROL", "30 fps", "The full PiKVM in your browser", "Keyboard, mouse and virtual USB drives, from the open-source PiKVM project."),
+            "screen": ("FRONT SCREEN", "A front screen that helps", "Clock, network, Wi-Fi from the screen or your phone, and a live preview of the HDMI input.",
+                       "The front screen: clock, date, Wi-Fi, temperature, time running, address, HDMI input and viewers"),
+            "privacy": ("PRIVACY", "No cloud, no phone-home",
+                        (("Vendor account, remote tunnel, remote terminal", "NONE", ""), ("SSH, until you add your key", "OFF", ""),
+                         ("Time, update check, PiKVM’s STUN server", "ONLY THESE", "g"))),
+            "updates": ("UPDATES", "Updates that cannot strand you", ("0.2.0 · kept", "0.3.0 · trial"),
+                        "A new version starts once as a trial and stays only if it works."),
+            "trust": ("TRUST", "Signed, never locked", "ML-DSA-65 · SIGNED", "Your own build still installs, after a warning."),
+            "device": ("YOUR DEVICE", "Always reversible", "U-Boot and its factory recovery mode never change, so GL.iNet’s own recovery always puts the original firmware back."),
+        },
         "upd_lbl": "Updates", "upd_h": "Watch an update go wrong, safely",
         "upd_p": "The device has two places for the system, A and B. A new version goes into the one not in use and starts once as a trial. Pick how the trial ends.",
         "upd_out_label": "How the trial ends", "upd_ok": "It starts", "upd_fail": "It does not start", "upd_replay": "Replay",
@@ -198,17 +210,25 @@ T = {
             ("Use o computador", "Veja a tela dele, digite e clique como se estivesse lá, do liga ao desktop."),
         ],
         "feat_lbl": "Recursos", "feat_h": "O que muda quando você troca",
-        "feats": [
-            ("PRIVACIDADE", "Sem nuvem, sem telefonar para casa", "Sem conta no fabricante, túnel remoto ou terminal remoto. O SSH fica desligado até você adicionar a sua chave e ligar. Fora da sua rede, só a hora, a procura de atualizações e o servidor STUN que o PiKVM usa para o vídeo."),
-            ("CONTROLE REMOTO", "O PiKVM completo no navegador", "Vídeo até 4K a 30 quadros por segundo, teclado, mouse e pendrives virtuais, do projeto aberto PiKVM."),
-            ("TELA FRONTAL", "Uma tela frontal que ajuda", "Relógio, estado da rede, Wi-Fi configurado na tela ou pelo celular, e a entrada HDMI com prévia ao vivo. Em português e inglês."),
-            ("ATUALIZAÇÕES", "Atualizações que não te deixam na mão", "O aparelho guarda duas cópias do sistema. Uma versão nova sobe uma vez como teste e só fica se funcionar; se não, o aparelho volta sozinho."),
-            ("CONFIANÇA", "Assinado, nunca travado", "Toda versão é assinada. O aparelho diz se um arquivo é assinado pelo projeto e ainda deixa você instalar o seu, depois de um aviso."),
-            ("SEU APARELHO", "Sempre dá para voltar", "O U-Boot e o modo de recuperação de fábrica nunca mudam, então a recuperação da própria GL.iNet sempre traz o firmware original de volta."),
-            ("HDR", "HDR do computador", "Com um monitor HDR na saída HDMI do aparelho, o computador pode mandar HDR. A página do KVM mostra em HDR nos navegadores que conseguem e converte para cores normais nos outros."),
-            ("SEU MONITOR", "Seu monitor, pelo nome", "O computador vê o monitor na saída HDMI do aparelho com o nome e o perfil de cor dele, então as cores na sua mesa continuam certas."),
-            ("VÍDEO", "Vídeo mais leve, com som", "Uma tela parada usa cerca de um terço da rede que usava, e a imagem responde mais rápido. O som do computador toca no navegador."),
-        ],
+        "bento": {
+            "new": "NOVO NA {v}",
+            "hdr": ("HDR", "HDR do computador", "Com um monitor HDR na saída HDMI do aparelho, o computador pode mandar HDR. A página do KVM mostra em HDR nos navegadores que conseguem e converte para cores normais nos outros.",
+                    ("Chrome, Edge", "Safari, outros"), ("0", "100 nits", "203 · branco", "1000 nits")),
+            "monitor": ("SEU MONITOR", "Seu monitor, pelo nome", "O computador vê o monitor na saída HDMI do aparelho com o nome e o perfil de cor dele.",
+                        (("nome", "STUDIO 27 HDR"), ("cores", "BT.2020 · sRGB · gama 2.2"), ("HDR", "HDR10 · 10 bits"), ("passa por", N))),
+            "video": ("VÍDEO", "Vídeo mais leve, com som", ("Antes", "5,9 Mbit/s"), ("Agora, tela parada", "cerca de 2 Mbit/s"),
+                      "O som do computador toca no navegador."),
+            "remote": ("CONTROLE REMOTO", "30 qps", "O PiKVM completo no navegador", "Teclado, mouse e pendrives virtuais, do projeto aberto PiKVM."),
+            "screen": ("TELA FRONTAL", "Uma tela frontal que ajuda", "Relógio, rede, Wi-Fi pela tela ou pelo celular, e uma prévia ao vivo da entrada HDMI.",
+                       "A tela frontal: relógio, data, Wi-Fi, temperatura, tempo ligado, endereço, entrada HDMI e quem assiste"),
+            "privacy": ("PRIVACIDADE", "Sem nuvem, sem telefonar para casa",
+                        (("Conta no fabricante, túnel remoto, terminal remoto", "NENHUM", ""), ("SSH, até você adicionar a sua chave", "DESLIGADO", ""),
+                         ("Hora, procura de atualizações, servidor STUN do PiKVM", "SÓ ESTES", "g"))),
+            "updates": ("ATUALIZAÇÕES", "Atualizações que não te deixam na mão", ("0.2.0 · guardada", "0.3.0 · teste"),
+                        "Uma versão nova sobe uma vez como teste e só fica se funcionar."),
+            "trust": ("CONFIANÇA", "Assinado, nunca travado", "ML-DSA-65 · ASSINADO", "Uma imagem sua ainda instala, depois de um aviso."),
+            "device": ("SEU APARELHO", "Sempre dá para voltar", "O U-Boot e o modo de recuperação de fábrica nunca mudam, então a recuperação da própria GL.iNet sempre traz o firmware original de volta."),
+        },
         "upd_lbl": "Atualizações", "upd_h": "Veja uma atualização dar errado, sem perigo",
         "upd_p": "O aparelho tem dois lugares para o sistema, A e B. A versão nova vai para o que não está em uso e sobe uma vez como teste. Escolha como o teste termina.",
         "upd_out_label": "Como o teste termina", "upd_ok": "Ela sobe", "upd_fail": "Ela não sobe", "upd_replay": "Repetir",
@@ -370,9 +390,35 @@ def page(lang: str) -> str:
     how = "".join(
         f'<li class="card step"><span class="num" aria-hidden="true">{k}</span><div><h3>{e(h)}</h3><p>{e(p)}</p></div></li>'
         for k, (h, p) in enumerate(t["how"], 1))
-    feats = "".join(
-        f'<div class="card"><div class="tag"><span class="led g" aria-hidden="true"></span><span class="lbl">{e(tag)}</span></div><h3>{e(h)}</h3><p>{e(p)}</p></div>'
-        for tag, h, p in t["feats"])
+    # Features: the bento, each tile with a small instrument; the new ones first and bigger.
+    b = t["bento"]
+    tag = lambda label, led="g", extra="": (f'<div class="tag"><span class="led {led}" aria-hidden="true"></span>'
+                                            f'<span class="lbl">{e(label)}</span>{extra}</div>')
+    h_, m_, v_, r_, s_, p_, u_, tr_, d_ = (b[k] for k in ("hdr", "monitor", "video", "remote", "screen", "privacy", "updates", "trust", "device"))
+    vu = '<div class="vu" aria-hidden="true">' + "".join(f'<i style="--d:{d}s"></i>' for d in (0, .2, .5, .1, .35, .6, .25)) + '</div>'
+    feats = (
+        f'<div class="card t7 new">{tag(h_[0], "a", f'<span class="tape">{e(b["new"].format(v=NEW))}</span>')}'
+        f'<h3 class="big">{e(h_[1])}</h3><p>{e(h_[2])}</p>'
+        f'<div class="well nits-box" aria-hidden="true"><div class="nrow"><span class="lbl">{e(h_[3][0])}</span><div class="nits"></div></div>'
+        f'<div class="nrow"><span class="lbl">{e(h_[3][1])}</span><div><div class="nits sdr"></div><div class="ticks">'
+        + "".join(f"<span>{e(x)}</span>" for x in h_[4]) + '</div></div></div></div></div>'
+        f'<div class="card t5 new">{tag(m_[0], "a")}<h3 class="big">{e(m_[1])}</h3><p>{e(m_[2])}</p>'
+        '<dl class="well edid">' + "".join(f'<dt>{e(k)}</dt><dd{" class=on" if i == 3 else ""}>{e(v)}</dd>' for i, (k, v) in enumerate(m_[3])) + '</dl></div>'
+        f'<div class="card t4 new">{tag(v_[0], "a")}<h3>{e(v_[1])}</h3><div class="rate">'
+        f'<div><div class="ticks"><span>{e(v_[2][0])}</span><span>{e(v_[2][1])}</span></div><div class="bar old"></div></div>'
+        f'<div><div class="ticks"><span>{e(v_[3][0])}</span><span>{e(v_[3][1])}</span></div><div class="bar now"></div></div></div>'
+        f'<div class="sound">{vu}<p>{e(v_[4])}</p></div></div>'
+        f'<div class="card t4">{tag(r_[0])}<div class="big4k">4K<small>{e(r_[1])}</small></div><h3>{e(r_[2])}</h3><p>{e(r_[3])}</p></div>'
+        f'<div class="card t4">{tag(s_[0])}<img class="fscreen" src="{shot("main")}" width="456" height="180" alt="{e(s_[3])}" loading="lazy" decoding="async">'
+        f'<h3>{e(s_[1])}</h3><p>{e(s_[2])}</p></div>'
+        f'<div class="card t5">{tag(p_[0])}<h3>{e(p_[1])}</h3><ul class="check">'
+        + "".join(f'<li><span class="led {g}" aria-hidden="true"></span><span>{e(x)}</span><b>{e(st)}</b></li>' for x, st, g in p_[2]) + '</ul></div>'
+        f'<div class="card t4">{tag(u_[0])}<h3>{e(u_[1])}</h3><div class="mslots">'
+        f'<div class="mslot"><span class="lbl">{e(t["slot"])} A</span><b>{e(u_[2][0])}</b></div>'
+        f'<div class="mslot on"><span class="lbl">{e(t["slot"])} B</span><b>{e(u_[2][1])}</b></div></div><p>{e(u_[3])}</p></div>'
+        f'<div class="card t3">{tag(tr_[0])}<h3>{e(tr_[1])}</h3><span class="tape">{e(tr_[2])}</span><p>{e(tr_[3])}</p></div>'
+        f'<div class="card t12 strip">{tag(d_[0])}<h3>{e(d_[1])}</h3><p>{e(d_[2])}</p></div>'
+    )
 
     # Update demo. The markup is the end state of "it starts", so it reads right without script.
     (s1h, s1p), (s2h, s2p) = t["upd_steps"]
@@ -491,7 +537,7 @@ def page(lang: str) -> str:
 
 <section id="features" class="wrap section">
 <div class="head"><span class="lbl">{e(t['feat_lbl'])}</span><h2>{e(t['feat_h'])}</h2></div>
-<div class="grid">{feats}</div>
+<div class="bento">{feats}</div>
 </section>
 
 <section id="updates" class="band">
