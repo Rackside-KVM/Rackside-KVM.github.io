@@ -25,7 +25,7 @@ import sys
 from html import escape
 from pathlib import Path
 
-from build import BRAND, T as SITE
+from build import BRAND, T as SITE, ver as asset_ver
 
 N = BRAND["name"]
 SITE_URL = BRAND["site"].rstrip("/")
@@ -345,7 +345,7 @@ def page(lang, guide, guides, groups, ver):
 <link rel="alternate" hreflang="en" href="{SITE_URL}{en_url}">
 <link rel="alternate" hreflang="pt-BR" href="{SITE_URL}{pt_url}">
 <link rel="alternate" type="text/markdown" href="{md_url}">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={asset_ver('site.css')}">
 <script src="/assets/docs.js" defer></script>
 </head>
 <body class="docs" data-lang="{lang}" data-results="{e(l["results"])}" data-none="{e(l["no_results"])}">

@@ -4,6 +4,7 @@
 The pages are plain files that GitHub Pages serves as they are; run this after changing the text and
 commit what it writes. The design is the "Website: landing page" board of the Rackside OS canvas.
 """
+import hashlib
 from html import escape
 from pathlib import Path
 
@@ -305,6 +306,11 @@ def plate(inner: str, cls: str = "") -> str:
     return f'<div class="plate {cls}">{ear}<div class="glass">{inner}</div>{ear}</div>'
 
 
+def ver(name: str) -> str:
+    """A short hash of an asset, added to its link so a browser fetches it again whenever it changes."""
+    return hashlib.sha256((Path(__file__).resolve().parent / "assets" / name).read_bytes()).hexdigest()[:10]
+
+
 def page(lang: str) -> str:
     t = T[lang]
     e = escape
@@ -420,9 +426,9 @@ def page(lang: str) -> str:
 <link rel="icon" href="{a}icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{a}icon.png">
 <link rel="preload" href="{a}fonts/SpaceGrotesk-Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="{a}site.css">
+<link rel="stylesheet" href="{a}site.css?v={ver('site.css')}">
 <script>document.documentElement.className = "js";</script>
-<script src="{a}site.js" defer></script>
+<script src="{a}site.js?v={ver('site.js')}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">{e(t['skip'])}</a>
