@@ -387,3 +387,7 @@ button.btn{background:transparent;color:var(--ink)}
   .pager a.nx{grid-column:auto}
   .crumb{flex-wrap:wrap}
 }
+.thanks{flex-direction:row;flex-wrap:wrap;align-items:center;gap:28px 40px;padding:32px}
+.thx-logo{flex:0 0 auto;display:flex;padding:18px 22px;border-radius:10px;background:var(--well);border:1px solid var(--edge)}
+.thx-logo img{display:block;height:48px;width:auto;filter:invert(.7)}
+.thx-copy{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px}

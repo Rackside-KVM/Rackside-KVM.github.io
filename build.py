@@ -140,6 +140,10 @@ T = {
             ("Will my settings carry over?", f"No. {N} starts fresh, like after a factory reset: you set the password and network again."),
             ("Is it free?", "Free to use. The source is open to read and build under the PolyForm Shield licence, which only forbids selling it or making a competing product from it."),
         ],
+        "thx_lbl": "Thanks", "thx_h": "Built on PiKVM",
+        "thx_p": f"{N} exists because of PiKVM, the open-source KVM over IP by Maxim Devaev and its community. The web interface, the video and the remote control you use every day are their work, built over years and shared with everyone. Thank you for an amazing project. If {N} is useful to you, PiKVM deserves your support too.",
+        "thx_links": [("pikvm.org", "https://pikvm.org"), ("Documentation", "https://docs.pikvm.org"), ("GitHub", "https://github.com/pikvm/pikvm"), ("Support PiKVM", "https://pikvm.org/support")],
+        "f_pikvm": "Built on PiKVM",
         "f_source": "Source", "f_releases": "Releases", "f_license": "Licence",
         "f_note": "An independent project, not affiliated with GL.iNet or PiKVM. Product names are trademarks of their owners.",
         "guide": "docs/install.html",
@@ -265,6 +269,10 @@ T = {
             ("Minhas configurações vêm junto?", f"Não. O {N} começa do zero, como depois de um reset de fábrica: você cria a senha e configura a rede de novo."),
             ("É grátis?", "De graça para usar. O código é aberto para ler e compilar sob a licença PolyForm Shield, que só proíbe vender ou fazer um produto concorrente com ele."),
         ],
+        "thx_lbl": "Agradecimento", "thx_h": "Feito sobre o PiKVM",
+        "thx_p": f"O {N} existe por causa do PiKVM, o KVM over IP de código aberto de Maxim Devaev e da comunidade dele. A interface web, o vídeo e o controle remoto que você usa todo dia são trabalho deles, construído ao longo de anos e compartilhado com todo mundo. Obrigado pelo projeto incrível. Se o {N} te ajuda, o PiKVM merece o seu apoio também.",
+        "thx_links": [("pikvm.org", "https://pikvm.org"), ("Documentação", "https://docs.pikvm.org"), ("GitHub", "https://github.com/pikvm/pikvm"), ("Apoiar o PiKVM", "https://pikvm.org/support")],
+        "f_pikvm": "Feito sobre o PiKVM",
         "f_source": "Código", "f_releases": "Versões", "f_license": "Licença",
         "f_note": "Projeto independente, sem vínculo com a GL.iNet ou o PiKVM. Nomes de produtos são marcas dos seus donos.",
         "guide": "docs/install.html",
@@ -303,6 +311,7 @@ def page(lang: str) -> str:
     up = "" if lang == "en" else "../"
     a = f"{up}assets/"
     shot = lambda name: f"{a}screens/{name}-{lang}.png"
+    thx = "".join(f'<a class="btn {"pri" if k == 0 else "sec"} small" href="{u}">{e(n)}</a>' for k, (n, u) in enumerate(t["thx_links"]))
     nav = "".join(f'<a href="#{i}">{e(n)}</a>' for i, n in t["nav"])
     nav += f'<a href="docs/">{e(t["nav_docs"])}</a>'
 
@@ -483,6 +492,16 @@ def page(lang: str) -> str:
 </div>
 </section>
 
+<section id="thanks" class="wrap section">
+<div class="card thanks">
+<a class="thx-logo" href="https://pikvm.org"><img src="{a}pikvm-logo.svg" width="164" height="48" alt="PiKVM"></a>
+<div class="thx-copy">
+<span class="lbl">{e(t['thx_lbl'])}</span><h2>{e(t['thx_h'])}</h2><p class="p">{e(t['thx_p'])}</p>
+<div class="btns">{thx}</div>
+</div>
+</div>
+</section>
+
 <section id="install" class="wrap install">
 <div class="copy">
 <span class="lbl">{e(t['inst_lbl'])}</span><h2>{e(t['inst_h'])}</h2><p class="p">{e(t['inst_p'])}</p>
@@ -507,6 +526,7 @@ def page(lang: str) -> str:
 <a href="{REPO}">{e(t['f_source'])}</a>
 <a href="{REPO}/releases">{e(t['f_releases'])}</a>
 <a href="{REPO}/blob/main/LICENSE.md">{e(t['f_license'])}</a>
+<a href="https://pikvm.org">{e(t['f_pikvm'])}</a>
 <span class="note">{e(t['f_note'])}</span>
 </div>
 </footer>
