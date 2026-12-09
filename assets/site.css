@@ -391,3 +391,25 @@ button.btn{background:transparent;color:var(--ink)}
 .thx-logo{flex:0 0 auto;display:flex;padding:18px 22px;border-radius:10px;background:var(--well);border:1px solid var(--edge)}
 .thx-logo img{display:block;height:48px;width:auto;filter:invert(.7)}
 .thx-copy{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px}
+
+/* releases: listed by the visitor's browser from GitHub (site.js); without script, a link */
+.rel{display:flex;flex-direction:column;gap:20px}
+.rel-wait{margin:0;color:var(--muted);font:600 13px var(--mono);letter-spacing:.08em}
+.rel-latest{border-color:rgba(245,165,36,.45);padding:28px;gap:18px}
+.rel-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.rel-top .tape{background:var(--amber);color:var(--on-amber)}
+.rel-sig{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--mono);letter-spacing:.1em;color:var(--ink-2);text-transform:uppercase}
+.rel-v{margin:0;font:700 44px/1 var(--display);letter-spacing:-.03em}
+.rel-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px 32px}
+.rel-notes ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.rel-notes li{font-size:15px;line-height:1.5;color:var(--ink-2);padding-left:16px;position:relative}
+.rel-notes li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--edge-2)}
+.rel-notes code,.rel-list code{font:600 12px var(--mono);color:var(--dim);margin-right:6px}
+.rel-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--edge)}
+.rel-list li{display:grid;grid-template-columns:90px 120px 1fr auto;align-items:baseline;gap:6px 20px;padding:16px 0;border-bottom:1px solid var(--edge)}
+.rel-list .v{font:700 20px var(--display)}
+.rel-list .d{font:600 12px var(--mono);letter-spacing:.08em;color:var(--dim)}
+.rel-list .s{color:var(--muted);font-size:15px;min-width:0}
+.rel-list a{font-size:15px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.rel-foot{margin:0;font-size:14px;color:var(--dim)}
+@media (max-width:720px){.rel-list li{grid-template-columns:auto 1fr;}.rel-list .s,.rel-list a{grid-column:1/-1}.rel-v{font-size:36px}}

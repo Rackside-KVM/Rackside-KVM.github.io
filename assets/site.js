@@ -114,4 +114,121 @@
 		if (!reduce) stage(0);
 		watch(upd, function (on) { if (on && !played) { played = true; play(); } });
 	}
+	// Releases: the visitor's browser asks GitHub's public API (no cookies, no referrer) and lists the
+	// versions that have an image, newest first. Text from GitHub goes in as text, never as HTML. The
+	// answer is kept for ten minutes in this tab, since GitHub allows 60 questions an hour per address.
+	var rel = document.querySelector("[data-releases]");
+	if (rel && window.fetch) {
+		var T = JSON.parse(rel.getAttribute("data-t"));
+		var repo = rel.getAttribute("data-releases");
+		var KEY = "rackside-releases", TTL = 600000;
+		var el = function (tag, cls, text) {
+			var n = document.createElement(tag);
+			if (cls) n.className = cls;
+			if (text != null) n.textContent = text;
+			return n;
+		};
+		var size = function (b) { return b >= 1e9 ? (b / 1e9).toFixed(1) + " GB" : Math.round(b / 1e6) + " MB"; };
+		var date = function (iso) {
+			return new Date(iso).toLocaleDateString(document.documentElement.lang, { day: "numeric", month: "short", year: "numeric" });
+		};
+		var find = function (r, end) { return r.assets.filter(function (a) { return a.name.slice(-end.length) === end; })[0]; };
+		// semantic-release's notes: "### Features" groups, "* **scope:** text ([abc1234](link))" items.
+		var notes = function (body) {
+			var groups = [], g = null;
+			(body || "").split("\n").forEach(function (line) {
+				var h = /^#{3,}\s+(.+)/.exec(line), i = /^\s*[*-]\s+(.+)/.exec(line);
+				if (h) { g = { name: T.groups[h[1].trim()] || h[1].trim(), items: [] }; groups.push(g); }
+				else if (i && g) {
+					var text = i[1].replace(/\s*\(\[[0-9a-f]{7,40}\]\([^)]*\)\)\s*$/, "");
+					var scope = /^\*\*([^*]+):\*\*\s*/.exec(text);
+					if (scope) text = text.slice(scope[0].length);
+					text = text.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/`([^`]*)`/g, "$1");
+					g.items.push({ scope: scope ? scope[1] : "", text: text });
+				}
+			});
+			return groups.filter(function (x) { return x.items.length; });
+		};
+		var fill = function (n, it) {
+			if (it.scope) n.appendChild(el("code", null, it.scope));
+			n.appendChild(document.createTextNode(it.text));
+			return n;
+		};
+		var show = function (list) {
+			var ok = list.filter(function (r) { return !r.draft && !r.prerelease && find(r, ".squashfs"); });
+			rel.textContent = "";
+			if (!ok.length) { rel.appendChild(el("p", "rel-wait", T.none)); return; }
+			var r = ok[0], v = r.tag_name.replace(/^v/, "");
+			var card = el("article", "card rel-latest");
+			var top = el("div", "rel-top");
+			top.appendChild(el("span", "tape", T.latest));
+			top.appendChild(el("span", "lbl", date(r.published_at)));
+			var sig = el("span", "rel-sig");
+			var led = el("i", find(r, ".sig") ? "led g" : "led a");
+			led.setAttribute("aria-hidden", "true");
+			sig.appendChild(led);
+			sig.appendChild(document.createTextNode(find(r, ".sig") ? T.signed : T.unsigned));
+			top.appendChild(sig);
+			card.appendChild(top);
+			card.appendChild(el("h3", "rel-v", v));
+			var ns = el("div", "rel-notes");
+			notes(r.body).forEach(function (g) {
+				var col = el("div");
+				col.appendChild(el("span", "lbl", g.name));
+				var ul = el("ul");
+				g.items.forEach(function (it) { ul.appendChild(fill(el("li"), it)); });
+				col.appendChild(ul);
+				ns.appendChild(col);
+			});
+			card.appendChild(ns);
+			var btns = el("div", "btns");
+			[[".squashfs", T.image, "btn pri"], ["-boot.img", T.boot, "btn sec"], ["-sources.tar", T.sources, "btn sec"]].forEach(function (b) {
+				var a = find(r, b[0]);
+				if (!a) return;
+				var link = el("a", b[2] + " small", b[1] + " · " + size(a.size));
+				link.href = a.browser_download_url;
+				btns.appendChild(link);
+			});
+			var more = el("a", "btn sec small", T.notes);
+			more.href = r.html_url;
+			btns.appendChild(more);
+			card.appendChild(btns);
+			rel.appendChild(card);
+			if (ok.length > 1) {
+				var ol = el("ol", "rel-list");
+				ok.slice(1, 6).forEach(function (o) {
+					var li = el("li");
+					li.appendChild(el("span", "v", o.tag_name.replace(/^v/, "")));
+					li.appendChild(el("span", "d", date(o.published_at)));
+					var first = notes(o.body)[0], s = el("span", "s");
+					if (first) fill(s, first.items[0]);
+					li.appendChild(s);
+					var a = el("a", null, T.notes);
+					a.href = o.html_url;
+					li.appendChild(a);
+					ol.appendChild(li);
+				});
+				rel.appendChild(ol);
+			}
+		};
+		var cached = null;
+		try { cached = JSON.parse(sessionStorage.getItem(KEY)); } catch (err) { cached = null; }
+		if (cached && Date.now() - cached.t < TTL) {
+			show(cached.list);
+		} else {
+			fetch("https://api.github.com/repos/" + repo + "/releases?per_page=30", {
+				headers: { Accept: "application/vnd.github+json" }, credentials: "omit", referrerPolicy: "no-referrer"
+			}).then(function (res) {
+				if (!res.ok) throw new Error(res.status);
+				return res.json();
+			}).then(function (list) {
+				try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), list: list })); } catch (err) { /* private mode */ }
+				show(list);
+			}).catch(function () {
+				if (cached) { show(cached.list); return; }
+				rel.textContent = "";
+				rel.appendChild(el("p", "rel-wait", T.fail));
+			});
+		}
+	}
 })();

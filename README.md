@@ -18,5 +18,8 @@ again. The design is the "Website: docs page" board.
   (`make sim`), in English and Portuguese.
 - `assets/site.js` runs the front screen tour, the update demo and the diagrams. They move only while on
   screen, and with "reduce motion" they show their end state. Without script the page still reads in full.
-- Fonts are served with the site (no third-party requests): Space Grotesk, JetBrains Mono and Inter,
+- The releases section is the one third-party request: the visitor's browser asks GitHub's public API
+  for the releases (no cookies, no referrer, kept ten minutes in the tab) and lists those with an image.
+  The page says so under the list. Without script it shows a link to the releases on GitHub.
+- Fonts are served with the site (no other third-party requests): Space Grotesk, JetBrains Mono and Inter,
   under the SIL Open Font License (texts in `assets/fonts/`).

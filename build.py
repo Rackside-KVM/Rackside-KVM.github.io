@@ -4,6 +4,7 @@
 The pages are plain files that GitHub Pages serves as they are; run this after changing the text and
 commit what it writes. The design is the "Website: landing page" board of the Rackside OS canvas.
 """
+import json
 import hashlib
 from html import escape
 from pathlib import Path
@@ -25,7 +26,7 @@ T = {
         "title": f"{N}: open firmware for the GL.iNet Comet Pro",
         "desc": "Replace the factory software of the GL.iNet Comet Pro (RM10) KVM with an open system built on PiKVM. No cloud, safe updates, always reversible.",
         "skip": "Skip to content", "nav_label": "Sections", "lang_label": "Language",
-        "nav": [("what", "What it is"), ("features", "Features"), ("open", "Inside"), ("install", "Install"), ("faq", "Questions")],
+        "nav": [("what", "What it is"), ("features", "Features"), ("open", "Inside"), ("install", "Install"), ("faq", "Questions"), ("releases", "Releases")],
         "nav_docs": "Docs",
         "tape": "OPEN FIRMWARE · GL.iNet COMET PRO (RM10)",
         "h1": "Your KVM. Your rack. No cloud.",
@@ -138,6 +139,13 @@ T = {
         ],
         "shot_setup": "Setup code 481 902, to type on the web page and create the admin password.",
         "faq_lbl": "Questions", "faq_h": "Before you install",
+        "rel_lbl": "Releases", "rel_h": "Every version, with its image",
+        "rel_p": "The newest first. Each one is signed, and the device checks the signature before it installs. The notes are in English, from the project’s history.",
+        "rel_all": "All releases on GitHub", "rel_from": "This list comes from GitHub: your browser asks api.github.com for it when you open the page.",
+        "rel_t": {"wait": "Asking GitHub for the versions…", "fail": "GitHub did not answer right now.", "none": "No version with an image yet.",
+                  "latest": "LATEST", "signed": "Signed", "unsigned": "Not signed", "image": "System image", "boot": "Boot image",
+                  "sources": "Sources", "notes": "Notes and files",
+                  "groups": {"Features": "New", "Bug Fixes": "Fixed", "Performance Improvements": "Faster", "Reverts": "Undone", "BREAKING CHANGES": "Changes how it works"}},
         "faq": [
             ("Can I go back to the original firmware?", f"Yes. {N} never changes U-Boot or its recovery mode, so GL.iNet’s firmware installs back through GL.iNet’s own recovery page."),
             ("Does it need the internet?", "No. It works on your local network. With internet it goes online for the time, the update check (you can turn it off) and the STUN server PiKVM uses for video."),
@@ -157,7 +165,7 @@ T = {
         "title": f"{N}: firmware aberto para o GL.iNet Comet Pro",
         "desc": "Troque o software de fábrica do KVM GL.iNet Comet Pro (RM10) por um sistema aberto feito sobre o PiKVM. Sem nuvem, atualização segura, sempre dá para voltar.",
         "skip": "Pular para o conteúdo", "nav_label": "Seções", "lang_label": "Idioma",
-        "nav": [("what", "O que é"), ("features", "Recursos"), ("open", "Por dentro"), ("install", "Instalar"), ("faq", "Perguntas")],
+        "nav": [("what", "O que é"), ("features", "Recursos"), ("open", "Por dentro"), ("install", "Instalar"), ("faq", "Perguntas"), ("releases", "Versões")],
         "nav_docs": "Guia",
         "tape": "FIRMWARE ABERTO · GL.iNet COMET PRO (RM10)",
         "h1": "Seu KVM. Seu rack. Sem nuvem.",
@@ -270,6 +278,13 @@ T = {
         ],
         "shot_setup": "Código de configuração 481 902, para digitar na página e criar a senha de administrador.",
         "faq_lbl": "Perguntas", "faq_h": "Antes de instalar",
+        "rel_lbl": "Versões", "rel_h": "Cada versão, com a sua imagem",
+        "rel_p": "A mais nova primeiro. Toda versão é assinada, e o aparelho confere a assinatura antes de instalar. As notas ficam em inglês, do histórico do projeto.",
+        "rel_all": "Todas as versões no GitHub", "rel_from": "Esta lista vem do GitHub: o seu navegador pede ao api.github.com quando você abre a página.",
+        "rel_t": {"wait": "Perguntando as versões ao GitHub…", "fail": "O GitHub não respondeu agora.", "none": "Nenhuma versão com imagem ainda.",
+                  "latest": "MAIS NOVA", "signed": "Assinada", "unsigned": "Sem assinatura", "image": "Imagem do sistema", "boot": "Imagem de boot",
+                  "sources": "Fontes", "notes": "Notas e arquivos",
+                  "groups": {"Features": "Novo", "Bug Fixes": "Corrigido", "Performance Improvements": "Mais rápido", "Reverts": "Desfeito", "BREAKING CHANGES": "Muda o funcionamento"}},
         "faq": [
             ("Dá para voltar ao firmware original?", f"Sim. O {N} nunca muda o U-Boot nem o modo de recuperação, então o firmware da GL.iNet volta pela página de recuperação da própria GL.iNet."),
             ("Precisa de internet?", "Não. Funciona na sua rede local. Com internet, vai lá para acertar a hora, procurar atualizações (dá para desligar) e consultar o servidor STUN que o PiKVM usa para o vídeo."),
@@ -528,6 +543,16 @@ def page(lang: str) -> str:
 <section id="faq" class="wrap section">
 <div class="head"><span class="lbl">{e(t['faq_lbl'])}</span><h2>{e(t['faq_h'])}</h2></div>
 <div class="grid two">{faq}</div>
+</section>
+
+<section id="releases" class="band">
+<div class="wrap section">
+<div class="head"><span class="lbl">{e(t['rel_lbl'])}</span><h2>{e(t['rel_h'])}</h2><p class="p">{e(t['rel_p'])}</p></div>
+<div class="rel" data-releases="{REPO.split('github.com/')[1]}" data-t="{e(json.dumps(t['rel_t'], ensure_ascii=False))}" aria-live="polite">
+<p class="rel-wait">{e(t['rel_t']['wait'])}</p>
+</div>
+<p class="rel-foot"><a href="{REPO}/releases">{e(t['rel_all'])}</a> · {e(t['rel_from'])}</p>
+</div>
 </section>
 </main>
 
