@@ -15,15 +15,23 @@ O aparelho precisa de dois cabos ligados ao computador que você quer controlar:
 
 Um monitor local pode continuar no computador: ligue-o na saída HDMI do aparelho e ele mostra a mesma
 imagem (em [Configurações](https://rackside-kvm.github.io/pt/docs/settings.md) há uma opção de privacidade para isso). O computador então vê
-esse monitor: o nome, o perfil de cor e, se ele mostra HDR, o HDR (veja [HDR](#hdr)). Um nome definido na
-página **Identity** toma o lugar do nome do monitor.
+esse monitor: o nome, o perfil de cor e, se ele mostra HDR, o HDR (veja [HDR](#hdr)).
 
 ## Abra o KVM
 
 Entre na página do aparelho e escolha **KVM**. A tela do outro computador aparece no seu navegador.
 Clique nela e o seu teclado e mouse passam a controlar aquele computador.
 
-- A imagem chega a 4K, a 30 quadros por segundo. Uma tela parada usa pouco da sua rede, e uma em
+- O outro computador escolhe a resolução e a taxa de atualização, como em qualquer monitor: até 4K a 60 Hz ou
+  1080p a 120 Hz, se o monitor da saída HDMI aceitar. Sem monitor nela, até 4K a 30 Hz ou 1080p a 120 Hz.
+- Para jogos, escolha 60 Hz: o monitor recebe o 4K inteiro, e o navegador recebe 1080p a 60 quadros por segundo.
+  Para texto no navegador ou para HDR, escolha 4K a 30 Hz, que chega ao navegador em 4K. Para HDR a 60 Hz, escolha
+  2560x1440, se o monitor tiver (um Mac não mostra essa opção quando o monitor é 4K).
+- Se o monitor apagar em um modo, escolha outro pela página do KVM.
+- Enquanto pouca coisa se mexe na tela (ler, digitar, mover o mouse), o navegador mostra exatamente o que o aparelho captura, sem
+  borrão de compressão. Quando muita coisa se mexe, como num vídeo, a imagem é comprimida, e volta a ficar exata logo depois que para.
+  Isso vale para H.264 (Direct e WebRTC), com bitrate de 3 Mbps ou mais em 1080p e 10 em 4K; o MJPEG é sempre comprimido.
+- Numa rede lenta, baixe o **FPS limit** ou a taxa nas configurações de vídeo. Uma tela parada usa pouco da sua rede, e uma em
   movimento usa o que precisar, até a taxa definida nas configurações de vídeo.
 - O olho na tela frontal do aparelho conta quem está assistindo.
 - Se a imagem estiver preta, o computador pode estar dormindo: na tela frontal, abra **Entrada HDMI** e
@@ -42,18 +50,29 @@ como sempre. O aparelho passa o sinal; quem decide é o computador.
 
 1. **No computador**, ligue o HDR na tela do aparelho, que tem o nome do monitor: no Mac, **Alto Alcance
    Dinâmico** em Ajustes do Sistema, Telas; no Windows, **Usar HDR** nas configurações de vídeo.
-2. **Na página do KVM**, abra o menu **System** e ligue **HDR input**. O aparelho não consegue saber
-   quando o computador manda HDR, então a página precisa ser avisada. A chave fica salva em cada navegador.
+2. **Na página do KVM**, abra o menu **System**. **HDR input** tem três posições. **Auto**, o padrão,
+   segue o que o computador diz que manda (as cores no sinal de vídeo dele: BT.2020 é HDR), então ligar ou
+   desligar o HDR no computador não pede nada aqui, e a linha ao lado da chave diz o que o computador manda
+   agora. **On** e **Off** forçam, para um computador que diz errado ou não diz nada. A escolha fica salva
+   em cada navegador.
 3. Um navegador que mostra HDR numa tela HDR (Chrome ou Edge) mostra a imagem em HDR. Qualquer outro,
    inclusive o Safari, converte para cores normais na hora. **Don't convert** desliga isso e mostra a
    imagem como chega, desbotada.
 
-Desligue **HDR input** quando o computador parar de mandar HDR, senão a imagem fica escura e forte demais.
+Com **Auto**, quando o computador não diz nada (sem sinal, ou o segundo e pouco em que a imagem trava de
+novo depois de uma mudança), a página mantém o que mostrava. Se um computador manda HDR mas não avisa, ou a
+imagem fica escura e forte demais, use **On** ou **Off**.
+
+A tela frontal mostra **HDR** ou **SDR**, o que o computador manda, na tela inicial e ao lado da resolução em
+**Entrada HDMI**.
 
 - Ligar ou desligar o HDR no computador faz a imagem sumir por um ou dois segundos. Se a página do KVM
   ficar sem imagem, depois de alguns segundos o aparelho faz o computador mandar de novo, e a tela do
   computador apaga uma vez por um instante.
 - Sem monitor na saída HDMI, ou com um que não mostra HDR, o computador não oferece HDR para o aparelho.
+- O aparelho recebe no máximo 4K a 30 Hz com 8 bits por cor em cor cheia (RGB ou YCbCr 4:4:4), ou 4K a 60 Hz com cor reduzida (YCbCr 4:2:0), sem HDR. O Mac
+  manda HDR em meia cor (YCbCr 4:2:2), que leva 10 bits e cabe. Um computador que só oferece HDR com
+  10 bits em cor cheia pode não oferecer HDR para o aparelho. Testado com um Mac a 4K30.
 - A página do KVM e o menu são do PiKVM, em inglês.
 
 ## Teclas que o seu computador guarda para si

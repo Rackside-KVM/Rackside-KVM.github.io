@@ -27,11 +27,14 @@ Everything else happens on your own network, between your browser and the device
 - **The front screen** can be locked with a PIN ([The front screen](https://rackside-kvm.github.io/docs/front-screen.md)).
 - **The setup Wi‑Fi** (**By phone**) only turns on from the front screen, uses a new password each
   time, and closes after 10 minutes.
-- **SSH** is off until an administrator adds a key and turns it on, and it never accepts a password.
-- **The serial console** over USB is off unless an administrator turns it on.
+- **SSH** is off until an administrator adds a key and turns it on, and it never accepts a password. Adding a key from the web needs a code shown on the front screen (see below).
+- **The serial console** over USB is off unless an administrator turns it on, on the front screen (with a PIN) or over SSH. Not on the web. It needs a root
+  password of at least 12 characters. After 10 failed login sessions it turns itself off and the bell
+  tells you, so the connected computer cannot keep guessing.
+- **Virtual media** (the drives on the USB cable) can be taken off the cable on the front screen, with a PIN, or by an administrator over SSH. Not on the web.
 - **Updates are signed.** The device checks each new version's signature before it installs it, and
-  warns you about a file that is not signed by the project. It still lets you install your own: it is
-  your device ([Updates](https://rackside-kvm.github.io/docs/update.md)).
+  warns you about a file that is not signed by the project. It still lets you install your own, with a
+  code shown on the device's screen so that a web login alone cannot do it: it is your device ([Updates](https://rackside-kvm.github.io/docs/update.md)).
 
 ## Two-factor login
 
@@ -52,9 +55,39 @@ Nothing changes until a code matches, so a mistake cannot lock you out.
   a restart the login accepts codes only once a time server answers. On a network without internet
   access, set a local time server on the System page before turning this on. A wrong clock on the phone
   makes codes fail too.
-- To turn it off, press **Turn off** on the same page while you are logged in.
+- To turn it off, press **Turn off** on the same page, then type the code the app shows now. Being logged in
+  is not enough to turn it off on that page. Nor can a web login get around it by way of root: adding an SSH
+  key and installing an update that is not signed by the project both need a code shown on the device's front
+  screen, so someone has to be at the device. A factory reset from the web erases the key too, but also the web
+  password, and the next login needs a code from the front screen. Log out on shared computers.
 - Lost the phone and logged out? Hold the reset button for 10 seconds: a factory reset erases the key
-  ([Recovery](https://rackside-kvm.github.io/docs/recovery.md)). Over SSH, `kvmd-totp del` turns it off without erasing anything else.
+  ([Recovery](https://rackside-kvm.github.io/docs/recovery.md)). Over SSH as root, `/usr/libexec/rm10-extras/auth-apply totp-off` (or
+  `kvmd-totp del`) turns it off without a code and without erasing anything else.
+
+## SSH keys
+
+SSH takes only keys, never a password. Whoever holds one of the keys listed on **Privacy and ports** has full
+control of the device, so adding one needs someone at the device:
+
+1. On **Privacy and ports**, paste the public key (the `.pub` file) in **SSH** and press **Add key**.
+2. The front screen wakes and shows a 6-digit code, the start and end of the key's fingerprint and its comment.
+   Check the fingerprint against your key (`ssh-keygen -lf key.pub`).
+3. Type the code in the page's box and press **Confirm**. The code works once, for that key, for 5 minutes.
+   Three wrong codes spend the request, and each time that happens the next request waits longer (up to a day after ten in a row). A restart does not
+   restart the wait: it goes on from the time left, and a wait you have already sat out does not come back. After a day's wait the next
+   spent request costs one hour, not another day. **Refuse** on the screen cancels it.
+
+Type the code only on the page where you asked for the key, and never read it to anyone. The comment is a label
+the key's owner wrote, not proof of who it is: the device shows it with any character it cannot draw safely as a `?`,
+cut to 64 characters on the page (the front screen, which has one line of about 25 characters for it, may cut it shorter), and the key is added with its whole comment. **Later** on the screen hides the code on the
+screen without refusing the request; it stays valid for its 5 minutes. Removing a key, or turning SSH on or off with keys already there,
+needs no code. An administrator logged in over SSH as root can add a key without one.
+
+**Keys added from the web before this version were not approved at the device.** Open **Privacy and ports** and
+review the list: remove any you do not know.
+
+The web login can also remove the front screen's PIN (for a lost PIN), so the PIN does not stop someone with the
+web password from asking for a key; the code still has to be typed by someone who can read the screen.
 
 ## Keep it safe
 

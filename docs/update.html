@@ -11,7 +11,7 @@
 <link rel="alternate" hreflang="en" href="https://rackside-kvm.github.io/docs/update.html">
 <link rel="alternate" hreflang="pt-BR" href="https://rackside-kvm.github.io/pt/docs/update.html">
 <link rel="alternate" type="text/markdown" href="/docs/update.md">
-<link rel="stylesheet" href="/assets/site.css?v=ae40ff78ed">
+<link rel="stylesheet" href="/assets/site.css?v=530f4aeb56">
 <script src="/assets/docs.js" defer></script>
 </head>
 <body class="docs" data-lang="en" data-results="{n} results" data-none="Nothing found.">
@@ -41,7 +41,7 @@
 
 <main id="main">
 <article class="doc">
-<div class="crumb"><a href="/docs/">Docs</a><span aria-hidden="true">›</span><span>Keep it running</span><span class="tape">For version 0.18</span></div>
+<div class="crumb"><a href="/docs/">Docs</a><span aria-hidden="true">›</span><span>Keep it running</span><span class="tape">For version 0.28</span></div>
 <h1>Updates</h1>
 <details class="jump"><summary>On this page</summary><div class="list"><a href="#from-the-web">From the web</a><a href="#from-the-front-screen">From the front screen</a><a href="#from-a-file">From a file</a><a href="#signed-or-not-signed">Signed or not signed</a><a href="#going-back">Going back</a></div></details>
 <p class="lead">The device keeps two copies of the system, A and B. An update always goes to the copy that is not running. At the next restart the new version starts once as a trial; it stays only when the KVM and the web pages come up and keep running for a minute. If it does not start (or nothing confirms it within 10 minutes), the device goes back to the version before on its own, and tells you so.</p>
@@ -52,14 +52,16 @@
 <p>If your device follows releases from a private repository (a private fork, for example), the check needs a GitHub token with read access to its contents: open <b>GitHub token</b> under Updates and save it. It stays on the device, and a factory reset erases it.</p>
 <h2 id="from-the-front-screen">From the front screen</h2>
 <p>On the device&#x27;s screen, open the menu, then <b>Device</b>, then tap the <b>System</b> cell (the version). When a newer version is known, the Device tile and the System cell show it in amber.</p>
-<ul><li><b>Check</b> asks GitHub now (the device also checks once a day).</li><li><b>Install</b> is held for 2 seconds. The device downloads the image, checks its signature, installs it in the other copy and restarts by itself. The KVM keeps working during the download; holding <b>Cancel</b> for 2 seconds stops it.</li><li>An image that is not signed by the project stops before installing and asks for a second hold.</li></ul>
+<ul><li><b>Check</b> asks GitHub now (the device also checks once a day).</li><li><b>Install</b> is held for 2 seconds. The device downloads the image, checks its signature, installs it in the other copy and restarts by itself. The KVM keeps working during the download; holding <b>Cancel</b> for 2 seconds stops it.</li><li>An image that is not signed by the project stops before installing and asks for a second hold. That second hold is your yes: the device then asks itself for the code it would show a web page, and it continues on its own, with nothing to type.</li></ul>
 <p>A GitHub token, when one is needed, is saved on the web, never typed on the screen.</p>
 <h2 id="from-a-file">From a file</h2>
-<p><b>Install from a file</b> takes a <code>.squashfs</code> system image from your computer. If it is the image of the latest release, it shows as <b>Signed</b>. Any other image shows a warning; tick <b>I trust where this file came from</b> and <b>Install anyway</b> to install it. It still starts as a trial.</p>
+<p><b>Install from a file</b> takes a <code>.squashfs</code> system image from your computer. If it is the image of the latest release, it shows as <b>Signed</b>. Any other image shows a warning; tick <b>I trust where this file came from</b> and <b>Install anyway</b>. It still starts as a trial.</p>
+<p>An image that is not signed by the project can be anything, so a web login alone is not enough to install it: someone has to be at the device. After <b>Install anyway</b> the page asks for a <b>code</b>, and the device&#x27;s front screen wakes and shows it (6 digits, valid for 5 minutes, one use) with the start of the image&#x27;s hash and its size. Check that the hash on the screen starts as the one on the page, type the code on the page, and press <b>Confirm</b>. If it is not your image, tap <b>Refuse</b> on the screen. Never read the code to anyone: it is for the person at the device to type, not to pass on.</p>
+<ul><li>A wrong code costs one of 3 tries; the third cancels the request, and asking again then waits 1 minute, then 2, 4 and so on up to an hour.</li><li>When the code expires, you refuse it or you cancel, the copy the device made is thrown away: send the image again.</li><li>With the screen locked by its PIN, the code appears after you unlock it.</li><li>An image signed by the project installs with no code, even from a file, as long as it is newer than the running version and keeps the same or a higher level of access rules than it. A signed image with a lower level also asks for the code.</li></ul>
 <h2 id="signed-or-not-signed">Signed or not signed</h2>
-<p>Each release has a <code>manifest.json</code> (version, build, size, SHA-256) and <code>manifest.json.sig</code>, an ML-DSA-65 signature (post-quantum) by the project key. The device verifies it with the public key built into the system. A download from a signed release that does not match is refused: it was damaged or changed on the way. See <a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a>.</p>
+<p>Each release has a <code>manifest.json</code> (version, build, size, SHA-256) and <code>manifest.json.sig</code>, an ML-DSA-65 signature (post-quantum) by the project key. The device verifies it with the public key built into the system. A download from a signed release that does not match is refused: it was damaged or changed on the way. The device checks the signature again itself before it installs, so what the web page says is not what decides. See <a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a>.</p>
 <h2 id="going-back">Going back</h2>
-<p>The other copy stays on the device. <b>Go back to this version</b>, on the version before in System, starts it once and keeps it if it starts.</p>
+<p>The other copy stays on the device. <b>Go back to this version</b>, on the version before in System, starts it once and keeps it if it starts. A version older than the access rules of the running one (for example, from before the USB identity and the serial console left the web) cannot be reached from the web: the page says so. For the same reason <b>Restart</b> and <b>Factory reset</b> on the System page wait while a new version is still being checked (a few minutes after it starts); the page says so, and if the version is not confirmed the device goes back by itself. The reset button on the device is not held back.</p>
 <nav class="pager" aria-label="Guides"><a href="/docs/settings.html"><span class="lbl">‹ Before</span>Settings</a><a class="nx" href="/docs/troubleshooting.html"><span class="lbl">Next ›</span>Something is wrong</a></nav>
 <p class="edit"><a href="https://github.com/Rackside-KVM/Rackside-RM10/blob/main/docs/user/update.md" rel="noopener">Improve this page on GitHub</a> · <a href="/docs/update.md">This page as Markdown</a></p>
 </article>

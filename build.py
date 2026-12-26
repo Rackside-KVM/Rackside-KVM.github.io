@@ -18,34 +18,34 @@ BRAND = {
     "repo_public": True,
 }
 REPO = BRAND["repo"]
-# The version the newest features came in, on their tiles ("NEW IN 0.17").
-NEW = "0.17"
+# The version the newest features came in, on their tiles ("NEW IN 0.29").
+NEW = "0.29"
 N = BRAND["name"]
 
 T = {
     "en": {
         "html_lang": "en",
         "title": f"{N}: open firmware for the GL.iNet Comet Pro",
-        "desc": "Replace the factory software of the GL.iNet Comet Pro (RM10) KVM with an open system built on PiKVM. No cloud, safe updates, always reversible.",
+        "desc": "Replace the factory software of the GL.iNet Comet Pro (RM10) KVM with an open system built on PiKVM. 4K at 60 Hz, lossless video, no cloud, always reversible.",
         "skip": "Skip to content", "nav_label": "Sections", "lang_label": "Language",
         "nav": [("what", "What it is"), ("features", "Features"), ("open", "Inside"), ("install", "Install"), ("faq", "Questions"), ("releases", "Releases")],
         "nav_docs": "Docs",
         "tape": "OPEN FIRMWARE · GL.iNet COMET PRO (RM10)",
         "h1": "Your KVM. Your rack. No cloud.",
-        "lead": f"{N} replaces the factory software of the GL.iNet Comet Pro. You get the full PiKVM in your browser, a front screen that helps, and updates that cannot leave you stranded. The device never talks to a vendor cloud.",
+        "lead": f"{N} replaces the factory software of the GL.iNet Comet Pro. You get the full PiKVM in your browser with lossless video, 4K at 60 Hz on your monitor, a front screen that helps, and updates that cannot leave you stranded. The device never talks to a vendor cloud.",
         "cta_install": "How to install", "cta_source": "Source on GitHub",
         "status_head": "In development.",
         "status": "It runs every day on a test unit. Try it if you are comfortable with a command line; going back to the original is always possible.",
         "tour_label": "Front screen tour", "tour_pause": "Pause the tour", "tour_play": "Play the tour",
         "tour": [
             ("main", "Home", "The time, the network, the temperature and the HDMI input at a glance. The eye counts who is watching remotely.",
-             "Home screen: the time 17:39, Wi-Fi Home 5G, 57 °C, the address 192.168.1.187 and HDMI 3840×2160."),
+             "Home screen: the time 17:39, Wi-Fi Home 5G, 57 °C, the address 192.168.1.187, and 3840×2160 at 60 Hz in SDR on the HDMI input."),
             ("panel", "Panel", "One tap from home: clock, network, Wi-Fi, HDMI input, access (SSH and serial console), display, device and lock.",
              "The panel: Clock, Network, Wi-Fi, HDMI input, Access, Display, Device and Lock."),
             ("phonestep1", "Wi-Fi", "No keyboard on a 2-inch screen: scan the code with your phone and pick your network there.",
              "Join with your phone: a QR code with the device's own network name and password."),
             ("hdmi", "HDMI", "What the computer is sending, who is watching, and a live preview on the device itself.",
-             "HDMI input: 3840 × 2160 at 60 Hz, one person watching, HDMI out closed, a Preview button."),
+             "HDMI input: 3840 × 2160 at 60 Hz in SDR, one person watching, HDMI out closed, a Preview button."),
             ("update", "Update", "New versions show up on the screen. Hold Install; if the new version does not start, the device goes back.",
              "Software update: 0.3.0 available, signed, 52 MB, with an Install button."),
         ],
@@ -65,13 +65,18 @@ T = {
         # new tiles came in: change it, and which tiles are new, when the next big feature arrives.
         "bento": {
             "new": "NEW IN {v}",
+            "modes": ("VIDEO MODES", "4K at 60 Hz. 1080p at 120 Hz.", "On a monitor that takes them, straight through the device. The computer finds both by itself, with nothing to set up. The original firmware stops at 4K 30 Hz.",
+                      (("4K · original firmware", "30 Hz", 25, "old"), (f"4K · {N}", "60 Hz", 50, "now"), (f"1080p · {N}", "120 Hz", 100, "now")),
+                      "In the browser, 4K at 60 Hz arrives as 1080p at 60, and 1080p at 120 as it is."),
+            "exact": ("LOSSLESS", "Every pixel, exactly", "While you read, type or move the mouse, the browser shows the pixels the device captures, with no blur around the letters. When a lot moves, as in a video, the picture is compressed, and it is exact again a moment later.",
+                      ("Compressed", "Lossless")),
             "hdr": ("HDR", "HDR from the computer", "With an HDR monitor on the device’s HDMI output, the computer can send HDR. The KVM page shows it in HDR in browsers that can, and converts it to normal colours in the rest.",
                     ("Chrome, Edge", "Safari, others"), ("0", "100 nits", "203 · white", "1000 nits")),
             "monitor": ("YOUR MONITOR", "Your monitor, by name", "The computer sees the monitor on the device’s HDMI output with its own name and colour profile.",
                         (("name", "STUDIO 27 HDR"), ("colours", "BT.2020 · sRGB · gamma 2.2"), ("HDR", "HDR10 · 10-bit"), ("through", N))),
-            "video": ("VIDEO", "Lighter video, with sound", ("Before", "5.9 Mbit/s"), ("Now, still screen", "about 2 Mbit/s"),
-                      "The computer’s sound plays in the browser."),
-            "remote": ("REMOTE CONTROL", "30 fps", "The full PiKVM in your browser", "Keyboard, mouse and virtual USB drives, from the open-source PiKVM project."),
+            "delay": ("LATENCY", "On its way in a blink", (("At 60 Hz", "21 ms", 100), ("At 1080p 120 Hz", "13.5 ms", 64)),
+                      "From the start of a frame to sending it, measured inside the device. Your network and your browser add theirs."),
+            "remote": ("REMOTE CONTROL", "30 fps", "The full PiKVM in your browser", "Keyboard, mouse and virtual USB drives, from the open-source PiKVM project. The computer’s sound plays in the browser."),
             "screen": ("FRONT SCREEN", "A front screen that helps", "Clock, network, Wi-Fi from the screen or your phone, and a live preview of the HDMI input.",
                        "The front screen: clock, date, Wi-Fi, temperature, time running, address, HDMI input and viewers"),
             "privacy": ("PRIVACY", "No cloud, no phone-home",
@@ -175,26 +180,26 @@ T = {
     "pt": {
         "html_lang": "pt-BR",
         "title": f"{N}: firmware aberto para o GL.iNet Comet Pro",
-        "desc": "Troque o software de fábrica do KVM GL.iNet Comet Pro (RM10) por um sistema aberto feito sobre o PiKVM. Sem nuvem, atualização segura, sempre dá para voltar.",
+        "desc": "Troque o software de fábrica do KVM GL.iNet Comet Pro (RM10) por um sistema aberto feito sobre o PiKVM. 4K a 60 Hz, vídeo sem perdas, sem nuvem, sempre dá para voltar.",
         "skip": "Pular para o conteúdo", "nav_label": "Seções", "lang_label": "Idioma",
         "nav": [("what", "O que é"), ("features", "Recursos"), ("open", "Por dentro"), ("install", "Instalar"), ("faq", "Perguntas"), ("releases", "Versões")],
         "nav_docs": "Guia",
         "tape": "FIRMWARE ABERTO · GL.iNet COMET PRO (RM10)",
         "h1": "Seu KVM. Seu rack. Sem nuvem.",
-        "lead": f"O {N} substitui o software de fábrica do GL.iNet Comet Pro. Você tem o PiKVM completo no navegador, uma tela frontal que ajuda e atualizações que não te deixam na mão. O aparelho nunca fala com a nuvem do fabricante.",
+        "lead": f"O {N} substitui o software de fábrica do GL.iNet Comet Pro. Você tem o PiKVM completo no navegador com vídeo sem perdas, 4K a 60 Hz no seu monitor, uma tela frontal que ajuda e atualizações que não te deixam na mão. O aparelho nunca fala com a nuvem do fabricante.",
         "cta_install": "Como instalar", "cta_source": "Código no GitHub",
         "status_head": "Em desenvolvimento.",
         "status": "Roda todo dia num aparelho de teste. Experimente se você se sente à vontade com a linha de comando; voltar ao original é sempre possível.",
         "tour_label": "Tour pela tela frontal", "tour_pause": "Pausar o tour", "tour_play": "Tocar o tour",
         "tour": [
             ("main", "Início", "A hora, a rede, a temperatura e a entrada HDMI de relance. O olho conta quem está assistindo de longe.",
-             "Tela inicial: a hora 17:39, Wi-Fi Home 5G, 57 °C, o endereço 192.168.1.187 e HDMI 3840×2160."),
+             "Tela inicial: a hora 17:39, Wi-Fi Home 5G, 57 °C, o endereço 192.168.1.187, e 3840×2160 a 60 Hz em SDR na entrada HDMI."),
             ("panel", "Painel", "A um toque do início: relógio, rede, Wi-Fi, entrada HDMI, acesso (SSH e console serial), tela, aparelho e bloqueio.",
              "O painel: Relógio, Rede, Wi-Fi, Entrada HDMI, Acesso, Tela, Aparelho e Bloquear."),
             ("phonestep1", "Wi-Fi", "Sem teclado numa tela de 2 polegadas: leia o código com o celular e escolha a sua rede por lá.",
              "Entrar pelo celular: um QR code com o nome e a senha da rede do próprio aparelho."),
             ("hdmi", "HDMI", "O que o computador está mandando, quem está assistindo, e uma prévia ao vivo no próprio aparelho.",
-             "Entrada HDMI: 3840 × 2160 a 60 Hz, uma pessoa assistindo, saída HDMI fechada, botão de prévia."),
+             "Entrada HDMI: 3840 × 2160 a 60 Hz em SDR, uma pessoa assistindo, saída HDMI fechada, botão de prévia."),
             ("update", "Atualizar", "Versões novas aparecem na tela. Segure Instalar; se a versão nova não subir, o aparelho volta.",
              "Atualização: 0.3.0 disponível, assinada, 52 MB, com botão Instalar."),
         ],
@@ -212,13 +217,18 @@ T = {
         "feat_lbl": "Recursos", "feat_h": "O que muda quando você troca",
         "bento": {
             "new": "NOVO NA {v}",
+            "modes": ("MODOS DE VÍDEO", "4K a 60 Hz. 1080p a 120 Hz.", "Num monitor que aceita, direto pelo aparelho. O computador encontra os dois sozinho, sem configurar nada. O firmware original para em 4K 30 Hz.",
+                      (("4K · firmware original", "30 Hz", 25, "old"), (f"4K · {N}", "60 Hz", 50, "now"), (f"1080p · {N}", "120 Hz", 100, "now")),
+                      "No navegador, o 4K a 60 Hz chega como 1080p a 60, e o 1080p a 120 chega como é."),
+            "exact": ("SEM PERDAS", "Cada pixel, exato", "Enquanto você lê, digita ou move o mouse, o navegador mostra os pixels que o aparelho captura, sem borrão em volta das letras. Quando muita coisa se move, como num vídeo, a imagem é comprimida, e volta a ser exata logo depois.",
+                      ("Comprimido", "Sem perdas")),
             "hdr": ("HDR", "HDR do computador", "Com um monitor HDR na saída HDMI do aparelho, o computador pode mandar HDR. A página do KVM mostra em HDR nos navegadores que conseguem e converte para cores normais nos outros.",
                     ("Chrome, Edge", "Safari, outros"), ("0", "100 nits", "203 · branco", "1000 nits")),
             "monitor": ("SEU MONITOR", "Seu monitor, pelo nome", "O computador vê o monitor na saída HDMI do aparelho com o nome e o perfil de cor dele.",
                         (("nome", "STUDIO 27 HDR"), ("cores", "BT.2020 · sRGB · gama 2.2"), ("HDR", "HDR10 · 10 bits"), ("passa por", N))),
-            "video": ("VÍDEO", "Vídeo mais leve, com som", ("Antes", "5,9 Mbit/s"), ("Agora, tela parada", "cerca de 2 Mbit/s"),
-                      "O som do computador toca no navegador."),
-            "remote": ("CONTROLE REMOTO", "30 qps", "O PiKVM completo no navegador", "Teclado, mouse e pendrives virtuais, do projeto aberto PiKVM."),
+            "delay": ("LATÊNCIA", "Sai num piscar de olhos", (("A 60 Hz", "21 ms", 100), ("A 1080p 120 Hz", "13,5 ms", 64)),
+                      "Do começo de um quadro até o envio, medido dentro do aparelho. A sua rede e o navegador somam o tempo deles."),
+            "remote": ("CONTROLE REMOTO", "30 qps", "O PiKVM completo no navegador", "Teclado, mouse e pendrives virtuais, do projeto aberto PiKVM. O som do computador toca no navegador."),
             "screen": ("TELA FRONTAL", "Uma tela frontal que ajuda", "Relógio, rede, Wi-Fi pela tela ou pelo celular, e uma prévia ao vivo da entrada HDMI.",
                        "A tela frontal: relógio, data, Wi-Fi, temperatura, tempo ligado, endereço, entrada HDMI e quem assiste"),
             "privacy": ("PRIVACIDADE", "Sem nuvem, sem telefonar para casa",
@@ -352,6 +362,25 @@ def ver(name: str) -> str:
     return hashlib.sha256((Path(__file__).resolve().parent / "assets" / name).read_bytes()).hexdigest()[:10]
 
 
+# A letter as a screen draws it: how lit each pixel is, in tenths.
+LETTER = ("0000000000", "0027997200", "0195005910", "0000000840", "0028999940", "0285000840", "0590000840", "0590003940", "0286037840", "0038983590", "0000000000")
+
+
+def pixels(blur: bool) -> str:
+    """The letter, pixel by pixel; blurred, as a video encoder leaves it: softer, with marks around the edges."""
+    at = lambda x, y: int(LETTER[y][x]) if 0 <= y < len(LETTER) and 0 <= x < len(LETTER[0]) else 0
+    cells = []
+    for y in range(len(LETTER)):
+        for x in range(len(LETTER[0])):
+            v = at(x, y)
+            if blur:
+                near = sum(at(x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1)) / 9
+                v = .45 * v + .5 * near + (.9 if near and (x * 7 + y * 5) % 3 == 0 else 0)
+            if v >= .2:
+                cells.append(f'<rect x="{x}" y="{y}" width="1.02" height="1.02" opacity="{min(v / 9, 1):.2f}"/>')
+    return f'<svg viewBox="0 0 {len(LETTER[0])} {len(LETTER)}" fill="currentColor" shape-rendering="crispEdges">{"".join(cells)}</svg>'
+
+
 def page(lang: str) -> str:
     t = T[lang]
     e = escape
@@ -394,23 +423,27 @@ def page(lang: str) -> str:
     b = t["bento"]
     tag = lambda label, led="g", extra="": (f'<div class="tag"><span class="led {led}" aria-hidden="true"></span>'
                                             f'<span class="lbl">{e(label)}</span>{extra}</div>')
-    h_, m_, v_, r_, s_, p_, u_, tr_, d_ = (b[k] for k in ("hdr", "monitor", "video", "remote", "screen", "privacy", "updates", "trust", "device"))
-    vu = '<div class="vu" aria-hidden="true">' + "".join(f'<i style="--d:{d}s"></i>' for d in (0, .2, .5, .1, .35, .6, .25)) + '</div>'
+    o_, x_, l_, h_, m_, r_, s_, p_, u_, tr_, d_ = (b[k] for k in ("modes", "exact", "delay", "hdr", "monitor", "remote", "screen", "privacy", "updates", "trust", "device"))
     feats = (
-        f'<div class="card t7 new">{tag(h_[0], "a", f'<span class="tape">{e(b["new"].format(v=NEW))}</span>')}'
-        f'<h3 class="big">{e(h_[1])}</h3><p>{e(h_[2])}</p>'
-        f'<div class="well nits-box" aria-hidden="true"><div class="nrow"><span class="lbl">{e(h_[3][0])}</span><div class="nits"></div></div>'
-        f'<div class="nrow"><span class="lbl">{e(h_[3][1])}</span><div><div class="nits sdr"></div><div class="ticks">'
-        + "".join(f"<span>{e(x)}</span>" for x in h_[4]) + '</div></div></div></div></div>'
-        f'<div class="card t5 new">{tag(m_[0], "a")}<h3 class="big">{e(m_[1])}</h3><p>{e(m_[2])}</p>'
-        '<dl class="well edid">' + "".join(f'<dt>{e(k)}</dt><dd{" class=on" if i == 3 else ""}>{e(v)}</dd>' for i, (k, v) in enumerate(m_[3])) + '</dl></div>'
-        f'<div class="card t4 new">{tag(v_[0], "a")}<h3>{e(v_[1])}</h3><div class="rate">'
-        f'<div><div class="ticks"><span>{e(v_[2][0])}</span><span>{e(v_[2][1])}</span></div><div class="bar old"></div></div>'
-        f'<div><div class="ticks"><span>{e(v_[3][0])}</span><span>{e(v_[3][1])}</span></div><div class="bar now"></div></div></div>'
-        f'<div class="sound">{vu}<p>{e(v_[4])}</p></div></div>'
+        f'<div class="card t7 new">{tag(o_[0], "a", f'<span class="tape">{e(b["new"].format(v=NEW))}</span>')}'
+        f'<h3 class="big">{e(o_[1])}</h3><p>{e(o_[2])}</p><div class="well rate modes">'
+        + "".join(f'<div><div class="ticks"><span>{e(k)}</span><span>{e(v)}</span></div><div class="bar {c}" style="width:{w}%"></div></div>' for k, v, w, c in o_[3])
+        + f'</div><p class="fine">{e(o_[4])}</p></div>'
+        f'<div class="card t5 new">{tag(x_[0], "a")}<h3 class="big">{e(x_[1])}</h3><p>{e(x_[2])}</p>'
+        f'<div class="well px" aria-hidden="true"><div>{pixels(True)}<span class="lbl">{e(x_[3][0])}</span></div>'
+        f'<div class="on">{pixels(False)}<span class="lbl">{e(x_[3][1])}</span></div></div></div>'
+        f'<div class="card t4 new">{tag(l_[0], "a")}<h3>{e(l_[1])}</h3><div class="rate">'
+        + "".join(f'<div><div class="ticks"><span>{e(k)}</span><span>{e(v)}</span></div><div class="bar now" style="width:{w}%"></div></div>' for k, v, w in l_[2])
+        + f'</div><p>{e(l_[3])}</p></div>'
         f'<div class="card t4">{tag(r_[0])}<div class="big4k">4K<small>{e(r_[1])}</small></div><h3>{e(r_[2])}</h3><p>{e(r_[3])}</p></div>'
         f'<div class="card t4">{tag(s_[0])}<img class="fscreen" src="{shot("main")}" width="456" height="180" alt="{e(s_[3])}" loading="lazy" decoding="async">'
         f'<h3>{e(s_[1])}</h3><p>{e(s_[2])}</p></div>'
+        f'<div class="card t7">{tag(h_[0])}<h3 class="big">{e(h_[1])}</h3><p>{e(h_[2])}</p>'
+        f'<div class="well nits-box" aria-hidden="true"><div class="nrow"><span class="lbl">{e(h_[3][0])}</span><div class="nits"></div></div>'
+        f'<div class="nrow"><span class="lbl">{e(h_[3][1])}</span><div><div class="nits sdr"></div><div class="ticks">'
+        + "".join(f"<span>{e(x)}</span>" for x in h_[4]) + '</div></div></div></div></div>'
+        f'<div class="card t5">{tag(m_[0])}<h3 class="big">{e(m_[1])}</h3><p>{e(m_[2])}</p>'
+        '<dl class="well edid">' + "".join(f'<dt>{e(k)}</dt><dd{" class=on" if i == 3 else ""}>{e(v)}</dd>' for i, (k, v) in enumerate(m_[3])) + '</dl></div>'
         f'<div class="card t5">{tag(p_[0])}<h3>{e(p_[1])}</h3><ul class="check">'
         + "".join(f'<li><span class="led {g}" aria-hidden="true"></span><span>{e(x)}</span><b>{e(st)}</b></li>' for x, st, g in p_[2]) + '</ul></div>'
         f'<div class="card t4">{tag(u_[0])}<h3>{e(u_[1])}</h3><div class="mslots">'

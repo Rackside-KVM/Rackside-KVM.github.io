@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Configurações · Rackside OS</title>
-<meta name="description" content="As páginas web do próprio aparelho, Network, Privacy and ports, Identity e System, e o que cada ajuste faz.">
+<meta name="description" content="As páginas web do próprio aparelho, Network, Privacy and ports e System, e o que cada ajuste faz.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#121110">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="https://rackside-kvm.github.io/docs/settings.html">
 <link rel="alternate" hreflang="pt-BR" href="https://rackside-kvm.github.io/pt/docs/settings.html">
 <link rel="alternate" type="text/markdown" href="/pt/docs/settings.md">
-<link rel="stylesheet" href="/assets/site.css?v=ae40ff78ed">
+<link rel="stylesheet" href="/assets/site.css?v=530f4aeb56">
 <script src="/assets/docs.js" defer></script>
 </head>
 <body class="docs" data-lang="pt" data-results="{n} resultados" data-none="Nada encontrado.">
@@ -41,16 +41,16 @@
 
 <main id="main">
 <article class="doc">
-<div class="crumb"><a href="/pt/docs/">Guia</a><span aria-hidden="true">›</span><span>No dia a dia</span><span class="tape">Para a versão 0.18</span></div>
+<div class="crumb"><a href="/pt/docs/">Guia</a><span aria-hidden="true">›</span><span>No dia a dia</span><span class="tape">Para a versão 0.28</span></div>
 <h1>Configurações</h1>
-<details class="jump"><summary>Nesta página</summary><div class="list"><a href="#network">Network</a><a href="#privacy-and-ports">Privacy and ports</a><a href="#identity">Identity</a><a href="#system">System</a></div></details>
+<details class="jump"><summary>Nesta página</summary><div class="list"><a href="#network">Network</a><a href="#privacy-and-ports">Privacy and ports</a><a href="#o-que-o-outro-computador-enxerga">O que o outro computador enxerga</a><a href="#system">System</a></div></details>
 <p class="lead">Entre na página do aparelho. Ao lado de <b>KVM</b>, a página inicial tem as páginas do próprio aparelho.</p>
 <h2 id="network">Network</h2>
 <ul><li><b>Wi‑Fi</b>: procure redes, entre em uma (ou em uma oculta, pelo nome) e veja as salvas. Se uma rede nova não conectar em 30 segundos ou a senha estiver errada, o aparelho volta para a rede que tinha.</li><li><b>Cable</b>: automático (o mais comum), ou um endereço fixo com gateway e servidores DNS. Um endereço fixo que derrube o acesso à página se desfaz sozinho em 2 minutos, para que um erro de digitação não deixe você trancado do lado de fora. Reiniciar antes de a página confirmar também desfaz a mudança.</li><li><b>Device name</b>: o nome dele na sua rede. Com <code>rackside</code>, a página fica em <code>https://rackside.local</code>.</li><li><b>Time zone</b>: um toque pega o fuso do seu navegador.</li></ul>
 <h2 id="privacy-and-ports">Privacy and ports</h2>
-<ul><li><b>HDMI output</b>: o que um monitor ligado na saída HDMI do aparelho mostra. <b>Always on</b>, <b>Off while someone is watching</b> (fica escura enquanto alguém usa o KVM, para que quem está perto do rack não veja o seu trabalho) ou <b>Always off</b>.</li><li><b>Front screen PIN</b>: mostra se a tela tem PIN e tem o <b>Remove PIN</b>, para quando alguém esqueceu.</li><li><b>SSH</b>: para administradores. Uma linha de comando no aparelho pela rede. Vem desligado e só aceita as chaves listadas ali, nunca senha: cole a sua chave pública (a linha de <code>~/.ssh/id_ed25519.pub</code>), <b>Add key</b>, e depois ligue. Remover a última chave desliga o SSH.</li><li><b>Serial console over USB</b>: para administradores. Acrescenta uma porta serial no mesmo cabo USB, para alcançar o aparelho quando a rede falha. Vem desligado e precisa de uma senha de root: ligue o SSH, entre e rode <code>passwd</code>.</li></ul>
-<h2 id="identity">Identity</h2>
-<p>O que o outro computador enxerga do aparelho: um teclado, um mouse e um drive USB, e um monitor na porta HDMI dele. A maioria das pessoas nunca muda isso. Alguns computadores e programas tratam de outro jeito um aparelho chamado &quot;PiKVM&quot;; aqui você pode dar outros nomes. Com um monitor na saída HDMI do aparelho e nenhum nome definido aqui, o computador vê o nome e as cores desse monitor e usa o perfil de cor dele. <b>Apply</b> reconecta o teclado e o mouse, ou deixa a tela do computador escura por um instante. <b>Back to the defaults</b> desfaz tudo.</p>
+<ul><li><b>HDMI output</b>: o que um monitor ligado na saída HDMI do aparelho mostra. <b>Always on</b>, <b>Off while someone is watching</b> (fica escura enquanto alguém usa o KVM, para que quem está perto do rack não veja o seu trabalho) ou <b>Always off</b>.</li><li><b>Front screen PIN</b>: mostra se a tela tem PIN e tem o <b>Remove PIN</b>, para quando alguém esqueceu.</li><li><b>SSH</b>: para administradores. Uma linha de comando no aparelho pela rede. Vem desligado e só aceita as chaves listadas ali, nunca senha: cole a sua chave pública (a linha de <code>~/.ssh/id_ed25519.pub</code>), <b>Add key</b>, e depois ligue. Remover a última chave desliga o SSH.</li><li><b>Serial console over USB</b>: para administradores. Acrescenta uma porta serial no mesmo cabo USB, para alcançar o aparelho quando a rede falha. Vem desligado e precisa de uma senha de root: ligue o SSH, entre e rode <code>passwd</code>. A página só mostra: liga e desliga na tela frontal (<b>Acesso</b>) ou por SSH.</li><li><b>Virtual media over USB</b>: se os drives virtuais (CD-ROM e flash) existem no cabo USB. Vem ligado. A página só mostra: liga e desliga na tela frontal (<b>Acesso</b>, pede um PIN) ou, por um administrador, por SSH (<code>/usr/libexec/rm10-extras/port-apply media on</code> ou <code>off</code>, como root). Desligar tira os drives do cabo; os dispositivos USB reconectam, então o teclado e o mouse caem por alguns segundos no outro computador, e um drive que estava conectado é desconectado.</li></ul>
+<h2 id="o-que-o-outro-computador-enxerga">O que o outro computador enxerga</h2>
+<p>O aparelho se mostra ao outro computador como o dispositivo USB padrão do PiKVM (um teclado, um mouse e os drives virtuais) e, na porta HDMI dele, como o monitor ligado à saída HDMI do aparelho (o nome e o perfil de cor), ou como a tela do chip de captura quando não há monitor. Como no PiKVM, não existe página web para mudar isso: só o root, por SSH, muda a identidade USB (o <code>override.yaml</code> do kvmd).</p>
 <h2 id="system">System</h2>
 <ul><li><b>Firmware</b>: as duas cópias do sistema no aparelho, qual está rodando, e <b>Restart into it</b> para usar a outra.</li><li><b>Updates</b>: veja <a href="/pt/docs/update.html">Atualizações</a>.</li><li><b>Time</b>: os servidores de hora que o aparelho consulta. Os padrões servem para a maioria das pessoas.</li><li><b>Logs</b>: baixa um arquivo com os registros do aparelho. Anexe-o quando relatar um problema.</li><li><b>Restart and reset</b>: <b>Restart</b> e <b>Factory reset</b>, que apaga as configurações (<a href="/pt/docs/recovery.html">Recuperação</a>).</li></ul>
 <nav class="pager" aria-label="Guias"><a href="/pt/docs/front-screen.html"><span class="lbl">‹ Antes</span>A tela frontal</a><a class="nx" href="/pt/docs/update.html"><span class="lbl">Próximo ›</span>Atualizações</a></nav>
@@ -59,7 +59,7 @@
 </main>
 
 <aside class="toc">
-<nav class="toc-list" aria-label="Nesta página"><span class="lbl">Nesta página</span><div class="list"><a href="#network">Network</a><a href="#privacy-and-ports">Privacy and ports</a><a href="#identity">Identity</a><a href="#system">System</a></div></nav>
+<nav class="toc-list" aria-label="Nesta página"><span class="lbl">Nesta página</span><div class="list"><a href="#network">Network</a><a href="#privacy-and-ports">Privacy and ports</a><a href="#o-que-o-outro-computador-enxerga">O que o outro computador enxerga</a><a href="#system">System</a></div></nav>
 <div class="ai"><span class="lbl">Para assistentes de IA</span><a href="/pt/docs/settings.md">Esta página em Markdown</a><a href="/llms.txt">llms.txt (todos os guias)</a></div>
 </aside>
 </div>

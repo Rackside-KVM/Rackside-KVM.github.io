@@ -18,8 +18,8 @@ o sistema operacional dele iniciar. Estes guias são para quem usa o aparelho; n
 
 - [Usando o KVM](https://rackside-kvm.github.io/pt/docs/using-the-kvm.md): veja e controle o outro computador pelo navegador.
 - [A tela frontal](https://rackside-kvm.github.io/pt/docs/front-screen.md): o que a telinha de toque mostra e o que ela faz.
-- [Configurações](https://rackside-kvm.github.io/pt/docs/settings.md): as páginas Network, Privacy and ports,
-  Identity e System.
+- [Configurações](https://rackside-kvm.github.io/pt/docs/settings.md): as páginas Network, Privacy and ports
+  e System.
 
 ## Mantendo tudo funcionando
 
