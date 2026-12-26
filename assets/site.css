@@ -443,8 +443,10 @@ button.btn{background:transparent;color:var(--ink)}
 .px div{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink-2)}
 .px svg{width:100%;max-width:130px;height:auto}
 .px .on{color:var(--amber)}
-.big4k{font:700 64px/1 var(--display);letter-spacing:-.03em}
-.big4k small{font-size:22px;color:var(--amber);letter-spacing:0;margin-left:6px}
+.sent{width:100%;border-collapse:separate;border-spacing:0;font:600 13px var(--mono);color:var(--dim)}
+.sent th{font-size:11px;font-weight:600;text-align:left;padding:0 0 8px}
+.sent td{padding:4px 0}
+.sent td:last-child{color:var(--amber)}
 .bento .fscreen{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--edge-2);background:#0b0a09}
 .check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .check li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-size:14px;color:var(--ink-2)}
