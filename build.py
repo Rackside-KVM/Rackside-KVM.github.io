@@ -231,7 +231,7 @@ T = {
             "delay": ("LATÊNCIA", "Sai num piscar de olhos", (("A 60 Hz", "21 ms", 100), ("A 1080p 120 Hz", "13,5 ms", 64)),
                       "Do começo de um quadro até o envio, medido dentro do aparelho. A sua rede e o navegador somam o tempo deles."),
             "remote": ("CONTROLE REMOTO", "O PiKVM completo no navegador", "Imagem, som, teclado, mouse e pendrives virtuais, do projeto aberto PiKVM.",
-                       (("O computador manda", "O navegador mostra"), ("4K 60 Hz", "1080p 60 qps"), ("4K 30 Hz", "4K 30 qps"), ("1080p 120 Hz", "1080p 120 qps")),
+                       (("O computador manda", "O navegador mostra"), ("4K 60 Hz", "1080p 60 fps"), ("4K 30 Hz", "4K 30 fps"), ("1080p 120 Hz", "1080p 120 fps")),
                        "O 4K a 60 Hz vai inteiro para o seu monitor. O aparelho não consegue comprimir tão rápido para o navegador, então lá ele chega em 1080p."),
             "screen": ("TELA FRONTAL", "Uma tela frontal que ajuda", "Relógio, rede, Wi-Fi pela tela ou pelo celular, e uma prévia ao vivo da entrada HDMI.",
                        "A tela frontal: relógio, data, Wi-Fi, temperatura, tempo ligado, endereço, entrada HDMI e quem assiste"),
