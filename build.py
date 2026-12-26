@@ -76,7 +76,7 @@ T = {
                         (("name", "STUDIO 27 HDR"), ("colours", "BT.2020 · sRGB · gamma 2.2"), ("HDR", "HDR10 · 10-bit"), ("through", N))),
             "delay": ("LATENCY", "On its way in a blink", (("At 60 Hz", "21 ms", 100), ("At 1080p 120 Hz", "13.5 ms", 64)),
                       "From the start of a frame to sending it, measured inside the device. Your network and your browser add theirs."),
-            "remote": ("REMOTE CONTROL", "30 fps", "The full PiKVM in your browser", "Keyboard, mouse and virtual USB drives, from the open-source PiKVM project. The computer’s sound plays in the browser."),
+            "remote": ("REMOTE CONTROL", ("120", "fps at 1080p"), "The full PiKVM in your browser", "Up to 120 fps at 1080p, or 4K at 30 fps. With the computer’s sound, keyboard, mouse and virtual USB drives, from the open-source PiKVM project."),
             "screen": ("FRONT SCREEN", "A front screen that helps", "Clock, network, Wi-Fi from the screen or your phone, and a live preview of the HDMI input.",
                        "The front screen: clock, date, Wi-Fi, temperature, time running, address, HDMI input and viewers"),
             "privacy": ("PRIVACY", "No cloud, no phone-home",
@@ -228,7 +228,7 @@ T = {
                         (("nome", "STUDIO 27 HDR"), ("cores", "BT.2020 · sRGB · gama 2.2"), ("HDR", "HDR10 · 10 bits"), ("passa por", N))),
             "delay": ("LATÊNCIA", "Sai num piscar de olhos", (("A 60 Hz", "21 ms", 100), ("A 1080p 120 Hz", "13,5 ms", 64)),
                       "Do começo de um quadro até o envio, medido dentro do aparelho. A sua rede e o navegador somam o tempo deles."),
-            "remote": ("CONTROLE REMOTO", "30 qps", "O PiKVM completo no navegador", "Teclado, mouse e pendrives virtuais, do projeto aberto PiKVM. O som do computador toca no navegador."),
+            "remote": ("CONTROLE REMOTO", ("120", "qps em 1080p"), "O PiKVM completo no navegador", "Até 120 qps em 1080p, ou 4K a 30 qps. Com o som do computador, teclado, mouse e pendrives virtuais, do projeto aberto PiKVM."),
             "screen": ("TELA FRONTAL", "Uma tela frontal que ajuda", "Relógio, rede, Wi-Fi pela tela ou pelo celular, e uma prévia ao vivo da entrada HDMI.",
                        "A tela frontal: relógio, data, Wi-Fi, temperatura, tempo ligado, endereço, entrada HDMI e quem assiste"),
             "privacy": ("PRIVACIDADE", "Sem nuvem, sem telefonar para casa",
@@ -435,7 +435,7 @@ def page(lang: str) -> str:
         f'<div class="card t4 new">{tag(l_[0], "a")}<h3>{e(l_[1])}</h3><div class="rate">'
         + "".join(f'<div><div class="ticks"><span>{e(k)}</span><span>{e(v)}</span></div><div class="bar now" style="width:{w}%"></div></div>' for k, v, w in l_[2])
         + f'</div><p>{e(l_[3])}</p></div>'
-        f'<div class="card t4">{tag(r_[0])}<div class="big4k">4K<small>{e(r_[1])}</small></div><h3>{e(r_[2])}</h3><p>{e(r_[3])}</p></div>'
+        f'<div class="card t4">{tag(r_[0])}<div class="big4k">{e(r_[1][0])}<small>{e(r_[1][1])}</small></div><h3>{e(r_[2])}</h3><p>{e(r_[3])}</p></div>'
         f'<div class="card t4">{tag(s_[0])}<img class="fscreen" src="{shot("main")}" width="456" height="180" alt="{e(s_[3])}" loading="lazy" decoding="async">'
         f'<h3>{e(s_[1])}</h3><p>{e(s_[2])}</p></div>'
         f'<div class="card t7">{tag(h_[0])}<h3 class="big">{e(h_[1])}</h3><p>{e(h_[2])}</p>'
